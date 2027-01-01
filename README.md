@@ -6,7 +6,9 @@
 
 ## 当前状态
 
-- **Phase 3 已完成**。五类预注册策略中，完整 F3 以 Fold 9 Macro-AUROC 0.91901 晋级。真实 Fold 10 仍封存。运行方法见 [评测说明](harness/README.md)、[种子复现](policies/seed_v0/README.md) 和 [候选复现](policies/candidates/README.md)。
+**Phase 4 已完成，Fold 10 仍封存。** 从完整 F3 出发，[第一轮](arena/round1/research.md)晋级 Y，[第二轮](arena/round2/research.md)晋级完整 T。T 在 Fold 9 的 Macro-AUROC 为 0.92706029。三个档位均为单策略，按实际源码、参数和阈值合计字节。下表的 Y、T 和 T_pruned 留一分数均以固定 fit 词典为条件。
+
+[评测说明](harness/README.md) · [种子复现](policies/seed_v0/README.md) · [候选复现](policies/candidates/README.md) · [两轮复现](policies/candidates/tournament.md) · [部署前沿](arena/pareto.md)
 
 开发集结果见 [28 组候选配对比较](arena/family_summary.md)。各分支的研究账本记录了结构改动、错例与局限。
 
@@ -15,12 +17,15 @@
 | 策略 | fit 留一 Macro-AUROC | Fold 9 Macro-AUROC | Fold 9 Macro-AUPRC | 调阈值 Macro-F1 | 部署字节 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [seed_v0](arena/seed_v0/metrics.json) | 0.90043 | 0.89554 | 0.74775 | 0.70682 | 18,200 |
-| [去除 66 个导联相关系数](arena/seed_univariate/metrics.json) | 0.89763 | 0.89433 | 0.74508 | 0.70679 | 15,690 |
+| [seed_univariate · Micro](arena/seed_univariate/metrics.json) | 0.89763 | 0.89433 | 0.74508 | 0.70679 | 15,690 |
 | [F2 心拍同步，去除离群拍残差](arena/F2_pruned/metrics.json) | 0.92148 | 0.91293 | 0.77571 | 0.73860 | 48,494 |
 | [F3 形态规则](arena/F3/metrics.json) | 0.92589 | 0.91901 | 0.79870 | 0.74991 | 41,676 |
 | [F4 分带小波与 SPD](arena/F4/metrics.json) | 0.91634 | 0.90892 | 0.77864 | 0.73168 | 52,864 |
 | [F1 局部词典，固定词典留一](arena/F1/metrics.json) | 0.92669 | 0.91557 | 0.80600 | 0.74573 | 70,300 |
 | [F5 条件复查，嵌套留一](arena/F5/metrics.json) | 0.90320 | 0.89869 | 0.76037 | 0.71192 | 23,062 |
+| [Y 第一轮胜者](arena/Y/metrics.json) | 0.93347 | 0.92578 | 0.81940 | 0.76058 | 93,843 |
+| [T_pruned · Compact](arena/T_pruned/metrics.json) | 0.93448 | 0.92642 | 0.82143 | 0.76182 | 104,555 |
+| [T · Full](arena/T/metrics.json) | 0.93520 | 0.92706 | 0.82298 | 0.76243 | 115,082 |
 
 完整种子保留为各分支的共同基准。开发集分数仅用于结构比较，不能直接与历史 Fold 10 成绩判定胜负。[研究账本](arena/seed_v0/research.md) · [错例诊断卡](arena/seed_v0/diagnostics.html) · [预注册](arena/ideas.md) · [历次实验](arena/lineage.csv)
 
