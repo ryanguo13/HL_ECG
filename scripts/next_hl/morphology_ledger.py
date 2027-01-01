@@ -11,9 +11,9 @@ from .spatial_ledger import CLASSES, DECISIONS, REFS, _pairs, _scores
 from .split import FOLDS, PUBLIC
 
 
-def _matched(grid, folds):
-    names = {"K", *NAMES}
-    if grid["grid"] != [10, 10] or any(set(grid[k]) != names for k in ("folds", "mean")):
+def _matched(grid, folds, *, names=NAMES):
+    expected = {"K", *names}
+    if grid["grid"] != [10, 10] or any(set(grid[k]) != expected for k in ("folds", "mean")):
         raise ValueError("Wrong fixed grid or arms")
     for name, rows in grid["folds"].items():
         for i, row in zip(FOLDS, rows, strict=True):
@@ -77,15 +77,21 @@ def build():
     data, pairs = _read("grouped_morphology"), _read("morphology_pairs")
     deploy, replay = _read("deploy_morphology"), _read("morphology_replay")
     summary = _verify(data, pairs, deploy, replay)
+    return _render(data, pairs, deploy, summary, names=NAMES, phase="morphology",
+                   candidate="M", pruned=("Mpruned",))
+
+
+def _render(data, pairs, deploy, summary, *, names, phase, candidate, pruned):
+    """Common grouped-fit CSV layout for HYP experiments against K."""
     folds, grid = data["folds"], data["matched_grid"]["mean"]
     rows = []
-    for name in NAMES:
+    for name in names:
         s, stats = summary[name], deploy["arms"][name]
-        role = {"M": "candidate", "Mpruned": "pruned"}.get(name, "control")
+        role = "candidate" if name == candidate else "pruned" if name in pruned else "control"
         status = "not_eligible"
-        if name == "M":
-            status = "advance" if data["decisions"]["M"]["pass_fit"] else "stop"
-        row = dict(phase="morphology", arm=name, role=role, gate=status,
+        if name == candidate:
+            status = "advance" if data["decisions"][candidate]["pass_fit"] else "stop"
+        row = dict(phase=phase, arm=name, role=role, gate=status,
                    fit_group_macro_auroc=f"{s['auroc']:.10f}", delta_vs_K=f"{s['auroc']-summary['K']['auroc']:+.10f}",
                    delta_vs_T=f"{s['delta']:+.10f}", folds_up_vs_T=s["positive_folds"],
                    fit_group_macro_auprc=f"{s['auprc']:.10f}")
