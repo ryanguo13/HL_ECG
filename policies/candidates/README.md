@@ -46,3 +46,10 @@ $python = 'C:\Users\jguo121\Documents\MyCAD\.venv\Scripts\python.exe'
 `program_ledger.json` 固定回放种子的十组极端错例。按五类原始得分和概率核查每条记录，并把“错例减去异真值正确对照”的原始分数差拆成两部分。第一部分用重新拟合的权重乘以种子特征差，第二部分用新增特征及其权重计算。两部分相加须能恢复该策略自己的原始分数差。这个分解不能解释不同策略间的因果效应。
 
 `arena/comparisons/` 保存从基准到挑战者的完整改对、改错和始终错的行号，使用 dev 零起顺序。每行可有多个标签判断。阈值变化可能改变决策，因此同时报告各自的最优 F1 阈值与统一的 0.5 阈值。
+
+当八个主比较策略均已登记且同名缓存完整时，用下列命令核对 28 组配对并重建汇总。F4 附加脚本按种子的质量权重分组，并复核剔除极端个例后的 STTC 排序。其结果包含分组统计，不保存波形。
+
+```powershell
+& $python -B -m scripts.family_summary seed_v0 F2 F2_pruned F3 F3_pruned F4 F1 F5
+& $python -B -m scripts.quality_subgroups F4
+```

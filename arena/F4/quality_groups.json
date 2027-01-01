@@ -1,0 +1,207 @@
+{
+  "split": "dev",
+  "n": 2146,
+  "baseline": "seed_v0",
+  "challenger": "F4",
+  "label_order_sha256": "97bc65cce1ced8223066b89251d24e4cf6e7d62bb929f25db74c20777d396511",
+  "baseline_sha256": "512ca515cee712fb2b9e8af6634f7d9b9855bd71844824a6d69f7fa69ce5cd42",
+  "challenger_sha256": "b6996e6bb2d0a115a70dadb49f653080bc678890b961e516176d85739ae03358",
+  "downweighted_if": "any seed lead weight < 1",
+  "threshold_rule": "p > threshold, tuned separately on full dev or fixed at 0.5",
+  "groups": {
+    "downweighted": {
+      "n": 4,
+      "classes": {
+        "NORM": {
+          "positive": 0,
+          "negative": 4,
+          "tuned": {
+            "wins": 0,
+            "losses": 0,
+            "both_wrong": 2,
+            "both_correct": 2
+          },
+          "fixed_05": {
+            "wins": 0,
+            "losses": 0,
+            "both_wrong": 2,
+            "both_correct": 2
+          }
+        },
+        "MI": {
+          "positive": 3,
+          "negative": 1,
+          "tuned": {
+            "wins": 0,
+            "losses": 0,
+            "both_wrong": 2,
+            "both_correct": 2
+          },
+          "fixed_05": {
+            "wins": 1,
+            "losses": 0,
+            "both_wrong": 2,
+            "both_correct": 1
+          }
+        },
+        "STTC": {
+          "positive": 2,
+          "negative": 2,
+          "tuned": {
+            "wins": 0,
+            "losses": 0,
+            "both_wrong": 1,
+            "both_correct": 3
+          },
+          "fixed_05": {
+            "wins": 0,
+            "losses": 1,
+            "both_wrong": 1,
+            "both_correct": 2
+          }
+        },
+        "CD": {
+          "positive": 1,
+          "negative": 3,
+          "tuned": {
+            "wins": 0,
+            "losses": 1,
+            "both_wrong": 1,
+            "both_correct": 2
+          },
+          "fixed_05": {
+            "wins": 0,
+            "losses": 1,
+            "both_wrong": 1,
+            "both_correct": 2
+          }
+        },
+        "HYP": {
+          "positive": 0,
+          "negative": 4,
+          "tuned": {
+            "wins": 0,
+            "losses": 0,
+            "both_wrong": 0,
+            "both_correct": 4
+          },
+          "fixed_05": {
+            "wins": 0,
+            "losses": 0,
+            "both_wrong": 0,
+            "both_correct": 4
+          }
+        }
+      }
+    },
+    "full_weight": {
+      "n": 2142,
+      "classes": {
+        "NORM": {
+          "positive": 955,
+          "negative": 1187,
+          "tuned": {
+            "wins": 89,
+            "losses": 46,
+            "both_wrong": 260,
+            "both_correct": 1747
+          },
+          "fixed_05": {
+            "wins": 91,
+            "losses": 61,
+            "both_wrong": 248,
+            "both_correct": 1742
+          }
+        },
+        "MI": {
+          "positive": 537,
+          "negative": 1605,
+          "tuned": {
+            "wins": 116,
+            "losses": 61,
+            "both_wrong": 258,
+            "both_correct": 1707
+          },
+          "fixed_05": {
+            "wins": 89,
+            "losses": 56,
+            "both_wrong": 250,
+            "both_correct": 1747
+          }
+        },
+        "STTC": {
+          "positive": 526,
+          "negative": 1616,
+          "tuned": {
+            "wins": 130,
+            "losses": 66,
+            "both_wrong": 219,
+            "both_correct": 1727
+          },
+          "fixed_05": {
+            "wins": 100,
+            "losses": 57,
+            "both_wrong": 241,
+            "both_correct": 1744
+          }
+        },
+        "CD": {
+          "positive": 494,
+          "negative": 1648,
+          "tuned": {
+            "wins": 51,
+            "losses": 54,
+            "both_wrong": 193,
+            "both_correct": 1844
+          },
+          "fixed_05": {
+            "wins": 41,
+            "losses": 33,
+            "both_wrong": 207,
+            "both_correct": 1861
+          }
+        },
+        "HYP": {
+          "positive": 268,
+          "negative": 1874,
+          "tuned": {
+            "wins": 50,
+            "losses": 32,
+            "both_wrong": 166,
+            "both_correct": 1894
+          },
+          "fixed_05": {
+            "wins": 22,
+            "losses": 13,
+            "both_wrong": 177,
+            "both_correct": 1930
+          }
+        }
+      }
+    }
+  },
+  "sttc_auroc": {
+    "all": {
+      "n": 2146,
+      "positive": 528,
+      "negative": 1618,
+      "positive_negative_pairs": 854304,
+      "baseline": 0.8891507004532345,
+      "challenger": 0.9078068228639922,
+      "delta": 0.018656122410757647,
+      "direction": 1
+    },
+    "without_probe": {
+      "n": 2145,
+      "positive": 527,
+      "negative": 1618,
+      "positive_negative_pairs": 852686,
+      "baseline": 0.8908332023746137,
+      "challenger": 0.9093535017579741,
+      "delta": 0.018520299383360417,
+      "direction": 1
+    },
+    "excluded_dev_row_zero_based": 647,
+    "direction_changed": false
+  }
+}

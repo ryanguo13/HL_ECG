@@ -1,0 +1,229 @@
+{
+  "split": "dev",
+  "n": 2146,
+  "classes": [
+    "NORM",
+    "MI",
+    "STTC",
+    "CD",
+    "HYP"
+  ],
+  "metrics": {
+    "threshold_free": {
+      "macro_auroc": 0.8986867526960557,
+      "micro_auroc": 0.9083976836419184,
+      "weighted_auroc": 0.9035793366822361,
+      "per_class_auroc": {
+        "NORM": 0.9268158659404522,
+        "MI": 0.8830727364973942,
+        "STTC": 0.8961868374723753,
+        "CD": 0.8951758652546056,
+        "HYP": 0.8921824583154515
+      },
+      "macro_auprc": 0.7603701697000667,
+      "micro_auprc": 0.8048677809541659,
+      "weighted_auprc": 0.7929950741616211,
+      "per_class_auprc": {
+        "NORM": 0.8980323874307593,
+        "MI": 0.7272363869490478,
+        "STTC": 0.742421973912324,
+        "CD": 0.8044140466251551,
+        "HYP": 0.6297460535830466
+      }
+    },
+    "at_0_5": {
+      "subset_acc": 0.5419384902143523,
+      "subset_accuracy": 0.5419384902143523,
+      "hamming_loss": 0.13457595526561045,
+      "jaccard_samples": 0.6456585896241069,
+      "f1_macro": 0.6691807833611976,
+      "f1_micro": 0.7191754181252431,
+      "f1_weighted": 0.709446190412168,
+      "f1_samples": 0.6793414103758931,
+      "thresholds": {
+        "NORM": 0.5,
+        "MI": 0.5,
+        "STTC": 0.5,
+        "CD": 0.5,
+        "HYP": 0.5
+      },
+      "per_class": {
+        "NORM": {
+          "precision": 0.7992315081652257,
+          "recall": 0.8712041884816754,
+          "f1": 0.8336673346693386,
+          "threshold": 0.5,
+          "support": 955,
+          "tn": 982,
+          "fp": 209,
+          "fn": 123,
+          "tp": 832
+        },
+        "MI": {
+          "precision": 0.738498789346247,
+          "recall": 0.5648148148148148,
+          "f1": 0.640083945435467,
+          "threshold": 0.5,
+          "support": 540,
+          "tn": 1498,
+          "fp": 108,
+          "fn": 235,
+          "tp": 305
+        },
+        "STTC": {
+          "precision": 0.7652811735941321,
+          "recall": 0.5928030303030303,
+          "f1": 0.6680896478121665,
+          "threshold": 0.5,
+          "support": 528,
+          "tn": 1522,
+          "fp": 96,
+          "fn": 215,
+          "tp": 313
+        },
+        "CD": {
+          "precision": 0.8571428571428571,
+          "recall": 0.593939393939394,
+          "f1": 0.7016706443914081,
+          "threshold": 0.5,
+          "support": 495,
+          "tn": 1602,
+          "fp": 49,
+          "fn": 201,
+          "tp": 294
+        },
+        "HYP": {
+          "precision": 0.7,
+          "recall": 0.3917910447761194,
+          "f1": 0.5023923444976076,
+          "threshold": 0.5,
+          "support": 268,
+          "tn": 1833,
+          "fp": 45,
+          "fn": 163,
+          "tp": 105
+        }
+      }
+    },
+    "at_val_tuned": {
+      "subset_acc": 0.5465983224603914,
+      "subset_accuracy": 0.5465983224603914,
+      "hamming_loss": 0.1375582479030755,
+      "jaccard_samples": 0.6887620378999689,
+      "f1_macro": 0.7119197097240357,
+      "f1_micro": 0.7426778242677824,
+      "f1_weighted": 0.740681056210996,
+      "f1_samples": 0.7348666400390539,
+      "thresholds": {
+        "NORM": 0.395,
+        "MI": 0.27,
+        "STTC": 0.33,
+        "CD": 0.305,
+        "HYP": 0.2
+      },
+      "per_class": {
+        "NORM": {
+          "precision": 0.784741144414169,
+          "recall": 0.9047120418848168,
+          "f1": 0.8404669260700389,
+          "threshold": 0.395,
+          "support": 955,
+          "tn": 954,
+          "fp": 237,
+          "fn": 91,
+          "tp": 864
+        },
+        "MI": {
+          "precision": 0.631578947368421,
+          "recall": 0.7333333333333333,
+          "f1": 0.6786632390745502,
+          "threshold": 0.27,
+          "support": 540,
+          "tn": 1375,
+          "fp": 231,
+          "fn": 144,
+          "tp": 396
+        },
+        "STTC": {
+          "precision": 0.6871609403254972,
+          "recall": 0.7196969696969697,
+          "f1": 0.7030527289546716,
+          "threshold": 0.33,
+          "support": 528,
+          "tn": 1445,
+          "fp": 173,
+          "fn": 148,
+          "tp": 380
+        },
+        "CD": {
+          "precision": 0.7937649880095923,
+          "recall": 0.6686868686868687,
+          "f1": 0.7258771929824561,
+          "threshold": 0.305,
+          "support": 495,
+          "tn": 1565,
+          "fp": 86,
+          "fn": 164,
+          "tp": 331
+        },
+        "HYP": {
+          "precision": 0.6309523809523809,
+          "recall": 0.5932835820895522,
+          "f1": 0.6115384615384616,
+          "threshold": 0.2,
+          "support": 268,
+          "tn": 1785,
+          "fp": 93,
+          "fn": 109,
+          "tp": 159
+        }
+      }
+    }
+  },
+  "cpu_p95_ms": 2.651825,
+  "inference_bytes": 10000,
+  "weights_bytes": 12894,
+  "thresholds_bytes": 168,
+  "inference_sha256": "8ee6eec28f95be99dca71b7f66fe909e9ec3343214857f3a2cc8114dacba1a04",
+  "weights_sha256": "bf76ee4b558619653db7e03e85abf17341b161dd9af887f201a227c7761e1542",
+  "deployment_bytes": 23062,
+  "training_sha256": "02bfa6687fd91f7066eff11a2f3c98925502630010538051654b89665ef1d355",
+  "fit_loo": {
+    "macro_auroc": 0.9031992770486017,
+    "micro_auroc": 0.9150765063844012,
+    "weighted_auroc": 0.9075358017183945,
+    "per_class_auroc": {
+      "NORM": 0.9304184604208792,
+      "MI": 0.8862938961959519,
+      "STTC": 0.8958334859664492,
+      "CD": 0.9034654382753993,
+      "HYP": 0.8999851043843289
+    },
+    "macro_auprc": 0.777484732555853,
+    "micro_auprc": 0.8175800518654028,
+    "weighted_auprc": 0.806043538150373,
+    "per_class_auprc": {
+      "NORM": 0.9071545590848363,
+      "MI": 0.7508132315860699,
+      "STTC": 0.7379522880324553,
+      "CD": 0.8138090546889628,
+      "HYP": 0.6776945293869412
+    }
+  },
+  "fit_selection": {
+    "lambdas": [
+      1.0
+    ],
+    "losses": [
+      0.10138596632713429
+    ],
+    "best_lambda": 1.0,
+    "review_lambda": 1.0
+  },
+  "fit_loo_scope": "Nested leave-one-record-out with fixed ridge penalties",
+  "label_order_sha256": {
+    "fit": "6aa29f80d67ce9307bc33500aceadeb7124d35482331476f6ece27f62ef0e764",
+    "dev": "97bc65cce1ced8223066b89251d24e4cf6e7d62bb929f25db74c20777d396511"
+  },
+  "dev_probability_sha256": "7f1ca71a9440e99eefbb9739f5bd8fbff0b0aa690a1874095200ac9c76aed623"
+}
