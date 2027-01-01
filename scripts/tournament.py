@@ -6,12 +6,12 @@ import argparse
 import csv
 import json
 
-from scripts.build_round import ROUND_ONE
+from scripts.build_round import ROUND_ONE, ROUND_TWO
 from scripts.compare_runs import write_pair
 from scripts.family_summary import _counts, _load, _pairs
 from scripts.record_run import ROOT, verify
 
-ROUNDS = {1: ("F3", ROUND_ONE)}
+ROUNDS = {1: ("F3", ROUND_ONE), 2: ("Y", ROUND_TWO)}
 
 
 def auroc(report):

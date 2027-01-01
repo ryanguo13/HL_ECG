@@ -10,7 +10,8 @@ from scripts.block_control import training_source
 from scripts.build_candidate import ROOT
 
 ROUND_ONE = ("W", "X", "Y", "Z")
-BRANCHES = ROUND_ONE
+ROUND_TWO = ("R", "S", "T", "U")
+BRANCHES = ROUND_ONE + ROUND_TWO
 
 
 def sources(branch, prune=False, *, block=False):
@@ -21,7 +22,7 @@ def sources(branch, prune=False, *, block=False):
     builder = import_module(f"policies.candidates.{branch}.builder")
     inference, training = builder.sources(prune=prune)
     if block:
-        training = training_source(training, 583)
+        training = training_source(training, 583 if branch in ROUND_ONE else 1351)
     audit_source(inference, "inference.py")
     audit_source(training, "training.py")
     return inference, training

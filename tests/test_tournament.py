@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 
 from scripts.family_summary import Run
-from scripts.build_round import ROUND_ONE, sources
+from scripts.build_round import ROUND_ONE, ROUND_TWO, sources
 from scripts.tournament import advance, ensure_pairs, winner
 from scripts import round_summary
 from harness.metrics import evaluate_multilabel_predictions
@@ -12,11 +12,12 @@ def _report(score, size):
     return {"metrics": {"threshold_free": {"macro_auroc": score}}, "deployment_bytes": size}
 
 
-@pytest.mark.parametrize("branch", ROUND_ONE)
+@pytest.mark.parametrize("branch", ROUND_ONE + ROUND_TWO)
 def test_block_control_keeps_the_inference_path(branch):
     source, training = sources(branch, block=True)
     assert source == sources(branch)[0]
-    assert b"d[583:] *= ratio" in training
+    split = 583 if branch in ROUND_ONE else 1351
+    assert f"d[{split}:] *= ratio".encode() in training
     with pytest.raises(ValueError):
         sources(branch, prune=True, block=True)
 

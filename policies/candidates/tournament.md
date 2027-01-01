@@ -42,6 +42,23 @@ $python = 'C:\Users\jguo121\Documents\MyCAD\.venv\Scripts\python.exe'
 
 首次建立程序账本时执行 `python -B -m scripts.round_replay F3 arena/seed_v0/program_ledger.json W X Y Z`，可在末尾追加胜者的删减版。此命令只为缺少程序账本的候选执行。它逐值核对抽选记录的父本前缀、推理输出和原始分差。每项贡献都是在同一个重拟合头中计算。原始分差可以相加，概率差不能这样分解。
 
+## 第二轮
+
+父本为完整 Y。R 在 Y 上附加 X 的全部同步观测，S 附加六带对数协方差，T 对形态量添加有界奇、偶函数，U 按自检锚点分窗汇总同一词典的一阶残差。U 使用相对锚点的半开区间 −80 至 100 ms 和 100 至 400 ms，后一拍的 QRS 窗可截断前一拍的复极窗。部署不访问其他候选的分数或权重。
+
+使用同一构建器和评测器，将登记阶段换为 `P4R2`，完整分支登记父本为 Y。正式评测后按下列顺序复核。已有 Y 近邻记录时直接使用它。首次建立记录可执行 `python -B -c "from scripts.round_replay import neighbors; print(neighbors('Y'))"`，它会回放全部 dev 预测，不会覆盖 Y 在第一轮的程序账本。
+
+```powershell
+& $python -B -m scripts.tournament 2
+# 完成胜者的删减重拟合及登记后再执行后续命令。
+& $python -B -m scripts.tournament 2 --pruned
+& $python -B -m scripts.round_summary 2
+& $python -B -m scripts.round2_mechanisms
+& $python -B -m scripts.round_replay Y arena/Y/neighbors.json R S T U
+```
+
+回放时另加入胜者的删减版。机制核查中的 factorial 比较 F3、X、Y、R 四格，probe 检验只加分带对数协方差的 S 在 Z 和 Y 各自独有修复中的表现。S 没有 Z 的包络，两者的观察量不同。
+
 ## 数据边界
 
 所有评测只用 fit 和 dev。两次预测分别按正序、逆序独立执行，要求概率逐位一致。源码、压缩权重和五个阈值均计入部署字节。只提交可复现的程序与去标识账本。工作缓存和逐条预测保留在本地被忽略的 `results/cache/`。完整目录经 [Phase 1 评测底座](../../harness/README.md) 审计，本文所有命令均不会解锁终测。
