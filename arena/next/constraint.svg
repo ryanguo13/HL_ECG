@@ -1,0 +1,60 @@
+<svg aria-labelledby="title description" font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" xmlns="http://www.w3.org/2000/svg" width="1152" height="486" viewBox="0 0 1152 486" role="img">
+  <title id="title">内层选参时 J 领先 Jall，固定参数后反转。K 始终低于 Kall</title>
+  <desc id="description">fit 患者分组五折原分 Macro-AUROC 相对 T 的增益。圆点为硬约束，菱形为全开对照。每行右侧给出两点数值及硬约束减全开的差。固定参数和两支全开对照均不参与晋级。</desc>
+  <rect x="0" y="0" width="1152" height="486" fill="#FFFFFF" />
+  <text x="30" y="44" fill="#152F42" font-size="28" font-weight="700" text-anchor="start">内层选参时 J 领先 Jall，固定参数后反转。K 始终低于 Kall</text>
+  <text x="31" y="78" fill="#435D6C" font-size="18" font-weight="400" text-anchor="start">fit 患者分组五折  ·  原分 Macro-AUROC 按外折等权平均  ·  基准 T = 0.93255886</text>
+  <text x="32" y="120" fill="#435D6C" font-size="16" font-weight="600" text-anchor="start">参数设置 (λ, m)</text>
+  <text x="204" y="120" fill="#435D6C" font-size="16" font-weight="600" text-anchor="start">相对 T 的 Macro-AUROC 增益</text>
+  <circle cx="715.000" cy="114" r="7" fill="#006963" id="hard" />
+  <text x="731" y="120" fill="#006963" font-size="16" font-weight="700" text-anchor="start">硬约束</text>
+  <polygon points="853.000,114 862.000,105 871.000,114 862.000,123" fill="#A54319" id="open" />
+  <text x="878" y="120" fill="#A54319" font-size="16" font-weight="700" text-anchor="start">全开对照</text>
+  <text x="1051" y="120" fill="#435D6C" font-size="16" font-weight="600" text-anchor="middle">硬约束 − 全开</text>
+  <line x1="30" x2="1122" y1="134" y2="134" stroke="#D6E0E4" stroke-width="1" />
+  <line x1="30" x2="1122" y1="248" y2="248" stroke="#D6E0E4" stroke-width="1" />
+  <line x1="30" x2="1122" y1="362" y2="362" stroke="#D6E0E4" stroke-width="1" />
+  <line x1="204.0" x2="204.0" y1="134" y2="362" stroke="#94ABB7" stroke-width="1" />
+  <text x="204.0" y="386" fill="#435D6C" font-size="16" font-weight="400" text-anchor="middle">0</text>
+  <line x1="314.0" x2="314.0" y1="134" y2="362" stroke="#D6E0E4" stroke-width="1" />
+  <text x="314.0" y="386" fill="#435D6C" font-size="16" font-weight="400" text-anchor="middle">+0.0005</text>
+  <line x1="424.0" x2="424.0" y1="134" y2="362" stroke="#846015" stroke-width="2" id="threshold" stroke-dasharray="5 5" />
+  <text x="424.0" y="386" fill="#846015" font-size="16" font-weight="700" text-anchor="middle">+0.0010</text>
+  <line x1="534.0" x2="534.0" y1="134" y2="362" stroke="#D6E0E4" stroke-width="1" />
+  <text x="534.0" y="386" fill="#435D6C" font-size="16" font-weight="400" text-anchor="middle">+0.0015</text>
+  <line x1="644.0" x2="644.0" y1="134" y2="362" stroke="#D6E0E4" stroke-width="1" />
+  <text x="644.0" y="386" fill="#435D6C" font-size="16" font-weight="400" text-anchor="middle">+0.0020</text>
+  <text x="31" y="199" fill="#152F42" font-size="24" font-weight="700" text-anchor="start">J</text>
+  <text x="71" y="172" fill="#152F42" font-size="17" font-weight="400" text-anchor="start">内层选参</text>
+  <line x1="436.357" x2="392.442" y1="166" y2="166" stroke="#768E9B" stroke-width="3" />
+  <circle cx="436.357" cy="166" r="7" fill="#006963" id="J-inner" />
+  <polygon points="383.442,166 392.442,157 401.442,166 392.442,175" fill="#A54319" id="Jall-inner" />
+  <text x="750" y="172" fill="#006963" font-size="18" font-weight="600" text-anchor="middle" id="J-inner-value" font-family="Consolas, monospace">+0.00105617</text>
+  <text x="901" y="172" fill="#A54319" font-size="18" font-weight="600" text-anchor="middle" id="Jall-inner-value" font-family="Consolas, monospace">+0.00085656</text>
+  <text x="1051" y="172" fill="#152F42" font-size="18" font-weight="600" text-anchor="middle" id="J-difference-inner-value" font-family="Consolas, monospace">+0.00019961</text>
+  <text x="71" y="222" fill="#152F42" font-size="17" font-weight="400" text-anchor="start">固定 (10, 10)</text>
+  <line x1="436.357" x2="494.339" y1="216" y2="216" stroke="#768E9B" stroke-width="3" />
+  <circle cx="436.357" cy="216" r="7" fill="#006963" id="J-fixed" />
+  <polygon points="485.339,216 494.339,207 503.339,216 494.339,225" fill="#A54319" id="Jall-fixed" />
+  <text x="750" y="222" fill="#006963" font-size="18" font-weight="600" text-anchor="middle" id="J-fixed-value" font-family="Consolas, monospace">+0.00105617</text>
+  <text x="901" y="222" fill="#A54319" font-size="18" font-weight="600" text-anchor="middle" id="Jall-fixed-value" font-family="Consolas, monospace">+0.00131972</text>
+  <text x="1051" y="222" fill="#152F42" font-size="18" font-weight="600" text-anchor="middle" id="J-difference-fixed-value" font-family="Consolas, monospace">−0.00026356</text>
+  <text x="31" y="313" fill="#152F42" font-size="24" font-weight="700" text-anchor="start">K</text>
+  <text x="71" y="286" fill="#152F42" font-size="17" font-weight="400" text-anchor="start">内层选参</text>
+  <line x1="590.015" x2="647.998" y1="280" y2="280" stroke="#768E9B" stroke-width="3" />
+  <circle cx="590.015" cy="280" r="7" fill="#006963" id="K-inner" />
+  <polygon points="638.998,280 647.998,271 656.998,280 647.998,289" fill="#A54319" id="Kall-inner" />
+  <text x="750" y="286" fill="#006963" font-size="18" font-weight="600" text-anchor="middle" id="K-inner-value" font-family="Consolas, monospace">+0.00175461</text>
+  <text x="901" y="286" fill="#A54319" font-size="18" font-weight="600" text-anchor="middle" id="Kall-inner-value" font-family="Consolas, monospace">+0.00201817</text>
+  <text x="1051" y="286" fill="#152F42" font-size="18" font-weight="600" text-anchor="middle" id="K-difference-inner-value" font-family="Consolas, monospace">−0.00026356</text>
+  <text x="71" y="336" fill="#152F42" font-size="17" font-weight="400" text-anchor="start">固定 (10, 10)</text>
+  <line x1="590.015" x2="647.998" y1="330" y2="330" stroke="#768E9B" stroke-width="3" />
+  <circle cx="590.015" cy="330" r="7" fill="#006963" id="K-fixed" />
+  <polygon points="638.998,330 647.998,321 656.998,330 647.998,339" fill="#A54319" id="Kall-fixed" />
+  <text x="750" y="336" fill="#006963" font-size="18" font-weight="600" text-anchor="middle" id="K-fixed-value" font-family="Consolas, monospace">+0.00175461</text>
+  <text x="901" y="336" fill="#A54319" font-size="18" font-weight="600" text-anchor="middle" id="Kall-fixed-value" font-family="Consolas, monospace">+0.00201817</text>
+  <text x="1051" y="336" fill="#152F42" font-size="18" font-weight="600" text-anchor="middle" id="K-difference-fixed-value" font-family="Consolas, monospace">−0.00026356</text>
+  <line x1="31" x2="59" y1="420" y2="420" stroke="#846015" stroke-width="2" stroke-dasharray="5 5" />
+  <text x="71" y="426" fill="#152F42" font-size="17" font-weight="400" text-anchor="start">+0.0010 只是晋级的必要条件。固定参数只用于归因，Jall 和 Kall 均为对照，不参与晋级。</text>
+  <text x="31" y="461" fill="#435D6C" font-size="16" font-weight="400" text-anchor="start">Jall 有 4 折选中 (100, 1)，其余 1 折及 J、K、Kall 的各折均选中 (10, 10)。差值按舍入前的数值计算。</text>
+</svg>
