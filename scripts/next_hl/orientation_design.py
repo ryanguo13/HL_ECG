@@ -1,0 +1,176 @@
+"""Dictionary-independent AE measurements on the locked grouped-fit split."""
+
+from concurrent.futures import ProcessPoolExecutor
+from hashlib import sha256
+import json
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+from threadpoolctl import threadpool_limits
+
+from harness.audit_rules import audit_source
+from harness.evaluate_policy import _compile, _modules
+from scripts.build_candidate import _once
+from . import blocks, cross_design, nested, observe, p_shards
+from .split import PRIVATE, ROOT
+
+
+WIDTHS = dict(AE=1584, AEamp=1584, AEsort=1584, AEpool=1584, AEsym=792, AEskew=792, AEoff=0)
+NAMES = tuple(WIDTHS)
+CODES = NAMES[:4]
+FRAGMENT = ROOT / "policies/candidates/next_ae/features.py"
+CACHE = PRIVATE / "orientation_observations"
+MANIFEST = CACHE / "manifest.json"
+I_DIR = blocks.BLOCKS / "I"
+
+
+def width(name):
+    if name not in WIDTHS:
+        raise ValueError("Unregistered orientation arm")
+    return WIDTHS[name]
+
+
+def source(name):
+    """Expose I's exact r and q before its median, sharing one detection per ECG."""
+    size = width(name)
+    original = cross_design.source("AC")
+    if not size:
+        return original
+    text = _once(original.decode("utf-8"), "def _repolarization(x):", "def _ae_beats(x):")
+    text = _once(text, "return _i_summary(r, q)", "return r, q")
+    fallback = "return np.zeros(144), np.zeros(144), np.zeros(288), np.zeros(288)"
+    text = _once(text, fallback, "return np.empty((0, 12, 12)), np.empty((0, 12))\n\n\n"
+                 "def _repolarization(x):\n    r, q = _ae_beats(x)\n"
+                 "    if len(q):\n        return _i_summary(r, q)\n    " + fallback)
+    text = _once(text, "block_I(strip)[2][:639]", f'_ae_row("{name}", strip)')
+    marker = 'FEATURE_NAMES += tuple("Irel." + str(i) for i in range(639))'
+    text = _once(text, marker, f'FEATURE_NAMES += tuple("{name}." + str(i) for i in range({size}))\n' + marker)
+    src = (text + "\n" + FRAGMENT.read_text(encoding="utf-8")).encode("utf-8")
+    audit_source(src, "inference.py")
+    return src
+
+
+def _inputs():
+    return dict(base=observe.observation_inputs(), fisher=observe.digest(observe.OBS / "manifest.json"),
+                ac=observe.digest(cross_design.MANIFEST), i=observe.digest(I_DIR / "manifest.json"),
+                extractor=observe.digest(Path(__file__)), fragment=observe.digest(FRAGMENT),
+                program=sha256(source("AE")).hexdigest(), codes=list(CODES))
+
+
+def _check(data, valid):
+    if (valid.ndim != 1 or valid.dtype != np.bool_ or data.shape != (len(valid), 4, 1584)
+            or data.dtype != np.float64 or not np.isfinite(data).all() or data[~valid].any()
+            or np.any(abs(data) > 2 / np.sqrt(24.) + 1e-12)):
+        raise ValueError("Invalid AE observations or fallback")
+
+
+def encode(inf, waves, old):
+    """Compute all new arms once and check I's legacy suffix for every record."""
+    if old.shape != (len(waves), 288) or not np.isfinite(old).all():
+        raise ValueError("Invalid Irel reference")
+    out = np.empty((len(waves), len(CODES), 1584))
+    valid = np.empty(len(waves), dtype=bool)
+    for i, x in enumerate(waves):
+        r, q = inf._ae_beats(x)
+        valid[i] = len(q) != 0
+        reference = inf._i_summary(r, q)[2] if valid[i] else np.zeros(288)
+        if not np.array_equal(reference, old[i]):
+            raise ValueError("Irel suffix changed")
+        codes = inf._ae_codes(q, r, CODES)
+        out[i] = np.stack([codes[k] for k in CODES])
+    _check(out, valid)
+    return out, valid
+
+
+def _part(job):
+    key, ids, expected = job
+    ref = I_DIR / (key + ".npz")
+    if observe.digest(ref) != expected:
+        raise ValueError("Changed Irel observations")
+    with np.load(ref, allow_pickle=False) as saved:
+        old = saved["Irel"][:, 351:]
+    with threadpool_limits(1), _modules(_compile("inference.py", source("AE"))) as mod:
+        data, valid = encode(mod.inference, observe.raw_data()[ids], old)
+    path = CACHE / (key + ".npz")
+    observe.save(path, rows=ids, codes=data, valid=valid)
+    return key, observe.digest(path)
+
+
+def prepare(workers=5):
+    start = perf_counter()
+    if MANIFEST.exists():
+        raise ValueError("AE cache already complete. Use load() to verify it.")
+    nested.verify_inputs()
+    _, fold = observe.index()
+    p_shards._manifest(fold)  # Includes the grouped-fit raw waveform digest.
+    inputs, training = _inputs(), cross_design._training(fold)
+    prior = json.loads((I_DIR / "manifest.json").read_bytes())
+    chunks = list(observe.chunks(fold))
+    if (prior["source"] != sha256(blocks.block_source("I")).hexdigest()
+            or set(prior["hashes"]) != {k for k, _ in chunks}):
+        raise ValueError("Irel source or shards changed")
+    jobs = [(k, ids, prior["hashes"][k]) for k, ids in chunks]
+    hashes = {}
+    with ProcessPoolExecutor(workers) as pool:
+        for k, digest in pool.map(_part, jobs):
+            hashes[k] = digest
+            if len(hashes) % 5 == 0:
+                print("AE shards", len(hashes), "/", len(jobs), f"{perf_counter()-start:.1f}s", flush=True)
+    if (inputs != _inputs() or training != cross_design._training(fold)
+            or set(hashes) != set(prior["hashes"])):
+        raise ValueError("Changed or incomplete AE extraction")
+    tmp = MANIFEST.with_suffix(".tmp")
+    tmp.write_text(json.dumps(dict(inputs=inputs, training=training, hashes=hashes), indent=2), encoding="utf-8")
+    tmp.replace(MANIFEST)
+
+
+def _read(fold, *, codes):
+    lock = json.loads(MANIFEST.read_bytes())
+    keys = p_shards._manifest(fold)
+    if (set(lock) != {"inputs", "training", "hashes"} or lock["inputs"] != _inputs()
+            or lock["training"] != cross_design._training(fold) or set(lock["hashes"]) != set(keys)):
+        raise ValueError("Changed AE inputs, groups or shard set")
+    valid, seen = np.zeros((2, len(fold)), dtype=bool)
+    arms = {k: np.empty((len(fold), width(k))) for k in CODES} if codes else {}
+    for key, rows in observe.chunks(fold):
+        path = CACHE / (key + ".npz")
+        if observe.digest(path) != lock["hashes"][key]:
+            raise ValueError("Changed AE shard digest")
+        with np.load(path, allow_pickle=False) as data:
+            if (set(data.files) != {"rows", "valid", "codes"} or not np.array_equal(data["rows"], rows)
+                    or np.any(np.diff(rows) <= 0) or seen[rows].any()):
+                raise ValueError("Changed AE shard layout or row order")
+            present = data["valid"]
+            if present.shape != rows.shape or present.dtype != np.bool_:
+                raise ValueError("Invalid AE support")
+            if codes:
+                values = data["codes"]
+                _check(values, present)
+                for j, name in enumerate(CODES):
+                    arms[name][rows] = values[:, j]
+            valid[rows], seen[rows] = present, True
+    if not seen.all():
+        raise ValueError("Missing AE observations")
+    if codes:
+        arms.update(AEsym=arms["AE"][:, :792], AEskew=arms["AE"][:, 792:], AEoff=arms["AE"][:, :0])
+    return valid, arms
+
+
+def support(fold):
+    """True for at least one usable I beat, independently of the AC sampling mask."""
+    return _read(fold, codes=False)[0]
+
+
+def load(held, fold):
+    observe.token(held)
+    return _read(fold, codes=True)[1]
+
+
+if __name__ == "__main__":
+    with threadpool_limits(1):
+        if not MANIFEST.exists():
+            prepare()
+        _, assignment = observe.index()
+        present, features = _read(assignment, codes=True)
+        print("Verified AE", len(assignment), int(present.sum()), "supported", observe.digest(MANIFEST))
