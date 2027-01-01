@@ -4,17 +4,19 @@
 
 | 字段 | 当前值 |
 | :--- | :--- |
-| **当前活跃代数（Active Gen）** | `Gen-3`，接手 Phase 5。Phase 1–4 已完成，Track A 定稿候选为完整 T。 |
-| **交接前最新成果提交** | `4fae1e1735e948140c274036cbc679b80878a981`，已与 GitHub 主分支核对。交接提交只更新本文件。 |
+| **当前活跃代数（Active Gen）** | `Gen-3`，Phase 1–5 已完成。完整 T 的唯一正式终测已消耗。 |
+| **最新成果提交** | `34af831768064fbc36e3e6b95627223ff1234fed`，与 GitHub 主分支核对一致。此后的状态提交只更新本文件。 |
 | **主工作区路径** | `C:\Users\jguo121\Documents\NKW\HL_ECG` |
 | **GitHub 同步（所有接棒代强制执行）** | `origin` = [ryanguo13/HL_ECG](https://github.com/ryanguo13/HL_ECG)，首次推送至 `c1fe6b7`。每次阶段性本地提交后及交接启动前必须立即执行 `git push origin main`，包括独立的 `HANDOFF.md` 提交。核对远端 SHA 与本地 HEAD 一致。严格遵守 `.gitignore`，严禁推送大缓存、原始数据与未封存的 Fold 10 数据。 |
 | **Orca 工作区选择器** | `identity:wt2:local:f09379bf-6c79-4114-8161-73647a596904` |
 | **模型与推理档位契约** | `codex` / `gpt-6.3-astra` / `xhigh`（主对话、原生 subagent 与 Orca worker 一致） |
 | **上下文窗口交接区间** | `70.0% – 80.0%`（由 `scripts/check_context_window.py` 实时判定） |
-| **Fold 10 测试集封存状态** | **`LOCKED`（未触碰 — 严禁在 Phase 5 `freeze.md` + `seal.sha256` 完成前读取）** |
+| **Fold 10 测试集封存状态** | **`CLAIMED`，2,155 条已完成唯一终测。禁止重新领取、删除凭据、改动封存或重读测试记录。** |
 | **Python 解释器** | `C:\Users\jguo121\Documents\MyCAD\.venv\Scripts\python.exe` |
 
 ## 2. 已完成基线与最新提交
+
+- **Gen-3 验收**。正式结果见[报告](results/reports/phase5.md)、[交互图](results/figures/phase5.html)和[汇总](results/benchmarks/phase5.json)。阶段提交依次为 `60edfa0` 预注册、`c3c744b` 演练、`72c79f8` 封存、`4d40b1d` 领取凭据、`d33a83b` 配对、`dee2b05` 附录和 `34af831` 报告。完整 `python -B -m pytest -q -W error` 为 401 passed。只读统计重算与公开 JSON 完全相同。原生代理均已完成，本运行时未提供独立 `close_agent`，已通过代理列表确认零在途子任务。没有启动 Orca worker。
 
 - **Gen-2 交接验收**。在 `4fae1e1` 复验 `python -B -m pytest -q -W error`，349 项通过。两轮独立四选一及各自胜者的删减、S/U 的分块正则对照已完成。21 条策略登记，新增 36 组逐行配对（两轮各 15，R 的交叉对照 2，S/U 分块 4）。完整 T 的 fit 条件留一 0.93520018，Fold 9 Macro-AUROC 0.92706029。原生子代理均已完成。本运行时没有独立 `close_agent`，已用代理列表确认无在途子任务。未启动 Orca worker。所有阶段提交均已推送。未创建真实 `policies/selected/`、终测领取记录或 `results/cache/frozen_run/`。
 - **Phase 4 可复现入口**。阅读[第一轮裁决](arena/round1/research.md)、[第二轮裁决](arena/round2/research.md)、[部署前沿](arena/pareto.md)与[构建、复现和逐行核查](policies/candidates/tournament.md)。两轮预注册分别为 `5804f54`、`7b70d25`，四支实现分别为 `7be2e0f`、`a6a02f3`，结果分别为 `6330ea3`、`4fae1e1`。评测底座及原有策略未改动。
@@ -39,38 +41,37 @@
 
 | 策略 | 状态 | `fit` LOOCV Macro-AUROC | `dev` (Fold 9) Macro-AUROC | `test` (Fold 10) Macro-AUROC | 部署体积 | 备注 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| `seed_v0` | Phase 2 基准 | 0.90042771 | 0.89553763 | `LOCKED` | 18,200 B | CPU P95 1.167 ms，调阈值 F1 0.70682 |
-| `seed_univariate` | 已剪枝对照 | 0.89763052 | 0.89433454 | `LOCKED` | 15,690 B | CPU P95 1.094 ms，调阈值 F1 0.70679 |
-| `F2` | 含离群拍残差 | 0.92067076 | 0.91228596 | `LOCKED` | 51,865 B | 调阈值 F1 0.74000 |
-| `F2_pruned` | F2 内优胜 | 0.92147687 | 0.91292600 | `LOCKED` | 48,494 B | 调阈值 F1 0.73860 |
-| `F3` | 形态规则 | 0.92588772 | 0.91901322 | `LOCKED` | 41,676 B | 调阈值 F1 0.74991 |
-| `F3_pruned` | 删五项电压量 | 0.92582022 | 0.91837623 | `LOCKED` | 41,488 B | 调阈值 F1 0.75024 |
-| `F4` | 分带小波与 SPD | 0.91633559 | 0.90892235 | `LOCKED` | 52,864 B | 调阈值 F1 0.73168 |
-| `F1` | 条件留一，固定 fit 词典 | 0.92668758 | 0.91556895 | `LOCKED` | 70,300 B | 调阈值 F1 0.74573 |
-| `F5` | 嵌套留一 | 0.90319928 | 0.89868675 | `LOCKED` | 23,062 B | 调阈值 F1 0.71192 |
-| `W` | HYP 单项交互 | 0.92588993 | 0.91901979 | `LOCKED` | 41,905 B | 调阈值 F1 0.74903 |
-| `X` | 心拍同步与节律 | 0.93208874 | 0.92463261 | `LOCKED` | 70,211 B | 调阈值 F1 0.75613 |
-| `Y` | 第一轮晋级 | 0.93347191 | 0.92578452 | `LOCKED` | 93,843 B | 调阈值 F1 0.76058 |
-| `Z` | 小波与协方差 | 0.92883588 | 0.91990999 | `LOCKED` | 76,359 B | 调阈值 F1 0.75232 |
-| `Y_pruned` | 去掉二阶 Fisher | 0.93134958 | 0.92485599 | `LOCKED` | 79,147 B | 调阈值 F1 0.76035 |
-| `R` | Y 加 X 同步块 | 0.93523948 | 0.92616149 | `LOCKED` | 122,387 B | 调阈值 F1 0.75829 |
-| `S` | Y 加分带对数协方差 | 0.93295704 | 0.92528300 | `LOCKED` | 113,952 B | 调阈值 F1 0.76313 |
-| `T` | 第二轮晋级，Full | 0.93520018 | 0.92706029 | `LOCKED` | 115,082 B | 调阈值 F1 0.76243 |
-| `U` | 分时相 Fisher | 0.93440943 | 0.92505521 | `LOCKED` | 124,862 B | 调阈值 F1 0.76048 |
-| `T_pruned` | 去偶对称项，Compact | 0.93447728 | 0.92642197 | `LOCKED` | 104,555 B | 调阈值 F1 0.76182 |
-| `S_block` | 归因，新增块惩罚 ×10 | 0.93340729 | 0.92603147 | `LOCKED` | 113,987 B | 调阈值 F1 0.76066 |
-| `U_block` | 归因，与 U 逐位相同 | 0.93440943 | 0.92505521 | `LOCKED` | 124,862 B | 调阈值 F1 0.76048 |
+| `seed_v0` | Phase 2 基准 | 0.90042771 | 0.89553763 | 未终测 | 18,200 B | CPU P95 1.167 ms，调阈值 F1 0.70682 |
+| `seed_univariate` | 已剪枝对照 | 0.89763052 | 0.89433454 | 未终测 | 15,690 B | CPU P95 1.094 ms，调阈值 F1 0.70679 |
+| `F2` | 含离群拍残差 | 0.92067076 | 0.91228596 | 未终测 | 51,865 B | 调阈值 F1 0.74000 |
+| `F2_pruned` | F2 内优胜 | 0.92147687 | 0.91292600 | 未终测 | 48,494 B | 调阈值 F1 0.73860 |
+| `F3` | 形态规则 | 0.92588772 | 0.91901322 | 未终测 | 41,676 B | 调阈值 F1 0.74991 |
+| `F3_pruned` | 删五项电压量 | 0.92582022 | 0.91837623 | 未终测 | 41,488 B | 调阈值 F1 0.75024 |
+| `F4` | 分带小波与 SPD | 0.91633559 | 0.90892235 | 未终测 | 52,864 B | 调阈值 F1 0.73168 |
+| `F1` | 条件留一，固定 fit 词典 | 0.92668758 | 0.91556895 | 未终测 | 70,300 B | 调阈值 F1 0.74573 |
+| `F5` | 嵌套留一 | 0.90319928 | 0.89868675 | 未终测 | 23,062 B | 调阈值 F1 0.71192 |
+| `W` | HYP 单项交互 | 0.92588993 | 0.91901979 | 未终测 | 41,905 B | 调阈值 F1 0.74903 |
+| `X` | 心拍同步与节律 | 0.93208874 | 0.92463261 | 未终测 | 70,211 B | 调阈值 F1 0.75613 |
+| `Y` | 第一轮晋级 | 0.93347191 | 0.92578452 | 未终测 | 93,843 B | 调阈值 F1 0.76058 |
+| `Z` | 小波与协方差 | 0.92883588 | 0.91990999 | 未终测 | 76,359 B | 调阈值 F1 0.75232 |
+| `Y_pruned` | 去掉二阶 Fisher | 0.93134958 | 0.92485599 | 未终测 | 79,147 B | 调阈值 F1 0.76035 |
+| `R` | Y 加 X 同步块 | 0.93523948 | 0.92616149 | 未终测 | 122,387 B | 调阈值 F1 0.75829 |
+| `S` | Y 加分带对数协方差 | 0.93295704 | 0.92528300 | 未终测 | 113,952 B | 调阈值 F1 0.76313 |
+| `T` | 唯一终测，Full | 0.93520018 | 0.92706029 | **0.92177233** | 115,082 B | 使用 dev 阈值，dev / test F1 为 0.76243 / 0.74779 |
+| `U` | 分时相 Fisher | 0.93440943 | 0.92505521 | 未终测 | 124,862 B | 调阈值 F1 0.76048 |
+| `T_pruned` | 去偶对称项，Compact | 0.93447728 | 0.92642197 | 未终测 | 104,555 B | 调阈值 F1 0.76182 |
+| `S_block` | 归因，新增块惩罚 ×10 | 0.93340729 | 0.92603147 | 未终测 | 113,987 B | 调阈值 F1 0.76066 |
+| `U_block` | 归因，与 U 逐位相同 | 0.93440943 | 0.92505521 | 未终测 | 124,862 B | 调阈值 F1 0.76048 |
 
 Y、Y_pruned 和所有第二轮策略的留一均以固定 fit 词典为条件。完整 T 的 dev Macro-AUPRC 0.82297900，Macro-F1 在 0.5 / 各自调阈值为 0.73893991 / 0.76242829。原登记单线程 CPU P95 5.023375 ms。Micro 为 seed_univariate，Compact 为 T_pruned，Full 为 T。三档独立推理，Track A 唯一终测对象为完整 T。
 
-## 4. `Gen-3` 立即执行队列（Phase 5）
+## 4. Phase 5 已验收，后续仅做只读复核
 
-1. **核验交接及封存状态。** 启动按 `AGENTS.md` 依次完整阅读四份文件。指定解释器加 `-B` 核对本代会话 ID 与上下文，确认交接提交父提交为 `4fae1e1`，核对本地和远端 SHA。每次阶段提交立即推送，重实验前、子阶段、子代理收束和提交后检查窗口。不要重复启动主对话。
-2. **先复核已选 T，避免重新选型。** 运行 `python -B -c "from scripts.tournament import checked_run, ROOT; print(checked_run(ROOT, 'T').report['weights_sha256'])"`。缓存为 `results/cache/sources/T` 和 `results/cache/T`。权重应为 `d89d62afe92516c41f7fdab64d7415d02329b889552df29d25ee224cc7d0ba45`，推理源码为 `14582fd0dd6f7e1f419cb486ce47979f140ba2ad3e0dca756a03c688f5d616e0`。原始阈值按五列为 0.470、0.155、0.320、0.300、0.185，直接使用已验证的 `thresholds.npy` 字节。不要从显示值重建。无缓存时看[第二轮复现](policies/candidates/tournament.md)重建同版，核实登记，不覆盖已有文件。
-3. **先做 Phase 5 的封存前排练。** `python -B -m scripts.frozen_run` 无参数只写临时合成包，Gen-2 已通过。读 [评测口径与严格清单](harness/README.md)、`harness/seal.py`、`harness/evaluate_policy.py`、`scripts/frozen_run.py` 和 `scripts/reference_pairs.py`。派发独立子代理用合成输入检查真实接线和单次故障恢复，准备 Track B、23 子类及 100 Hz 附录，确保主赛道一次性读数和其他模态严格隔离。不要将任意带 test 成员的真实基线归档用于封存前排练。
-4. **正式定稿和单次领取。** 预先写清分析计划、实际范围与可用配对基线。仅当 Phase 5 就绪时，按只读底座格式写入 `policies/selected/freeze.md`、`choice/` 三件套和 `seal.sha256`，核实源码、权重和阈值与原登记一致。单独提交并推送已评审的定稿。禁止推送原始数据、缓存或逐条测试结果。校验实际清单摘要后，使用 `python -B -m scripts.frozen_run --execute <清单文件本身的SHA256>` 一次。走已有 `evaluate_frozen()`，禁止另行直接调用或重训。真实领取在读取前即永久消耗。检查 `policies/selected/fold10.claim` 与本地 `results/cache/frozen_run/result.npz`，只用 `load_result(expected_digest=...)` 读回。发生故障先保护现有凭据与部分输出，禁止重试已领取的终测。
-5. **配对与报告。** 仅在封存后核验 MyCAD `results/cache/master_eval_probs.npz` 与 `results/logs/master_12_24_36_comparison.json`。已查生成源码和文件名，未打开实存内容。核对 `evaluate_12_24_36_suite.py`、`utils/ptbxl_data.py` 的 H5 原序、官方折、过滤、无洗牌和类序，缓存没有行 ID，相同标签的换序不能仅靠比真值排除。使用 `scripts.reference_pairs.reference_pairs` 的内存接口，传入已核验的 dev/test 数组、主汇总中的 class_names 和可用的 Hybrid 原始权重，执行 seed=2026 的 1,000 次配对抽样，列出 95% CI、双侧 p 和有效对数。12/24/36 与 Hybrid 分开解释。其他模型在 `run_track_a.py` 仅查到汇总和权重，需查明有无同源逐条概率。禁止从汇总推算配对显著性或加载神经网络。明确无法配对的项。
-6. **Track B 与泛化附录。** B3 使用单独的等权 HL 与 A4b 12-Lead 概率平均、dev 调阈值，绝不回流到 T。B1 二值观测量在 `policies/track_b/mask_features.py`，仅已做合成测试。24 通道为前 12 QRS、后 12 STT，RR 用多导联 QRS 中心间距代理。需另行完成 beat_aligned 的隔离数据桥、B1/B2 单一统计头与复核，落实 23 子类 / 100 Hz 附录。若单次封存边界与附录读取存在冲突，保留原底座和领取纪律，先用 fit/dev 完成可验证部分并说明限制。更新研究报告与 README。
+1. **终测次数已用尽。** [完整 T 封存目录](policies/selected/)与 [fold10.claim](policies/selected/fold10.claim) 必须永久保留。清单文件的 SHA-256 为 `0a45e325d0d217076c1dac72b5f8d4d2c8cb370579c70a2e149847040ba22624`。不可再次执行正式终测，不得通过重建工作树、重封存或其他入口读取测试记录。开发阶段的未领取说明仅为历史记录。
+2. **仅回读归档。** 本机 `results/cache/frozen_run/result.npz` 文件的 SHA-256 为 `b06c93dbf7510fa36edae704465887527c8085af075077d7b5da547a3cafa624`。只用 `load_result(expected_digest=...)` 或已核验的 `python -B -m scripts.phase5_analysis` 读回。没有本机缓存时使用公开汇总和 `tests/test_phase5_release.py`。禁止提交数据、逐条概率或临时缓存。
+3. **主结果。** T 的 test Macro-AUROC 0.92177233 [0.91423, 0.92871]，Macro-AUPRC 0.81351609，0.5 和 dev 阈值 Macro-F1 为 0.72637443 和 0.74778638。CPU 单线程 P95 4.77633 ms。达到 Tier 2。T 减 A4b 12 为 −0.006506，配对 95% 区间 [−0.011182, −0.001750]，双侧 p = 0.00999。B3 等权平均 AUROC 为 0.93171893，比 A4b 12 高 0.003441（p = 0.00200），比 Hybrid 高 0.000928（p = 0.30969）。B3 未证明显著超过 Hybrid，不属于纯 HL。
+4. **复核边界。** 已重放 MyCAD 12、24、36、两项 12+24 与 Hybrid 的 168 项历史点值。九组比较各 28 项，seed 2026 的 1,000 次共享重抽样均有效。MyCAD 归档没有行 ID，无法排除同标签换序。RF_PSF、CardiacCRT、Euclidean_SSM、CRT 只有[历史汇总](results/benchmarks/historical.md)，未推算配对检验。
+5. **附录只用 fit/dev。** [掩码](results/reports/masks.md)的 19,218 条均与参考逐位相同，B1、B2、B2_block 的 dev AUROC 为 0.84542845、0.92480735、0.92675127。[泛化附录](results/reports/transfer.md)的 23 子类 AUROC/AUPRC 为 0.91669250/0.46125350。100 Hz 原 T 的 AUROC 为 0.90197450，和 500 Hz H5 有幅度及预处理差异。未读测试集的额外模态，所有结果均不回流 T。
 
 ## 5. 关键发现与已淘汰假设（随代数累加）
 
@@ -90,4 +91,4 @@ Y、Y_pruned 和所有第二轮策略的留一均以固定 fit 词典为条件�
 | `Gen-0`（Antigravity 规划会话） | Done | `ab9146f` → Relay Bootstrap Commit | 完成 `PLAN.md`、Git 初始化及 Codex 接力/监控设施，派发 `Gen-1` | N/A |
 | `Gen-1`（Codex `gpt-6.3-astra` `xhigh`） | Done | `c1fe6b7` → `99e7774` | Phase 1–3 完成，229 项测试通过，完整 F3 晋级。触发 HANDOFF_NOW，Fold 10 仍封存。 | 70.05% 触发 |
 | `Gen-2`（Codex `gpt-6.3-astra` `xhigh`） | Done | `9229cdd` → `4fae1e1` | 两轮锦标赛、剪枝、归因与三档部署完成，349 项测试通过。已合成排练单次落盘。Fold 10 仍封存。 | 71.17% 触发 |
-| `Gen-3`（Codex `gpt-6.3-astra` `xhigh`） | Active | 起于 Gen-2 独立交接提交 | Phase 5 封存前排练、完整 T 单次终测、配对和附录 | 待检查 |
+| `Gen-3`（Codex `gpt-6.3-astra` `xhigh`） | Done | `91a5fba` → `34af831` | Phase 5 封存、唯一终测、九组配对、三项开发集附录与报告全部完成。401 项测试通过。 | 验收时 59.29%，未触发交接 |
