@@ -12,7 +12,7 @@ from threadpoolctl import threadpool_limits
 from harness.audit_rules import audit_source, runtime_guard
 from policies.candidates.next_e import heads, solver
 from .blocks import load_blocks
-from .observe import (OBS, PARTS, assemble, chunks, dictionaries, digest, index,
+from .observe import (OBS, PARTS, assemble, chunks, dictionaries, digest, index, observation_inputs,
                       package, save, token, training_indices)
 from .split import FOLDS, PRIVATE, ROOT
 
@@ -45,8 +45,10 @@ def t_matrix(held, fold):
 def verify_inputs():
     dictionaries()
     lock = json.loads((OBS / "manifest.json").read_bytes())
+    if lock["inputs"] != observation_inputs():
+        raise ValueError("Dictionary/observation mismatch")
     for key, _ in chunks(index()[1]):
-        if lock[key] != digest(OBS / (key + ".npz")):
+        if lock["hashes"][key] != digest(OBS / (key + ".npz")):
             raise ValueError("Observation hash mismatch")
 
 

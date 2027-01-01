@@ -4,7 +4,7 @@ from sklearn.metrics import roc_auc_score
 
 from scripts.next_hl import nested
 from scripts.next_hl.blocks import WIDTH, extract, inference
-from harness.evaluate_policy import _compile
+from harness.evaluate_policy import _compile, _modules
 
 
 def test_schur_path_matches_full_block_solve_with_constant():
@@ -60,3 +60,29 @@ def test_block_builder_is_audited(letter):
         _compile("inference.py", inference(name))
         if name != "X":
             assert a.shape == (2, WIDTH[name])
+
+
+@pytest.mark.parametrize("name", ["A", "A0", "A1", "B", "B0", "C", "C0", "C1", "D", "D0", "D1"])
+def test_block_columns_are_shared_by_all_inference_paths(name):
+    x = np.random.default_rng(101).normal(size=(2, 12, 5000)).astype(np.float32)
+    with nested.package() as mod:
+        d = mod.training.fit_dictionary(x)
+    n = 1895 + WIDTH[name]
+    with _modules(_compile("inference.py", inference(name))) as mod:
+        inf = mod.inference
+        model = inf.Predictor(dict(**d, coef=np.zeros((n, 5)), bias=np.zeros(5),
+                                   slope=np.ones(5), offset=np.zeros(5)))
+        batch = inf.features_batch(x, d)
+        assert batch.shape == (2, n)
+        for i, row in enumerate(x):
+            np.testing.assert_allclose(batch[i], inf.features(row, d), atol=1e-12)
+            np.testing.assert_allclose(batch[i], model.observe(row)[0], atol=1e-12)
+
+
+def test_stale_observations_rejected_before_grid(monkeypatch, tmp_path):
+    monkeypatch.setattr(nested, "OBS", tmp_path)
+    monkeypatch.setattr(nested, "dictionaries", lambda: {})
+    monkeypatch.setattr(nested, "observation_inputs", lambda: {"dictionaries": "new"})
+    (tmp_path / "manifest.json").write_text('{"inputs":{"dictionaries":"old"}}')
+    with pytest.raises(ValueError, match="mismatch"):
+        nested.verify_inputs()

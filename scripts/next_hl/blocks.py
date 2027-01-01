@@ -45,9 +45,11 @@ def inference(branch):
         return block_source(branch)
     letter = branch[0]
     pos = 0 if branch in ("A1", "C1") else VARIANTS[letter].index(branch)
-    measure = f"block_{letter}(x)[{pos}][:{WIDTH[branch]}]"
+    measure = f"block_{letter}(strip)[{pos}][:{WIDTH[branch]}]"
     src = block_source(letter).decode()
-    src = _once(src, "        z = matrix[0]\n", f"        z = np.concatenate((matrix[0], {measure}))\n")
+    src = _once(src, "    return np.concatenate((base, codes, bounded, bounded ** 2), axis=1), checks",
+                f"    added = np.stack([{measure} for strip in x])\n"
+                "    return np.concatenate((base, codes, bounded, bounded ** 2, added), axis=1), checks")
     src += f'\nFEATURE_NAMES += tuple("{branch}." + str(i) for i in range({WIDTH[branch]}))\n'
     return src.encode()
 

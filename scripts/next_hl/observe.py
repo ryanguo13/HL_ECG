@@ -4,7 +4,6 @@ from concurrent.futures import ProcessPoolExecutor
 from hashlib import sha256
 from itertools import combinations
 import json
-from pathlib import Path
 from time import perf_counter
 
 import h5py
@@ -213,7 +212,15 @@ def run(workers=5):
             hashes[key] = value
             if len(hashes) % 10 == 0:
                 print(f"{len(hashes)} shards in {perf_counter()-start:.1f}s", flush=True)
-    (OBS / "manifest.json").write_text(json.dumps(hashes, indent=2), encoding="utf-8")
+    manifest = dict(inputs=observation_inputs(), hashes=hashes)
+    (OBS / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+
+
+def observation_inputs():
+    """Prevent a partial refit from being paired with older observation shards."""
+    return dict(split=digest(MANIFEST), raw=(PRIVATE / "raw.sha256").read_text(encoding="ascii"),
+                dictionaries=digest(DIC / "manifest.json"),
+                source=sha256(t_sources()[0]).hexdigest())
 
 
 if __name__ == "__main__":
