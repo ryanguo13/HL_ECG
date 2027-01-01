@@ -4,8 +4,8 @@
 
 | 字段 | 当前值 |
 | :--- | :--- |
-| **当前活跃代数（Active Gen）** | `Gen-17` 继续纯 HL 冲击 Tier 3。Gen-16 仅用分组 fit 复盘 AE 并实测 AF。AF 五折宏平均 **0.93520473**，较 AC +0.00002946，四折提高，未过宏增益、HYP 保护及 AFqrank 对照。**AC 仍为 fit 胜者，0.93517527**。原 T 不变。P、V、AA、AB、AC、AD、AE、AF 禁入 dev，K 的 Fold 9 验收已结束，唯一终测已消耗。 |
-| **最新实验复核提交** | `4607c1775bf7f9fba36774ab08af77bba4e36710`，已推送核对 GitHub 主分支。独立交接提交只更新本文件。 |
+| **当前活跃代数（Active Gen）** | `Gen-18` 继续纯 HL 冲击 Tier 3。Gen-17 仅用分组 fit 复盘 AF 并实测 AG。AG 五折宏平均 **0.93527213**，较 AC +0.00009686，五折提高，29 项仅宏增益未过。**AC 仍为 fit 胜者，0.93517527**。不降低 +0.00010 的要求。原 T 不变。P、V、AA、AB、AC、AD、AE、AF、AG 禁入 dev，K 的 Fold 9 验收已结束，唯一终测已消耗。 |
+| **最新实验复核提交** | `445581e9b069708363c1117a2a9ebfc362732a6a`，已推送核对 GitHub 主分支。独立交接提交只更新本文件。 |
 | **主工作区路径** | `C:\Users\jguo121\Documents\NKW\HL_ECG` |
 | **GitHub 同步（所有接棒代强制执行）** | `origin` = [ryanguo13/HL_ECG](https://github.com/ryanguo13/HL_ECG)，首次推送至 `c1fe6b7`。每次阶段性本地提交后及交接启动前必须立即执行 `git push origin main`，包括独立的 `HANDOFF.md` 提交。核对远端 SHA 与本地 HEAD 一致。严格遵守 `.gitignore`，严禁推送大缓存、原始数据与未封存的 Fold 10 数据。 |
 | **Orca 工作区选择器** | `identity:wt2:local:f09379bf-6c79-4114-8161-73647a596904` |
@@ -15,6 +15,9 @@
 | **Python 解释器** | `C:\Users\jguo121\Documents\MyCAD\.venv\Scripts\python.exe` |
 
 ## 2. 已完成基线与最新提交
+
+- **Gen-17 执行记录。** 起于 `96252cd`。[AF 阈值与低分配对](arena/next/af_threshold.md) `18c0780`、[同对匹配](arena/next/af_pairs.md)和[原分分账](arena/next/af_margins.md) `82eda03`、[轨迹退化](arena/next/af_trajectory.md) `93d2cd0`。独立提交并推送核实 [AG 注册](arena/next/transfer_preregister.md) `ff403ac` 后才提取和训练。判据与配对 `61e1a0b`、分区求解及独立方程 `092af7a`、提取与单条推理 `d354e36`、[独立波形核对](arena/next/transfer_verify.json)和登记复核代码 `54946b1`、[得分](arena/next/grouped_transfer.json)和[同对回退](arena/next/transfer_cases.json) `369aa8a`、[重放](arena/next/transfer_replay.json)、[部署](arena/next/deploy_transfer.json)、[登记](arena/next/transfer_lineage.csv)与[裁决](arena/next/transfer_research.md) `445581e`。逐次立即推送核对。
+- **Gen-17 验收。** 70 个分片，旧 Irel 639 列逐条一致。160 条有支持、18 条缺 I 有效拍及 26 条 AC 缺窗，后两组无交集。独立复算最大误差 <3.78×10⁻¹⁵。15 个训练分区、七臂六格五输出、35 个外折头。训练及留出控制原分差 <6.00×10⁻¹⁴，正规方程残差 <1.10×10⁻¹¹。AG 最大包体 207,657 字节，单线程 CPU P95 折均 30.27 ms，正反序逐位一致。AF 合成例中的相邻双非零步计数由 2 修正为 1。指定解释器 `python -B -m pytest -q -W error` 加文件名匹配 `^test_next_(af_|transfer|alignment|orientation|conditional|cross|direction|subspace|enrichment|occupancy|masked_ridge|metrics)`，711 项通过。发布与报告 12 项通过。交接复验 transfer_release、transfer_report、transfer_verify、四个 af_ 复盘共 59 项通过。三位指定配置原生子代理均完成，当前运行时无独立 close_agent，列表核实零在途子任务。未启动 Orca worker。主上下文首次报告 70.35% 后只做收尾。未访问 dev 数据、终测记录或归档、外部预测与关键点，原封存和底座未改。
 
 - **Gen-16 执行记录。** 起于 `ced1f9d`。[AE 固定阳性与相位分账](arena/next/ae_matched.md) `3d21c5e`、[同对分层](arena/next/ae_pairs.md)与[原分分解](arena/next/ae_margins.md) `d183d6f`、[主峰时间和相位能量](arena/next/ae_phase.md) `960fb2c`。独立提交推送核实 [AF 注册](arena/next/alignment_preregister.md) `d1ed52b` 后才提取和训练。判据和配对 `fb1525c`、提取与推理 `6fa8d05`、求解与独立方程 `e5449b3`、复算代码 `195392c`、[波形核验](arena/next/alignment_verify.json) `e48cdb6`、[分数](arena/next/grouped_alignment.json)和[同对回退](arena/next/alignment_cases.json) `a8491d9`、[重放](arena/next/alignment_replay.json)、[部署](arena/next/deploy_alignment.json)、[登记](arena/next/alignment_lineage.csv)、[交集](arena/next/alignment_overlap.json)与[裁决](arena/next/alignment_research.md) `cec4d02`，AF 独有翻转和三张表复核 `4607c17`。各次提交均立即推送核对。
 - **Gen-16 验收。** 70 个分片，旧 Irel 639 列逐条一致。160 条有支持及 18 条缺 I 有效拍、26 条 AC 缺窗，后两组无交集，独立复算误差 <3.78×10⁻¹⁵。15 训练分区，七臂六格五输出，35 个外折头，全格训练和留出控制原分差 <6.00×10⁻¹⁴，正规方程残差 <1.10×10⁻¹¹。AF 最大包体 223,124 字节、CPU 单线程 P95 折均 42.24 ms，正反序逐位一致。第一次重放因得分文件尚未生成被拒，完整计分后重放成功，无重训。发布测试沿用了 AE 维数，已更正为注册宽度。指定解释器 `python -B -m pytest -q -W error` 加文件名匹配 `^test_next_(ae_|alignment|orientation|conditional|cross|direction|subspace|enrichment|occupancy|masked_ridge|metrics)`，622 项通过。增加报告两项回归后，交接复验 alignment_release、alignment_overlap、alignment_verify 和四项 ae_ 复盘共 72 项通过。三位指定配置原生子代理两阶段均已完成，运行时无独立 close_agent，已通过列表确认零在途任务。未启动 Orca worker。首次 70.19% 触发 HANDOFF_NOW 后仅做收尾及交接。未访问 dev 数据、终测记录或归档、关键点与外部预测，原封存和底座未改。
@@ -281,7 +284,29 @@ T 的历史条件留一 / dev 仍为 **0.93520018 / 0.92706029**，K 的历史�
 | AFrrank | 0.93516746 | 0.93107513 | 0.91731475 | 14.38891% | 整个复极向量按长度排序 |
 | AFdot / AFwedge | 0.93521564 / 0.93517460 | 0.93113469 / 0.93094131 | 0.91749606 / 0.91748423 | 14.38461% / 14.43610% | 仅内积、仅面积，不得改选 |
 
-## 4. Gen-17 立即执行队列
+### 3.13 Gen-17 仅用 fit 的 AG 分组研究
+
+T 历史条件留一 / dev 仍为 **0.93520018 / 0.92706029**，K 历史限定 dev **0.92775715**。AC 至 AG 没有新增条件留一或 dev。下表按 17,072 条 fit 记录、14,817 名患者的五个外折内原分等权平均。反复用于探索的分组 fit 不能确认独立 Tier 3。
+
+| 方案 | Macro-AUROC | STTC AUROC | HYP AUROC | 伴 MI 的 STTC 逆序率 | 结论 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| **AC、AGoff** | **0.93517527** | 0.93093088 | 0.91749806 | 14.45723% | 保留 AC 为 fit 胜者 |
+| AG | 0.93527213 | 0.93101355 | 0.91789967 | 14.41617% | 宏增益差约 0.00000314，AUPRC 0.84295748 |
+| AGturn | 0.93512411 | 0.93088379 | 0.91728932 | 14.50294% | 参照段导联错向 |
+| AGiso | 0.93518308 | 0.93094231 | 0.91752562 | 14.43412% | 保留逐拍每块能量，去掉方向选择 |
+| AGrank | 0.93519285 | 0.93095353 | 0.91756327 | 14.41003% | 按被测段向量长度排序，不改选 |
+| AGq / AGr | 0.93521506 / 0.93524896 | 0.93096472 / 0.93100264 | 0.91766312 / 0.91779471 | 14.44341% / 14.42500% | 只留 Q / R，禁止改选 |
+
+## 4. Gen-18 立即执行队列
+
+1. 完整依次读 AGENTS.md、本文件、PLAN.md、skills/explore-ecg-policy/SKILL.md，核对交接父提交、Git 远端、上下文、封存清单 SHA 和领取凭据。读[分组规程](arena/next/preregister.md)、[复现](arena/next/reproduce.md)、[K 注册](arena/next/constraint_preregister.md)、[V 注册](arena/next/enrichment_preregister.md)、[AC 注册](arena/next/cross_preregister.md)及[裁决](arena/next/cross_research.md)、[AF 裁决](arena/next/alignment_research.md)、[阈值](arena/next/af_threshold.md)、[同对](arena/next/af_pairs.md)、[分差](arena/next/af_margins.md)、[轨迹](arena/next/af_trajectory.md)、[AG 注册](arena/next/transfer_preregister.md)与[裁决](arena/next/transfer_research.md)。用户要求继续所有进度，纯 HL 冲击 Tier 3，积极派发 gpt-6.3-astra xhigh 原生子代理。**仅分组 fit**。P、V、AA、AB、AC、AD、AE、AF、AG 禁入 dev。K 的 Fold 9 验收已结束，禁止重跑、恢复、动检查点或用其结果调参。终测权限已消耗，禁止重开、重测、读取 Fold 10 记录或归档、使用终测反馈、外部预测或关键点。
+2. **先确定 AG 修复了哪批配对。** 从[联合位图](arena/next/transfer_cases.json)以 AC 为起点交叉 AG、AGq、AGr、AGiso、AGturn、AGrank。再用同一批既有 AF 留出原分核查，尤其是 AC、AE 同判而 AF 独有的 HYP 新错、同一条 HYP 阳性兼作伴 MI 的 STTC 阴性时是否也有损失，以及兼有 MI 和 CD 的 HYP 阳性。无 STTC 的 HYP 对 AC 第 0、1 折净 −326、−46，其余三折 +127、+359、+294。伴 MI 的 STTC 五折为正，却输给 AGrank 53 对。按两端标签、同折同阳性及 AC 分差或形态匹配共同对错，核对端点集中度、不同分母和同分半错。勿把配对当独立样本。对照阈值切点，整体 HYP 逆序净少 2,557，严格 0.5 下却净多错 11 条。检查 43 与 11 条历史漏报队列的实际交集。
+3. **核查二阶矩保留与丢失的量。** 分别对每拍参照段把 M 拆成时间均值外积与去均值后的散布，两者和还原 M，但逐坐标跨拍中位数不可直接相加。查 Q 与 R 的分差中哪一部分来自平均方向，哪一部分来自时变方向，核查低能量、迹、谱集中度和跨拍稳定性。AGiso 的缩放已用真实投影能量，不是无关对照。AGrank 保留每拍能量，不保证中位后不变。用旧头和已实测删块重解分开核查旧 T、F、Z、H、r、qr 的抵消，不跨词典对齐编号。不要只重复删折或调 AG 使其擦线。
+4. **新结构尚未注册。** 若均值与散布携带不同信息，考虑检验同一条轨迹沿时间经过多种方向的先后关系。AG 的参照矩对任意时间排列与逐相位反号都不变。可先查同拍相邻方向的可重复性，若有依据再用有序的滞后矩和时间反向、破坏相邻但保持边际和能量的对照，先查 [H](arena/next/trajectory_research.md)、[O](arena/next/coherence_research.md)、[AF](arena/next/alignment_preregister.md) 边界。须注意仅将反对称量整体变号或整体置换列，重训后可能严格等价。若证据不支持时间机制，依错对另选实质结构。不得只改窗口、惩罚、列数、开放输出、重用或改选任一旧臂，不拼预测或以真实标签门控。
+5. **先独立提交注册、推送并核对远端，才提取新码及训练。** 原五个外层、十个内层各用自己训练集的词典及统计量重新求解。T、K、P、AC 同折参照。对 T 宏均差至少 +0.0010、至少四折提高、各类均差 ≥−0.0020，MI 和 STTC 整体及两困难组均改善。事先锁定对 AC 的宏增益至少 +0.00010、MI 与单标 NORM、伴 MI 的 STTC、HYP 保护和可证伪机制条件。单条波形和一个五输出矩阵，过线与否均核查删减、回退、同对、数值和部署。只记 fit 探索，不能宣称独立 Tier 3。阶段提交立即推送核对，按 70%–80% 协议交接。
+6. 仅用 `results/cache/next_hl/` 分组 fit 既有工件。入口 `transfer.locked()`、`transfer_fit._inputs()`，仿 `transfer_fit._partition` 构造 stamp 并 `_load`，不重训，参考 scripts/next_hl/af_margins.py。`transfer_design.load((i,),fold)` 返回全行无拟合新块，`transfer_design.support(fold)` 为 I 支持。列序 T 1895、F 408、Z 408、AC 960、AG 336/192/144/0、Irel 639。Z 禁 MI、AC 仅 MI、AG 和 Irel 后 288 列仅给 STTC、HYP。AG 先 Q 192 后 R 144。I 缺拍与 AC 缺窗独立。旧代码和工件绑定摘要，勿改。公开检查 tests/test_next_transfer_release.py、test_next_transfer_report.py、test_next_transfer_verify.py。
+
+### Gen-17 已执行的历史队列
 
 1. 依次完整读 AGENTS.md、本文件、PLAN.md、skills/explore-ecg-policy/SKILL.md。核实交接父提交、远端、上下文、封存清单 SHA 和领取凭据。读[分组规程](arena/next/preregister.md)、[复现](arena/next/reproduce.md)、[K 注册](arena/next/constraint_preregister.md)、[V 注册](arena/next/enrichment_preregister.md)、[AC 注册](arena/next/cross_preregister.md)及[裁决](arena/next/cross_research.md)、[AE 裁决](arena/next/orientation_research.md)、[同对](arena/next/ae_pairs.md)、[分差](arena/next/ae_margins.md)、[相位](arena/next/ae_phase.md)、[匹配](arena/next/ae_matched.md)、[AF 注册](arena/next/alignment_preregister.md)及[裁决](arena/next/alignment_research.md)。用户要求继续所有进度，纯 HL 冲击 Tier 3，积极派发 gpt-6.3-astra xhigh 原生子代理。**仅分组 fit**。P、V、AA、AB、AC、AD、AE、AF 禁止进入 dev。K 的 Fold 9 验收结束，禁止重跑、恢复、动检查点或依其结果调参。终测已消耗，禁止重开、重测、读取 Fold 10 或归档、使用终测反馈、外部预测或关键点。
 2. **先核对 AF 丢掉哪些 HYP 排序。** [联合位图](arena/next/alignment_overlap.json)按 AC、AE、AF、错向、两种排序、仅 D、仅 W 八个头共用两个半错层。无 STTC 的 HYP 里 AC 与 AE 同判、仅 AF 翻的净 −545 对中，AFqrank 同翻部分 +15，未同翻 −560。伴 MI 的 STTC 同口径 +382，仅 D 同翻的部分五折正。进一步交叉两种排序、删减与错向，查两侧的 MI、CD 和 STTC 标签、同一端点及第 0 折；按相同阳性、同折 AC 起始分差或形态匹配共同对错，控制同组阴性。解释无 STTC 的 HYP 阈值改对 13、改错 5 与排序逆向的来源，区分原分变化、校准切点和分母。不要把配对当独立样本，不重复简单删折。
@@ -412,6 +437,9 @@ T 的历史条件留一 / dev 仍为 **0.93520018 / 0.92706029**，K 的历史�
 
 ## 5. 关键发现与已淘汰假设（随代数累加）
 
+- Gen-17 复盘 AF。无 STTC 的 HYP 两端在 AC 与 AF 都不超过 0.5 时净多错 669 对，至少一端改判则净修复 29 对。AC 与 AE 同判、AF 翻的部分，阳性带 MI 和 CD 净 −642，其中逐折各一条阳性合计 −551。QRS 按向量长度排序的扰动平方仅 4.26% 来自低幅位置，98.95% 来自方向变化。D 的两个时间主效应在两困难组均五折正向，但固定 AF 删 D、W 或两者在无 STTC 的 HYP 与实际重解结论均相反。
+- AG 用另一段轨迹的二阶矩作用于被测段的时间偏离。七臂都选 (10,10)，AG 整体 HYP 提高 0.00040161，STTC 提高 0.00008268。对 AC 伴 MI 的 STTC、无 STTC 的 HYP 分别净修复 285、408 对。前者胜等能量 AGiso 123 对，却输给 AGrank 53 对。删 Q 后伴 CD 的 HYP 反而少错 53 对。AG 宏均差 +0.00009686，未达 +0.00010，保留 AC，原 T 不变。
+
 - Gen-16 复盘 AE。相对 AC 三种时间处理同翻，且在 AEamp、AEsym、AEskew 中仅 AEsym 也翻的配对，伴 MI 的 STTC 净 +164，无 STTC 的 HYP 净 −255，均五折同向。AEsort 重分配 18.36% 的相位能量，跨拍中位后总平方和高 2.74%。强内峰的导联时间跨度中位数为 24 ms。固定 AE 扣 S 与重解删 S 在无 STTC 的 HYP 结论相反。
 - AF 同步采样 16 个 QRS 与 12 个复极向量，计算内积矩阵与对平均复极的有向面积。七臂均选 (10,10)。相对 AC 宏均 +0.00002946，四折提高，未过宏增益及 HYP 保护。AFqrank 的宏平均、两类均值与固定格两类比较只算一处差异。相对 AC，伴 MI 的 STTC 净修复 640 对，无 STTC 的 HYP 净多错 646 对，后者漏报 590 → 589、误报 222 → 215。相对 AE 两组分别净 +177、−493。AF 独有翻转在两组分别净 +382、−545。保留 AC，原 T 不变。
 
@@ -485,4 +513,5 @@ T 的历史条件留一 / dev 仍为 **0.93520018 / 0.92706029**，K 的历史�
 | `Gen-14`（Codex `gpt-6.3-astra` `xhigh`） | Done | `dab4145` → `2134b3b` | AC 同对、匹配、四组轴与条件均值分解，AD 七臂 35 个外折头。446 项测试通过，交接另验 27 项。保留 AC，无新增 dev 或终测。 | 70.02% 触发 |
 | `Gen-15`（Codex `gpt-6.3-astra` `xhigh`） | Done | `61522b9` → `8b62427` | AD 同对及分差、STTC 近邻与符号复盘，AE 七臂 35 个外折头。523 项测试，交接另验 56 项。保留 AC，无新增 dev 或终测。 | 70.03% 触发 |
 | `Gen-16`（Codex `gpt-6.3-astra` `xhigh`） | Done | `ced1f9d` → `4607c17` | AE 同对、匹配、分差和相位复盘，AF 七臂 35 个外折头。622 项测试，交接另验 72 项。保留 AC，无新增 dev 或终测。 | 70.19% 触发 |
-| `Gen-17`（Codex `gpt-6.3-astra` `xhigh`） | Active | 起于 Gen-16 独立交接提交 | 仅分组 fit，复盘 AF 的轨迹、原分和 HYP 取舍，依证据独立注册并实测新结构。 | 待检查 |
+| `Gen-17`（Codex `gpt-6.3-astra` `xhigh`） | Done | `96252cd` → `445581e` | AF 阈值、同对、原分与轨迹复盘，AG 七臂 35 个外折头。711 项回归，交接另验 59 项。保留 AC，无新增 dev 或终测。 | 70.35% 触发 |
+| `Gen-18`（Codex `gpt-6.3-astra` `xhigh`） | Active | 起于 Gen-17 独立交接提交 | 仅分组 fit，复盘 AG 配对、删减和二阶矩，依据证据注册并实测实质新结构。 | 待检查 |
