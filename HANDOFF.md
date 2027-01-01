@@ -4,8 +4,8 @@
 
 | 字段 | 当前值 |
 | :--- | :--- |
-| **当前活跃代数（Active Gen）** | `Gen-9` 接手纯 HL 冲击 Tier 3。Gen-8 完成 fit 共同逆序与 Fisher 复盘、跨拍二阶能量 O。O 五折宏平均均超 K，但在两项 MI 对照上失败，不晋级。K 保留既有 fit 胜者身份，原 T 不变。K 的 Fold 9 验收已结束，唯一终测已消耗。 |
-| **最新实验复核提交** | `ff1e4e2469981559f0cf55550a30386a2480cd6c`，与 GitHub 主分支核对一致。独立交接提交只更新本文件。 |
+| **当前活跃代数（Active Gen）** | `Gen-10` 接手纯 HL 冲击 Tier 3。Gen-9 仅用 fit 复盘 O，核查分量占用与中心化残差，P 按预注册晋级为新 fit 胜者。P 五折 Macro-AUROC 0.93463056，五折都高于 K，截窗相对全段的优势很弱。P 未进 dev。原 T 不变，K 的 Fold 9 验收已结束，唯一终测已消耗。 |
+| **最新实验复核提交** | `98242317595a4f8bcee2fdf42c5901c8df29cca0`，已推送核对 GitHub 主分支。独立交接提交只更新本文件。 |
 | **主工作区路径** | `C:\Users\jguo121\Documents\NKW\HL_ECG` |
 | **GitHub 同步（所有接棒代强制执行）** | `origin` = [ryanguo13/HL_ECG](https://github.com/ryanguo13/HL_ECG)，首次推送至 `c1fe6b7`。每次阶段性本地提交后及交接启动前必须立即执行 `git push origin main`，包括独立的 `HANDOFF.md` 提交。核对远端 SHA 与本地 HEAD 一致。严格遵守 `.gitignore`，严禁推送大缓存、原始数据与未封存的 Fold 10 数据。 |
 | **Orca 工作区选择器** | `identity:wt2:local:f09379bf-6c79-4114-8161-73647a596904` |
@@ -15,6 +15,9 @@
 | **Python 解释器** | `C:\Users\jguo121\Documents\MyCAD\.venv\Scripts\python.exe` |
 
 ## 2. 已完成基线与最新提交
+
+- **Gen-9 执行记录。** 起于 `03cfe18`。先复盘[轴间差异和旧列](arena/next/energy_paths.md) `a966976`、[同对修复](arena/next/energy_overlap.md)和[近分分差](arena/next/energy_margins.md) `5292a08`。再做[分量占用恒等式](arena/next/energy_mass.md) `837f1ec`及[等池近邻](arena/next/energy_neighbors.md) `3c3c770`。单独推送并核实 [P 注册](arena/next/occupancy_preregister.md) `48238d1` 后才提取新码和训练。判据、独立复算、求解、回退、提取及单条推理 `7ff56ae`、`7954084`、`2200afd`。[观测核验](arena/next/occupancy_verify.json) `492fdb4`，配对和裁决 `87a6d40`，[登记](arena/next/occupancy_lineage.csv)、[删一敏感性](arena/next/occupancy_sensitivity.md)和部署 `7c2eab9`，[完整报告](arena/next/occupancy_research.md) `9824231`。每次阶段提交都已立即推送并核对远端。
+- **Gen-9 验收。** 15 个训练分区、10 臂、50 个外折头。Pzero 与 K、Pmix 与 Oenergy、Pwide 与 P 的全格原分最大差均 <2.32×10⁻¹³，展开系数折回误差 <4.31×10⁻¹³。训练均分、选参、正规方程、标定、禁列、概率及 CPU 正反序已核查。指定解释器 `python -B -m pytest -q -W error` 运行文件名匹配 `^test_next_(energy|occupancy|coherence|fisher|masked_ridge|metrics)` 的 183 项测试均通过。交接时复验 P 公开登记、敏感性与 energy_paths、energy_mass、energy_neighbors 共 34 项通过。3 名 gpt-6.3-astra xhigh 原生子代理全部完成，运行时无独立 close_agent，已用列表确认零在途任务。未启动 Orca worker。首次 70.04% 触发 HANDOFF_NOW。仅用分组 fit，未访问 dev 数据、终测记录、终测归档、外部预测或关键点，底座与封存无改动。
 
 - **Gen-8 执行记录。** 起于 `916a9d3`。先用 fit 做[奇偶拍重复性](arena/next/fisher_repeat.md) `81e265f`、[一二阶分差](arena/next/fisher_pairs.md)和[等池近邻](arena/next/fisher_neighbors.md) `bc69ddc`。单独推送并核实 [O 注册](arena/next/coherence_preregister.md) `619cb1a` 后才提取新码、训练。七臂提取和求解 `e4817b2`，裁决和删减回退 `ba0d73b`，[独立复算](arena/next/coherence_moments.json) `a1d5313`，[七臂结果](arena/next/coherence_research.md)及[分组登记](arena/next/coherence_lineage.csv) `ff1e4e2`。各阶段均立即推送并核实远端。
 - **Gen-8 验收。** 同一套五外层、十内层训练分区，7 臂、35 个外折头。全格 Ozero 与 K 原分最大差 <3.56×10⁻¹⁵，复核选参、正规方程、训练均分、标定、禁列、概率、部署及正反序。所有 `tests/test_next_*.py` 以指定解释器 `python -B -m pytest -q -W error` 运行，544 项通过。交接时复验 `test_next_fisher*.py` 与 `test_next_coherence*.py` 共 70 项通过。3 名 gpt-6.3-astra xhigh 原生子代理均已完成，运行时无独立 close_agent，已用代理列表核实零在途任务。未启动 Orca worker。首次报告 71.16% 触发 HANDOFF_NOW。未访问 dev 数据、终测记录、终测归档、外部预测或关键点，未改底座或封存。
@@ -142,7 +145,30 @@ T 历史条件留一和 dev 保持 **0.93520018 / 0.92706029**，K 历史单次 
 | Ocommon / Odiff | 0.93465870 / 0.93438209 | 0.94148414 / 0.94115279 | 10.14900% / 10.19498% | 仅重复、仅偏离，删减不改选 |
 | Oenergy | 0.93458123 | 0.94148640 | 10.14084% | 仅边际能量，不得改选 |
 
-## 4. Gen-9 立即执行队列
+### 3.5 Gen-9 仅用 fit 的 P 分组研究
+
+历史口径保持不变。T 条件留一 / dev 为 **0.93520018 / 0.92706029**，K 限定 dev **0.92775715**。P 系列无新增条件留一或 dev。下表只计五个外折内原分 AUROC 的等权均值，无法确认独立 Tier 3。
+
+| 方案 | Macro-AUROC | 仅 MI 逆序率 | 伴 MI 的 STTC 逆序率 | 判定 |
+| --- | ---: | ---: | ---: | --- |
+| T | 0.93255886 | 10.49549% | 14.83751% | 既有封存不变 |
+| K、Pzero | 0.93431347 | 10.20462% | 14.50369% | 前一 fit 胜者 |
+| P | **0.93463056** | 10.16858% | 14.46784% | 全部判据通过，较 T +0.00207170，较 K +0.00031709，AUPRC 0.84138391 |
+| Pwhole / Pshift | 0.93462781 / 0.93457160 | 10.16126% / 10.14982% | 14.45905% / 14.45079% | 全段与错位对照，两组均略优于 P，不得改选 |
+| Pmix / Pwide | 0.93458123 / 0.93463056 | 10.14084% / 10.16858% | 14.47110% / 14.46784% | 分别复现 Oenergy 和 P |
+| Pmass / Pscatter | 0.93450276 / 0.93450521 | 10.20765% / 10.14657% | 14.47523% / 14.49812% | 只留 Q 或 S，已做删减回退 |
+| PfullS / Pecho | 0.93445701 / 0.93445487 | 10.16909% / 10.17017% | 14.47703% / 14.47943% | 仅全段 S 或重复旧 Fisher 二阶 |
+
+## 4. Gen-10 立即执行队列
+
+1. 按 AGENTS.md 指定顺序完整读四份启动文件，核实独立交接的父提交、远端、上下文脚本、封存清单 SHA 和领取凭据。读[分组规程](arena/next/preregister.md)、[复现说明](arena/next/reproduce.md)、[K 注册](arena/next/constraint_preregister.md)、[O 裁决](arena/next/coherence_research.md)、[分量核查](arena/next/energy_mass.md)、[同一批近邻](arena/next/energy_neighbors.md)、[P 注册](arena/next/occupancy_preregister.md)、[P 裁决](arena/next/occupancy_research.md)及[敏感性](arena/next/occupancy_sensitivity.md)。用户要求继续推进纯 HL 冲击 Tier 3。积极派发指定 gpt-6.3-astra xhigh 原生子代理。只用 fit。P 注册明确不接触 dev。不可重跑或恢复 K 的 Fold 9 验收、动检查点或用其结果调参。禁止重开或读取 Fold 10、终测归档、使用终测反馈、外部预测与关键点。
+2. **先复盘 P 整体 MI 与仅 MI 方向为何不同。** 在原五外折内把 MI 阳性按是否伴其他异常拆开，阴性按 NORM 与其他异常再分，两侧交叉分解 P 对 K 和 T 的全部 MI 修复、新错和各格对总体 AUROC 的贡献。核对各格合计严格还原总差，保留折内分母。定位仅 MI 对异常阴性净修复 762 对而整体 MI 均差 −0.00003720 的来源。分开 Q、S、新旧列重拟合分差，可参照 [O 复盘](arena/next/energy_margins.md)，核对 Pscatter、Pmass 和 Pwhole 的同对变化。关注伴 MI 的 STTC 排序和无 STTC 的 HYP 漏报，不用真实伴随标签做推理门控。
+3. **再检验全段和局部到底多大程度共享信息。** P 与 Pwhole 宏均差只有 +0.00000275，不要以任一臂胜负断定特定时相有效。用同一分区词典，复算所选窗及其余格的占用和中心化二阶，先验证按格数加权还原全段未归一化矩。核查同折近邻及错对上的局部与背景差、覆盖率和 Pshift 真实重合率。P 的加权格数和归一化会丢失什么，先用 fit 证据决定。分量编号不可跨词典对应。若不支持局部与背景分解，可改从当前共同错误审计其他共享假设。
+4. **一个尚未注册的新方向**是以记录内窗外分布为背景，对照同一分量在窗内外的相对富集与条件散布，同时保留全段共同信息。需要同维、同采样量错位和删去相对量的反事实对照，明确小占用、空补集和缺拍的确定性回退。用简单拼接、等距重排或重复旧列检查正则效应。不得只调 λ、改选 Pwhole、Pshift、Pscatter、O 系列或 Kall，也不得把旧臂预测拼入新头。若另有更强证据，可以选择其他实质结构。
+5. **仅在独立注册提交、推送并核对远端后开始新提取和训练。** 五外层、十内层分别重拟合，T、K、P 同折作参照。保留对 T 的五折宏增益 ≥+0.0010、至少四折为正、最差类均差 ≥−0.0020，MI 与 STTC 整体和两个困难组均改善。预先锁定相对 P 的进步与机制条件，防止整体 MI 继续倒退，复核删减、配对、回退、数值与部署。原始单条波形、单个五输出矩阵。仅记为 fit 研究进展，不能据此确认独立 Tier 3。各阶段立即推送，按 70%–80% 协议交接。
+6. 工件只取本地 `results/cache/next_hl/` 的分组 fit。可用 `constraint.audited_inputs(False)`、`constraint.published()`、`occupancy.locked()`、`occupancy_design.load(held,fold,t=None)`、`occupancy_design.support(fold)`。私有 `occupancy_observations` 分片含未归一化的同窗、全段、错位 Q 和 S 以及同窗 M。注意不足五拍时这三套新增量均置零，不能拿零值当真实全段矩。需独立核对 manifest、分片摘要与顺序，不修改既有提取代码或缓存，摘要绑定源码。公开 P 表用 `tests/test_next_occupancy_release.py` 复核。不要加载全 fit 重拟合、开发缓存或直接重跑 P 当作新实验。
+
+### Gen-9 已执行的历史队列
 
 1. 按 AGENTS.md 完整读四份指定文件，核对独立交接提交的父提交、远端、上下文监控、封存清单 SHA 和领取凭据。用户要求继续纯 HL 冲击 Tier 3，积极派发 gpt-6.3-astra xhigh 原生子代理。先读[分组规程](arena/next/preregister.md)、[复现手册](arena/next/reproduce.md)、[K 注册](arena/next/constraint_preregister.md)、[分差](arena/next/fisher_pairs.md)、[近邻](arena/next/fisher_neighbors.md)、[重复性](arena/next/fisher_repeat.md)、[O 注册](arena/next/coherence_preregister.md)与[裁决](arena/next/coherence_research.md)。只用 fit。严禁重跑或恢复 K 的 Fold 9 验收、动检查点或依其结果调参。禁止重新领取、读取或重测 Fold 10、读终测归档、使用终测反馈、外部预测或关键点。
 2. **先解释为何不做拍间配对也能改善。** 复盘 O、Oshift、Oenergy、Ocommon 对 K 及彼此的同对修复、独有修复和共同新增逆序，重点是仅 MI、伴 MI 的 STTC 和无 STTC 的 HYP，并查 O 的宏均差为何由 CD、HYP 贡献较大。不同方案各找回 9 条 HYP 不等于同一批记录。可用各折内 K 配对原分及训练分区标准化的稳定近邻，把 O 的新码分差与重拟合后的旧列变动分开，不能把这种分解当删列因果。不得跨分区比较同号 GMM 分量。
@@ -202,6 +228,10 @@ T 历史条件留一和 dev 保持 **0.93520018 / 0.92706029**，K 历史单次 
 
 ## 5. 关键发现与已淘汰假设（随代数累加）
 
+- Gen-9 复盘 O、Oshift、Oenergy 和 Ocommon 在仅 MI 四者共同净修复 1,056 对，O 独有净新增 65 对。J 换 K 后无 STTC 的 HYP 新漏报 43 条中，四者共同找回 8 条。归一化 M 的折内距离平方 62.92% 来自分量共同方向，与占用的配对差对齐度为 0.9571。S 的轴内差异占 79.34%。17,046 条有完整窗，26 条无支持，错位对照实际共享格数为 14.39%。
+- P 将 Q 和 S 独立归一化各乘 1/√2，在五折均胜 K。相对 K，五类 AUROC 均差依次为 +0.00016985、−0.00003720、+0.00046445、+0.00018777、+0.00080056。仅 MI 和伴 MI 的 STTC 各净修复 762、255 对，删 Q 后仅 MI 反而净修复 445 对。无 STTC 的 HYP 漏报 607 → 598、误报 212 → 219，43 条找回 10 条、11 条重漏 1 条。P 最大包体 170,564 字节，单线程 P95 折均 28.11 ms。
+- P 落后于未晋级的 O 的宏均值，严禁事后改选。十臂全部外折均选 (10,10)，固定格与内选不是两次独立验证。P 比 Pwhole 的微弱领先在删去单折时有 3/5 次翻负，固定头逐条删除有 43 次翻负，不涉及重训。对 K 与 Pmix 两种删法均不翻。不能把 P 的增益简单解释为截窗或所有类别都需要占用。
+
 - Gen-8 的 J 和 K 对仅 MI 的 211,874 对共同逆序，K 二阶 Fisher 分差平均 −0.02440，65.72% 为负。形态近邻等大池对照中，无 STTC 的 HYP 新增 43 次漏报按二阶距离更近判对阳性的期望比例是 72.01%，共同漏报 564 条为 47.31%。奇偶拍上的差异高度重复，同标签对照也有这种现象。
 - O 相对 K 在仅 MI 修复 10,265 对、新增 9,243 对，保留 K 相对 T 原修复的 80.95%。相对 Oshift 和 Oenergy 各净新增 372、307 对。删去 R 后反而净修复 99 对。与 O 的编码余弦中位数，隔拍为 0.9951，错相位为 0.4354。O 在无 STTC 的 HYP 漏报从 607 降至 596，误报从 212 升至 214，原 43 条找回 9 条，11 条全部保留。Oshift、Oenergy 也各找回 9 条。O 全五类的折均 AUROC 均高于 K，无法由此确认跨拍机制。全部选 (10,10)，固定格与内选并非独立证据。
 
@@ -242,4 +272,5 @@ T 历史条件留一和 dev 保持 **0.93520018 / 0.92706029**，K 历史单次 
 | `Gen-6`（Codex `gpt-6.3-astra` `xhigh`） | Done | `636e22e` → `95bc85f` | J/K、删减、一次限定 Fold 9 验收与胸导合并 L，120 个外折头，359 项测试。保留 T，未重开终测。 | 70.42% 触发 HANDOFF_NOW |
 | `Gen-7`（Codex `gpt-6.3-astra` `xhigh`） | Done | `2148d8c` → `dad2bc3` | K 折内旧列和阈值复盘、M 与 N 两轮共 60 个外折头。474 项测试通过。保留 T，无新增 dev 或终测。 | 70.33% 触发 HANDOFF_NOW |
 | `Gen-8`（Codex `gpt-6.3-astra` `xhigh`） | Done | `916a9d3` → `ff1e4e2` | Fisher 一二阶、近邻与奇偶拍复盘，O 七臂 35 个外折头。544 项测试通过，无新增 dev 或终测。 | 71.16% 触发 HANDOFF_NOW |
-| `Gen-9`（Codex `gpt-6.3-astra` `xhigh`） | Active | 起于 Gen-8 独立交接提交 | 仅用 fit 追查同窗边际能量、分量占用与中心化残差，预注册后检验新结构。 | 待检查 |
+| `Gen-9`（Codex `gpt-6.3-astra` `xhigh`） | Done | `03cfe18` → `9824231` | O 同对及分差、占用与散布复盘，P 十臂 50 个外折头，183 项测试通过。P 新晋 fit 胜者，无新增 dev 或终测。 | 70.04% 触发 HANDOFF_NOW |
+| `Gen-10`（Codex `gpt-6.3-astra` `xhigh`） | Active | 起于 Gen-9 独立交接提交 | 仅用 fit 拆解 P 的 MI 取舍及局部和背景信息，预注册后验证新结构。 | 待检查 |
