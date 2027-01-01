@@ -15,6 +15,11 @@
 
 ## 2. 已完成基线与最新提交
 
+- **Phase 1 已验收**（接口与封存锁起于 `7424150`，复现见 [评测说明](harness/README.md)）。
+  - `python -B -m pytest -q -W error` 全部 122 项通过，含本机资产核验与合成封存演练。实际环境为 Python 3.12.14、NumPy 2.2.6、SciPy 1.16.3、scikit-learn 1.7.2。
+  - 官方分组患者交集均为零。按 MyCAD 顺序全量流式验证 fit 17,072 条、dev 2,146 条，波形均有限。Fold 10 只核对分组和 MyCAD 既有审计汇总的 2,155 条，未打开真实 Fold 10 记录组。实际过滤计数留到 Phase 5。
+  - 四个主评测函数和配对 Bootstrap 已对照本机 MyCAD 源码。常规与稀疏合成数据各 1,000 次共享抽样、28 项统计均逐位一致。无效抽样按原实现传播 NaN，另报有效配对数。
+
 - **Phase 0（已完成，root commit `ab9146f`）**：
   - 完成项目规划书 `PLAN.md`、项目概览 `README.md`、`.gitignore`、`.gitattributes` 并初始化 `main` 分支。
   - 已核验本地 PTB-XL 数据集路径与 `MyCAD` 零泄漏 Fold 10 神经网络基准（`RF_PSF 0.8849` / `Opt 24-Lead 0.8662` / `CardiacCRT 0.9156` / `Euclidean_SSM 0.9268` / `CRT 0.9281` / `TimesNetOpt A4b 12-Lead 0.9283` / `36-Lead 0.9287` / `Hybrid 0.9308`）。
@@ -34,7 +39,7 @@
 
 请各代主对话积极派发 `gpt-6.3-astra`（`xhigh`）原生 subagent 并行实现互不冲突的模块。每完成一个阶段、一次提交或一次代理批次均须运行 `scripts/check_context_window.py`，并按 `AGENTS.md` 第 4 节同步 GitHub 和交接。
 
-1. **Phase 1：不可变评测底座与零泄漏数据桥接**
+1. **Phase 1：不可变评测底座与零泄漏数据桥接（已完成，策略迭代期间保持只读）**
    - `pyproject.toml` + `harness/data_vault.py`：只读对接 `D:\dataset\ptbxl_preprocessed_mycad\ptbxl_keypoints.h5` 与 PTB-XL v1.0.3 CSV；严格校验 `ptbxl_strat_fold` 样本数 **`17,072 / 2,146 / 2,155`** 与零患者重叠；Track A 仅暴露 `(12, 5000)` 波形，**屏蔽外部关键点**；实现 `seal.sha256` 密码学封存锁，未封存前硬拒绝读取 Fold 10。
    - `harness/metrics.py`：与 `C:\Users\jguo121\Documents\MyCAD\utils\metrics.py` 逐位对齐（`compute_threshold_free_metrics`、`tune_thresholds_f1`、`compute_thresholded_metrics`、`evaluate_multilabel_predictions` 及 1,000 次配对 Bootstrap `boot_seed=2026`）。
    - `policies/interface.py` + `harness/audit_rules.py` + `harness/evaluate_policy.py`：统一契约 `fit -> artifact` / `predict_proba(x_12x5000) -> (5,)`；AST + 运行时拦截 `torch.nn` 可学习层、`autograd`、`GBDT/XGBoost/LightGBM`、外部网络/LLM 调用与元数据路径访问；统计推理代码 + 参数文件总字节数及 CPU 单条 ECG P95 延迟。
@@ -65,4 +70,4 @@
 | 代数 | 状态 | 起止提交 | 关键产出 / 交接原因 | 交接时上下文占用 |
 | :--- | :--- | :--- | :--- | :---: |
 | `Gen-0`（Antigravity 规划会话） | Done | `ab9146f` → Relay Bootstrap Commit | 完成 `PLAN.md`、Git 初始化及 Codex 接力/监控设施，派发 `Gen-1` | N/A |
-| `Gen-1`（Codex `gpt-6.3-astra` `xhigh`） | Active | 起于 `c1fe6b7` | Phase 1 进行中，已验证合成封存锁与一次性消费记录，真实 Fold 10 仍封存 | `< 70%` |
+| `Gen-1`（Codex `gpt-6.3-astra` `xhigh`） | Active | 起于 `c1fe6b7` | Phase 1 已验收，下一步为预注册和 Phase 2 种子策略，真实 Fold 10 仍封存 | `< 70%` |
