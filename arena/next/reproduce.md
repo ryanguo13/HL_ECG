@@ -2,6 +2,8 @@
 
 [裁决报告](research.md) · [预注册](preregister.md) · [第二批条件](second.md) · [折分摘要](split.json) · [逐臂登记](lineage.csv)
 
+继续到 Gen-5 时，先完成本页的原始 fit 分组验证、C 和近邻复盘。保留同一 PowerShell 会话及 `Invoke-GroupedFitStep` 函数，再按 [G 的复现步骤](order_research.md#复现与部署)运行。H 用原 T 和 C 的同折预测，并读取 G 作为对照。H 不将 G 的观测或分数用于训练。八格消融中间的六支无需参与 G、H 的计算。
+
 ## 数据边界与版本
 
 在仓库根目录用 PowerShell 运行。仅复用只读解释器。本轮实际环境为 Python 3.12.14、NumPy 2.2.6、SciPy 1.16.3、scikit-learn 1.7.2，Windows，i5-12600KF。分组、样本顺序和时间开销都应在注明环境的前提下比较。不同机器的浮点运算、压缩包字节和推理时间可能有差异。
@@ -78,3 +80,17 @@ Invoke-GroupedFitStep view
 - [首批部署](deploy_first.json)与[第二批部署](deploy_second.json)按每外折 32 条等距留出记录执行底座原生正反序校验。各次预测用独立的单条数据副本。相同源码、相同外折且压缩参数完全一致时复用计时，并核对两份独立的概率缓存。正反序逐位一致，单条推理相对批量缓存的最大绝对误差低于 1.6×10⁻¹⁴。每支的 P95 基于抽样，不能代替全量部署压测。
 - 体积统计包含独立推理源码、压缩权重和五个 0.5 阈值的 NPY 文件。C、D 包含 A 的公共代码。对照与完整版共用测量函数，有些删列对照仍计算随后丢弃的量，因而不能将列数减少直接解读成延迟收益。所有已测部署包都小于 64 MB。
 - [共同损失](overlap_grouped.json)与[近邻诊断](neighbors.json)均按外折内记录配对。没有进行跨折排名，也没有公开任何本轮逐条预测、训练索引或原始波形。
+
+## Gen-5 连续 QRS 相位与导联间转向
+
+运行 G 后再执行下列命令。四支及各自的等惩罚版本均用独立名称。每份 H 观测先核对前 93 列与 C 完全一致，再核对有向和绝对面积的相位列、有限性及面积上界。原始批量与独立单条推理都只读 fit 波形。登记脚本只依赖公开汇总。重测延迟会改变部署文件及表中相应字段。
+
+```powershell
+Invoke-GroupedFitStep blocks H
+Invoke-GroupedFitStep trajectory fit
+Invoke-GroupedFitStep trajectory score
+Invoke-GroupedFitStep trajectory replay
+Invoke-GroupedFitStep trajectory pairs
+Invoke-GroupedFitStep deploy trajectory
+Invoke-GroupedFitStep trajectory_ledger
+```
