@@ -6,7 +6,14 @@
 
 ## 当前状态
 
-- **Phase 1** 已建立 Track A 评测底座。真实 Fold 10 仍封存。运行方法、划分核验来源和封存格式见 [评测说明](harness/README.md)。
+- **Phase 2** 已完成种子策略和删减对照。真实 Fold 10 仍封存。运行方法见 [评测说明](harness/README.md) 和 [种子策略复现步骤](policies/seed_v0/README.md)。
+
+| 策略 | fit 留一 Macro-AUROC | Fold 9 Macro-AUROC | Fold 9 Macro-AUPRC | 调阈值 Macro-F1 | 部署字节 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [seed_v0](arena/seed_v0/metrics.json) | 0.90043 | 0.89554 | 0.74775 | 0.70682 | 18,200 |
+| [去除 66 个导联相关系数](arena/seed_univariate/metrics.json) | 0.89763 | 0.89433 | 0.74508 | 0.70679 | 15,690 |
+
+完整策略保留为下一阶段基准。开发集分数仅用于结构比较，不能直接与历史 Fold 10 成绩判定胜负。[研究账本](arena/seed_v0/research.md) · [错例诊断卡](arena/seed_v0/diagnostics.html) · [预注册](arena/ideas.md) · [历次实验](arena/lineage.csv)
 
 ## 核心规则与基准靶标
 

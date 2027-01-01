@@ -1,0 +1,3519 @@
+{
+  "run": "seed_v0",
+  "split": "dev",
+  "fold": 9,
+  "n": 2146,
+  "index_base": 0,
+  "inference_sha256": "c854fc5f5dcd5fb7e8d016ddb02f0784ee13b838624fe20857612485ae468aab",
+  "weights_sha256": "9e5c36b30965d7e59b039aba1c66a3d298e279bfda0f42cd3390866b50bedf51",
+  "classes": [
+    "NORM",
+    "MI",
+    "STTC",
+    "CD",
+    "HYP"
+  ],
+  "leads": [
+    "I",
+    "II",
+    "III",
+    "aVR",
+    "aVL",
+    "aVF",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "feature_count": 294,
+  "thresholds": [
+    0.36,
+    0.255,
+    0.31,
+    0.42,
+    0.17
+  ],
+  "per_class": {
+    "NORM": {
+      "precision": 0.7585616438356164,
+      "recall": 0.9277486910994764,
+      "f1": 0.8346679227508244,
+      "threshold": 0.36,
+      "support": 955,
+      "tn": 909,
+      "fp": 282,
+      "fn": 69,
+      "tp": 886
+    },
+    "MI": {
+      "precision": 0.6305732484076433,
+      "recall": 0.7333333333333333,
+      "f1": 0.678082191780822,
+      "threshold": 0.255,
+      "support": 540,
+      "tn": 1374,
+      "fp": 232,
+      "fn": 144,
+      "tp": 396
+    },
+    "STTC": {
+      "precision": 0.6444805194805194,
+      "recall": 0.7518939393939394,
+      "f1": 0.6940559440559441,
+      "threshold": 0.31,
+      "support": 528,
+      "tn": 1399,
+      "fp": 219,
+      "fn": 131,
+      "tp": 397
+    },
+    "CD": {
+      "precision": 0.8289473684210527,
+      "recall": 0.6363636363636364,
+      "f1": 0.72,
+      "threshold": 0.42,
+      "support": 495,
+      "tn": 1586,
+      "fp": 65,
+      "fn": 180,
+      "tp": 315
+    },
+    "HYP": {
+      "precision": 0.5921985815602837,
+      "recall": 0.6231343283582089,
+      "f1": 0.6072727272727273,
+      "threshold": 0.17,
+      "support": 268,
+      "tn": 1763,
+      "fp": 115,
+      "fn": 101,
+      "tp": 167
+    }
+  },
+  "method": "每类按 p > 阈值判正。漏报取概率最低者，误报取概率最高者，平局取较小的 dev 序号。对照与错例判向相同、真值相反，参照与错例真值相同，二者均须在目标类判对。分别在两组中取最近邻。距离 d 是按 fit 均值和标准差标准化后各特征差的均方根，常量列分母为 1。概率差 g 是目标类概率之差的绝对值。",
+  "limitation": "当对照的 g 不大于参照时，若对照也更近或等距，暂查观察量缺失，否则暂查判别器混淆。其余情况证据不足。极端错例筛选、类别数量差异、特征相关性和标注误差均会影响近邻。这些配对只用于提出假设，不能证明临床病因或估计各机制的发生率。",
+  "cases": [
+    {
+      "class": "NORM",
+      "kind": "FN",
+      "error_index": 728,
+      "control": {
+        "dev_index": 1903,
+        "distance": 0.7037658532067914,
+        "probability_gap": 0.05296675219702228,
+        "raw_gap": 0.2249558520939123
+      },
+      "reference": {
+        "dev_index": 990,
+        "distance": 0.6790693878658262,
+        "probability_gap": 0.4587183966212163,
+        "raw_gap": 0.5322687009627116
+      },
+      "hypothesis": "判别器混淆",
+      "reason": "同真值参照的特征更近，但目标概率没有更近。",
+      "largest_feature_gaps": [
+        {
+          "feature": "I.energy_balance",
+          "error_z": -3.1166196447815078,
+          "control_z": 0.09857270221398341
+        },
+        {
+          "feature": "corr.II.V4",
+          "error_z": -2.5202266683779735,
+          "control_z": -0.14687789468304657
+        },
+        {
+          "feature": "V6.energy_balance",
+          "error_z": -2.002517839401094,
+          "control_z": 0.2596047457628501
+        },
+        {
+          "feature": "aVL.trough",
+          "error_z": -1.5862967136503885,
+          "control_z": 0.5470033548554968
+        },
+        {
+          "feature": "aVR.energy_balance",
+          "error_z": 2.305211161088543,
+          "control_z": 0.1764065779989234
+        }
+      ]
+    },
+    {
+      "class": "NORM",
+      "kind": "FP",
+      "error_index": 647,
+      "control": {
+        "dev_index": 356,
+        "distance": 3.110181326961471,
+        "probability_gap": 0.5824112730209647,
+        "raw_gap": 0.9484179786743786
+      },
+      "reference": {
+        "dev_index": 186,
+        "distance": 2.9904254815046922,
+        "probability_gap": 0.9956112902066333,
+        "raw_gap": 1.570717442977748
+      },
+      "hypothesis": "判别器混淆",
+      "reason": "同真值参照的特征更近，但目标概率没有更近。",
+      "largest_feature_gaps": [
+        {
+          "feature": "aVL.log_power_45_55Hz",
+          "error_z": 24.50684089257414,
+          "control_z": 5.136388508339365
+        },
+        {
+          "feature": "aVL.log_power_55_100Hz",
+          "error_z": 22.600043633786477,
+          "control_z": 4.998388603414513
+        },
+        {
+          "feature": "aVF.log_power_45_55Hz",
+          "error_z": 19.200945964372625,
+          "control_z": 1.7628118167465199
+        },
+        {
+          "feature": "aVL.log_power_35_45Hz",
+          "error_z": 20.35686092309647,
+          "control_z": 3.299303297606508
+        },
+        {
+          "feature": "aVF.log_power_55_100Hz",
+          "error_z": 18.431989468572883,
+          "control_z": 1.7644122293704352
+        }
+      ]
+    },
+    {
+      "class": "MI",
+      "kind": "FN",
+      "error_index": 1507,
+      "control": {
+        "dev_index": 1778,
+        "distance": 0.46042149622767026,
+        "probability_gap": 0.022395672218432923,
+        "raw_gap": 0.1386767174404402
+      },
+      "reference": {
+        "dev_index": 506,
+        "distance": 0.5152897401433331,
+        "probability_gap": 0.3799554703206072,
+        "raw_gap": 0.4909237949735761
+      },
+      "hypothesis": "观察量缺失",
+      "reason": "异真值对照在特征和目标概率上都至少与同真值参照一样接近。",
+      "largest_feature_gaps": [
+        {
+          "feature": "V3.rise",
+          "error_z": -0.32787880261573094,
+          "control_z": 1.0668887806791585
+        },
+        {
+          "feature": "corr.III.aVF",
+          "error_z": -0.07559444272410759,
+          "control_z": -1.3679314540277066
+        },
+        {
+          "feature": "corr.III.V3",
+          "error_z": 1.022989619231198,
+          "control_z": -0.26111991570116944
+        },
+        {
+          "feature": "V3.log_power_25_35Hz",
+          "error_z": 0.12227745411430739,
+          "control_z": 1.3434059980241364
+        },
+        {
+          "feature": "III.log_power_0.5_2.5Hz",
+          "error_z": -0.1521896060884404,
+          "control_z": -1.355879831700505
+        }
+      ]
+    },
+    {
+      "class": "MI",
+      "kind": "FP",
+      "error_index": 1458,
+      "control": {
+        "dev_index": 1969,
+        "distance": 2.207583250570397,
+        "probability_gap": 0.017146542032092205,
+        "raw_gap": 0.3954266930779199
+      },
+      "reference": {
+        "dev_index": 1036,
+        "distance": 2.4337688331873455,
+        "probability_gap": 0.9977904876837933,
+        "raw_gap": 1.655860958942054
+      },
+      "hypothesis": "观察量缺失",
+      "reason": "异真值对照在特征和目标概率上都至少与同真值参照一样接近。",
+      "largest_feature_gaps": [
+        {
+          "feature": "aVF.mean_abs",
+          "error_z": 15.437251154413484,
+          "control_z": 4.145380562983635
+        },
+        {
+          "feature": "III.mean_abs",
+          "error_z": 15.449971367121275,
+          "control_z": 4.215550585043686
+        },
+        {
+          "feature": "aVL.mean_abs",
+          "error_z": 12.729431112425926,
+          "control_z": 3.172071421591918
+        },
+        {
+          "feature": "II.mean_abs",
+          "error_z": 11.245604367947964,
+          "control_z": 2.5798875609392473
+        },
+        {
+          "feature": "III.rms",
+          "error_z": 12.793456272081343,
+          "control_z": 4.4228076709358355
+        }
+      ]
+    },
+    {
+      "class": "STTC",
+      "kind": "FN",
+      "error_index": 647,
+      "control": {
+        "dev_index": 516,
+        "distance": 3.066277923602811,
+        "probability_gap": 0.13766730920462467,
+        "raw_gap": 0.657040600055703
+      },
+      "reference": {
+        "dev_index": 1597,
+        "distance": 3.0669936030723473,
+        "probability_gap": 0.6074866734201403,
+        "raw_gap": 0.9290589042485539
+      },
+      "hypothesis": "观察量缺失",
+      "reason": "异真值对照在特征和目标概率上都至少与同真值参照一样接近。",
+      "largest_feature_gaps": [
+        {
+          "feature": "aVL.log_power_45_55Hz",
+          "error_z": 24.50684089257414,
+          "control_z": 3.737349188509501
+        },
+        {
+          "feature": "aVL.log_power_55_100Hz",
+          "error_z": 22.600043633786477,
+          "control_z": 3.725159132169889
+        },
+        {
+          "feature": "aVL.log_power_35_45Hz",
+          "error_z": 20.35686092309647,
+          "control_z": 1.996251153945371
+        },
+        {
+          "feature": "aVF.log_power_45_55Hz",
+          "error_z": 19.200945964372625,
+          "control_z": 1.9214762580773337
+        },
+        {
+          "feature": "aVF.log_power_55_100Hz",
+          "error_z": 18.431989468572883,
+          "control_z": 2.0272332773982895
+        }
+      ]
+    },
+    {
+      "class": "STTC",
+      "kind": "FP",
+      "error_index": 1120,
+      "control": {
+        "dev_index": 2126,
+        "distance": 1.0082573486816158,
+        "probability_gap": 0.07581257857061974,
+        "raw_gap": 0.3578794491162225
+      },
+      "reference": {
+        "dev_index": 2050,
+        "distance": 0.9813393966038738,
+        "probability_gap": 0.9769163863693705,
+        "raw_gap": 1.1252541043375035
+      },
+      "hypothesis": "判别器混淆",
+      "reason": "同真值参照的特征更近，但目标概率没有更近。",
+      "largest_feature_gaps": [
+        {
+          "feature": "aVR.log_power_35_45Hz",
+          "error_z": 6.895840187628124,
+          "control_z": 2.285526040932767
+        },
+        {
+          "feature": "II.log_power_35_45Hz",
+          "error_z": 5.163093345861848,
+          "control_z": 0.7032240473365602
+        },
+        {
+          "feature": "V1.log_power_25_35Hz",
+          "error_z": 3.760621181444999,
+          "control_z": 0.3803746429338997
+        },
+        {
+          "feature": "aVR.log_power_25_35Hz",
+          "error_z": 5.536493745280301,
+          "control_z": 2.2843848054567886
+        },
+        {
+          "feature": "V5.log_power_35_45Hz",
+          "error_z": 2.3613123232666697,
+          "control_z": 5.351084567269
+        }
+      ]
+    },
+    {
+      "class": "CD",
+      "kind": "FN",
+      "error_index": 1465,
+      "control": {
+        "dev_index": 736,
+        "distance": 0.5666442887877818,
+        "probability_gap": 0.0009221351427629735,
+        "raw_gap": 0.025769786532354066
+      },
+      "reference": {
+        "dev_index": 707,
+        "distance": 0.7670247207278394,
+        "probability_gap": 0.5997893742995848,
+        "raw_gap": 0.5940902939535654
+      },
+      "hypothesis": "观察量缺失",
+      "reason": "异真值对照在特征和目标概率上都至少与同真值参照一样接近。",
+      "largest_feature_gaps": [
+        {
+          "feature": "V3.log_power_25_35Hz",
+          "error_z": -1.1122630770185093,
+          "control_z": 1.0343512266615245
+        },
+        {
+          "feature": "V3.fall",
+          "error_z": 0.7443630034228206,
+          "control_z": -1.2638013948625937
+        },
+        {
+          "feature": "V3.rise",
+          "error_z": -0.5122610354010451,
+          "control_z": 1.2555947990991871
+        },
+        {
+          "feature": "V3.log_power_0.5_2.5Hz",
+          "error_z": 2.004814958943883,
+          "control_z": 0.3919997924548632
+        },
+        {
+          "feature": "V3.log_power_18_25Hz",
+          "error_z": -0.40314134198178875,
+          "control_z": 1.0923098074583917
+        }
+      ]
+    },
+    {
+      "class": "CD",
+      "kind": "FP",
+      "error_index": 1245,
+      "control": {
+        "dev_index": 31,
+        "distance": 0.8973653129294193,
+        "probability_gap": 0.004071599955091321,
+        "raw_gap": 0.08568519990669232
+      },
+      "reference": {
+        "dev_index": 1213,
+        "distance": 0.911776851504032,
+        "probability_gap": 0.8443427557941432,
+        "raw_gap": 0.6405353740609895
+      },
+      "hypothesis": "观察量缺失",
+      "reason": "异真值对照在特征和目标概率上都至少与同真值参照一样接近。",
+      "largest_feature_gaps": [
+        {
+          "feature": "I.trough",
+          "error_z": -5.849803296098615,
+          "control_z": -2.8868628494723207
+        },
+        {
+          "feature": "V5.trough",
+          "error_z": -2.74950030948101,
+          "control_z": -0.378378304358708
+        },
+        {
+          "feature": "I.energy_balance",
+          "error_z": -3.7598341363359586,
+          "control_z": -1.5385989585622402
+        },
+        {
+          "feature": "aVR.peak",
+          "error_z": 4.568314026810703,
+          "control_z": 2.391519474334919
+        },
+        {
+          "feature": "I.rms",
+          "error_z": 2.729335926763956,
+          "control_z": 0.5888062534038048
+        }
+      ]
+    },
+    {
+      "class": "HYP",
+      "kind": "FN",
+      "error_index": 1045,
+      "control": {
+        "dev_index": 1553,
+        "distance": 1.0819801548108205,
+        "probability_gap": 0.001291726197612461,
+        "raw_gap": 0.07695617177813752
+      },
+      "reference": {
+        "dev_index": 104,
+        "distance": 1.3753708593225777,
+        "probability_gap": 0.5034161219833245,
+        "raw_gap": 0.5337287543144991
+      },
+      "hypothesis": "观察量缺失",
+      "reason": "异真值对照在特征和目标概率上都至少与同真值参照一样接近。",
+      "largest_feature_gaps": [
+        {
+          "feature": "corr.aVR.V6",
+          "error_z": 6.648691759763179,
+          "control_z": -0.12707153675257693
+        },
+        {
+          "feature": "corr.aVR.V5",
+          "error_z": 4.25786988328539,
+          "control_z": -0.252483828396554
+        },
+        {
+          "feature": "corr.V4.V5",
+          "error_z": -4.2649657155674205,
+          "control_z": -0.6765883070006723
+        },
+        {
+          "feature": "II.mean_abs",
+          "error_z": 4.126049626036225,
+          "control_z": 0.6451653867996582
+        },
+        {
+          "feature": "aVF.mean_abs",
+          "error_z": 5.8124896418988055,
+          "control_z": 2.662225894980314
+        }
+      ]
+    },
+    {
+      "class": "HYP",
+      "kind": "FP",
+      "error_index": 1917,
+      "control": {
+        "dev_index": 1368,
+        "distance": 0.9356245620469875,
+        "probability_gap": 0.024656443237128678,
+        "raw_gap": 0.21802269759997628
+      },
+      "reference": {
+        "dev_index": 598,
+        "distance": 0.9636506467586549,
+        "probability_gap": 0.9863500830381517,
+        "raw_gap": 0.8047680670124029
+      },
+      "hypothesis": "观察量缺失",
+      "reason": "异真值对照在特征和目标概率上都至少与同真值参照一样接近。",
+      "largest_feature_gaps": [
+        {
+          "feature": "V1.peak",
+          "error_z": 4.067009187999157,
+          "control_z": 0.2256270608138288
+        },
+        {
+          "feature": "V1.energy_balance",
+          "error_z": 3.170707778911553,
+          "control_z": -0.46168711416553665
+        },
+        {
+          "feature": "V3.log_power_35_45Hz",
+          "error_z": -0.17871132957629215,
+          "control_z": 3.055023600218227
+        },
+        {
+          "feature": "V2.peak",
+          "error_z": 4.478553663854014,
+          "control_z": 1.7342142984883397
+        },
+        {
+          "feature": "aVL.fall",
+          "error_z": -2.5602525429914214,
+          "control_z": -0.10358727572560654
+        }
+      ]
+    }
+  ],
+  "records": {
+    "31": {
+      "truth": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "predicted": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "raw_scores": [
+        0.312304147010809,
+        0.1676446824124092,
+        -0.0910707502190859,
+        1.0336374539745172,
+        0.17075507515381422
+      ],
+      "probabilities": [
+        0.1715257470197415,
+        0.06881577223308077,
+        0.008740510497882945,
+        0.9971831180127773,
+        0.040243211601871165
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          9.118800586763293e-05,
+          9.118800586763293e-05,
+          9.118800586763293e-05,
+          0.00017461193786087948,
+          0.0001935607382343111,
+          0.00015664528864130242,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "104": {
+      "truth": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "predicted": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "raw_scores": [
+        -0.20398840288276293,
+        0.5686828004640526,
+        0.38247648176568366,
+        0.8595350184613146,
+        0.40431583296845036
+      ],
+      "probabilities": [
+        0.002738469378843083,
+        0.6752144304904579,
+        0.3140117172849868,
+        0.9827753379900568,
+        0.5041123480519943
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          0.00011908373400094506,
+          0.00011908373400094506,
+          0.00011908373400094506,
+          0.00022302286275777927,
+          0.0002646321281213608,
+          0.0002329817358037543,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "186": {
+      "truth": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "predicted": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "raw_scores": [
+        -0.16187961456104816,
+        0.7124689850463151,
+        0.5272284411388682,
+        0.43044790879717704,
+        0.16875057959301665
+      ],
+      "probabilities": [
+        0.0038915455577526402,
+        0.873056326651379,
+        0.6048847073151692,
+        0.3883031125692126,
+        0.039199580641612095
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          0.0001304431695358983,
+          0.0001304431695358983,
+          0.0001304431695358983,
+          0.00019124676323930442,
+          0.00020152673480254186,
+          0.00021099952715921774,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "356": {
+      "truth": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "predicted": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "raw_scores": [
+        0.4604198497423212,
+        0.24471116891716566,
+        0.17958324843855844,
+        0.14259983269687293,
+        0.11489993074828686
+      ],
+      "probabilities": [
+        0.4170915627434212,
+        0.12305827192088747,
+        0.07772670125124159,
+        0.03011338496876752,
+        0.019186387879528193
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          8.474560242752669e-05,
+          8.474560242752669e-05,
+          8.474560242752669e-05,
+          0.000199419436754687,
+          0.00026004579359889936,
+          0.00023204357962734666,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "506": {
+      "truth": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "predicted": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "raw_scores": [
+        0.5158771122507125,
+        0.42728198198336154,
+        0.149950220357215,
+        0.010275131348170707,
+        0.010771613011739345
+      ],
+      "probabilities": [
+        0.5323553629396348,
+        0.3906267227352503,
+        0.06175742439031831,
+        0.007694822519285285,
+        0.004699585211881779
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          0.00010891123853192872,
+          0.00010891123853192872,
+          0.00010891123853192872,
+          0.00023126866624554587,
+          0.0002457581380583566,
+          0.00023542918420589793,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "516": {
+      "truth": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "predicted": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "raw_scores": [
+        0.27025417277905284,
+        0.30288763880394676,
+        0.2568534236285615,
+        0.4024474898376331,
+        0.12874648041913822
+      ],
+      "probabilities": [
+        0.1270914261284225,
+        0.1854700572614579,
+        0.13833623711326926,
+        0.32125657442726047,
+        0.023086028240284728
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          8.642443610628217e-05,
+          8.642443610628217e-05,
+          8.642443610628217e-05,
+          0.00024162956419187783,
+          0.0002615656230675315,
+          0.0002261790231273691,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "598": {
+      "truth": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "predicted": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "raw_scores": [
+        0.3644218396528924,
+        0.3158381250228743,
+        0.01772807086598016,
+        0.20634787695849943,
+        0.08175449727712586
+      ],
+      "probabilities": [
+        0.24259831639058171,
+        0.20230311363752693,
+        0.021382226454387726,
+        0.05711465903079329,
+        0.012289693393568548
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          0.00010905208968289532,
+          0.00010905208968289532,
+          0.00010905208968289532,
+          0.00015685023149389487,
+          0.00023778296714844937,
+          0.00021827497287525162,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "647": {
+      "truth": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "predicted": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "raw_scores": [
+        1.4088378284166998,
+        -0.040286648666545744,
+        -0.4001871764271414,
+        0.037657418922051655,
+        -0.11755985023749055
+      ],
+      "probabilities": [
+        0.9995028357643859,
+        0.012930602085877409,
+        0.0006689279086445856,
+        0.010227338116676782,
+        0.0008183996900161201
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          0.0005316268021849644,
+          0.0005316268021849644,
+          0.0009575008954198888,
+          0.0002658134010924822,
+          0.20278504232901343,
+          0.2026829905414804,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.25,
+          0.25,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "707": {
+      "truth": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "predicted": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "raw_scores": [
+        0.6503139429060705,
+        0.0342063788938074,
+        0.053702475907216995,
+        0.513574469880897,
+        0.1809856461141793
+      ],
+      "probabilities": [
+        0.7781989707751923,
+        0.023769052567694224,
+        0.02864982062490438,
+        0.602773908429981,
+        0.045997133340030485
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          9.545869525697323e-05,
+          9.545869525697323e-05,
+          9.545869525697323e-05,
+          0.00020599455554814035,
+          0.0002314136243792222,
+          0.00023324502930622808,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "728": {
+      "truth": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "predicted": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "raw_scores": [
+        -0.04676863931613759,
+        0.8047163156404579,
+        0.47259866119139504,
+        0.3697077817026821,
+        0.10986975249445768
+      ],
+      "probabilities": [
+        0.010138145206188123,
+        0.9367790904379466,
+        0.4925569431654282,
+        0.25138455202179116,
+        0.017936026249511374
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          9.442741666458488e-05,
+          9.442741666458488e-05,
+          9.442741666458488e-05,
+          0.00022659844560010854,
+          0.0002137501603303326,
+          0.00021777987639040993,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "736": {
+      "truth": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "predicted": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "raw_scores": [
+        0.946460669212461,
+        0.018418430210845882,
+        -0.07078796694578482,
+        -0.05474603754031426,
+        0.2858365431929402
+      ],
+      "probabilities": [
+        0.976677742413709,
+        0.02090417900151062,
+        0.010334890193356875,
+        0.003906669273159182,
+        0.16786492359390745
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          0.00010687909733534443,
+          0.00010687909733534443,
+          0.00010687909733534443,
+          0.00019039134302392644,
+          0.00024036899098285806,
+          0.00023760734051258393,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "990": {
+      "truth": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "predicted": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "raw_scores": [
+        0.48550006164657405,
+        0.3766495353747433,
+        0.08558002965835332,
+        0.1670608014671794,
+        0.041648692811905474
+      ],
+      "probabilities": [
+        0.4688565418274044,
+        0.29609305714130074,
+        0.03705232297239404,
+        0.038576784075470806,
+        0.007145600875704626
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          9.315250081989623e-05,
+          9.315250081989623e-05,
+          9.315250081989623e-05,
+          0.00022524905272894224,
+          0.00024153421757248695,
+          0.00022421846291116517,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "1036": {
+      "truth": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "predicted": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "raw_scores": [
+        0.32971403195872884,
+        -0.297853647081497,
+        0.48503879912496,
+        0.8923492169016466,
+        0.1991949170588067
+      ],
+      "probabilities": [
+        0.19324134341840213,
+        0.0015341201231904693,
+        0.5184869211058292,
+        0.9877276446807578,
+        0.05822100118946928
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          9.913802928635254e-05,
+          9.913802928635254e-05,
+          9.913802928635254e-05,
+          0.00021690101189641878,
+          0.0002318436734152697,
+          0.00021792945996848247,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "1045": {
+      "truth": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "predicted": [
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "raw_scores": [
+        -0.6597395046388979,
+        0.5896921076353484,
+        0.49951675644840776,
+        0.7347015975919245,
+        -0.1294129213460487
+      ],
+      "probabilities": [
+        6.045926953304478e-05,
+        0.7123194437355126,
+        0.548530110091128,
+        0.9390778924157474,
+        0.0006962260686697773
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          0.00010290809829455476,
+          0.00010290809829455476,
+          0.00010290809829455476,
+          0.00022438324001304515,
+          0.00022471306290151248,
+          0.00023126725673868875,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "1120": {
+      "truth": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "predicted": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "raw_scores": [
+        -0.25342445154991894,
+        0.009225005103080774,
+        1.1265546564577118,
+        0.53294678028264,
+        0.2529110298797593
+      ],
+      "probabilities": [
+        0.0018119700091141552,
+        0.019394599214292194,
+        0.9956120080089074,
+        0.650248829452669,
+        0.11402406698529807
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          8.9623339921264e-05,
+          8.9623339921264e-05,
+          8.9623339921264e-05,
+          0.0002244269979362837,
+          0.0002303185492306692,
+          0.00022669488393065954,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "1213": {
+      "truth": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "predicted": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "raw_scores": [
+        0.015270758183739103,
+        0.6640787387336424,
+        0.5230496386817618,
+        0.3074168800068354,
+        0.19760792558853735
+      ],
+      "probabilities": [
+        0.016926171343953744,
+        0.8213644650968265,
+        0.5965251747907496,
+        0.1487687622635427,
+        0.05704449562588968
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          0.00011638480418366962,
+          0.00011638480418366962,
+          0.00011638480418366962,
+          0.0002289464982104204,
+          0.0002353576145489167,
+          0.0002212573080760152,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "1245": {
+      "truth": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "predicted": [
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "raw_scores": [
+        -0.15861138939852404,
+        0.6192180274249991,
+        0.4233842758217206,
+        0.9479522540678249,
+        0.23644844668121537
+      ],
+      "probabilities": [
+        0.003999071879114873,
+        0.7599398924196386,
+        0.3916831831470889,
+        0.9931115180576859,
+        0.09321468695209388
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          9.38380831109211e-05,
+          9.38380831109211e-05,
+          9.38380831109211e-05,
+          0.0002485266798125151,
+          0.0002468567469690612,
+          0.00024081771968810444,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "1368": {
+      "truth": [
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "predicted": [
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "raw_scores": [
+        0.04125298166935484,
+        0.13133501253570878,
+        0.6328952220566726,
+        0.05979083893860626,
+        0.6684998666895525
+      ],
+      "probabilities": [
+        0.02095332667040529,
+        0.05180156408237087,
+        0.7870382740496795,
+        0.0128640994930775,
+        0.9739833331945916
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          0.00010081998972830876,
+          0.00010081998972830876,
+          0.00010081998972830876,
+          0.00019760054949452075,
+          0.0002178777408124408,
+          0.00020023619947306725,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "1458": {
+      "truth": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "predicted": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "raw_scores": [
+        -0.03499020778195927,
+        1.3580073118605571,
+        -0.773061903436012,
+        0.742004378992928,
+        -0.5105853847185182
+      ],
+      "probabilities": [
+        0.011177156612475845,
+        0.9993246078069837,
+        2.9856062956999877e-05,
+        0.9433135561111615,
+        3.831383079659553e-06
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          0.00010810011275586636,
+          0.00010810011275586636,
+          0.00010810011275586636,
+          0.0002378552601103449,
+          0.00026063269193465975,
+          0.00025089276768820067,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "1465": {
+      "truth": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "predicted": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "raw_scores": [
+        0.6090458739066702,
+        0.02867457053019329,
+        0.3119651263563361,
+        -0.08051582407266833,
+        0.22572763139715962
+      ],
+      "probabilities": [
+        0.7129339497010015,
+        0.022724101896457394,
+        0.20269679862528728,
+        0.002984534130396208,
+        0.08155956714354592
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          8.20159540106919e-05,
+          8.20159540106919e-05,
+          8.20159540106919e-05,
+          0.0002513907071230975,
+          0.00021199369482864425,
+          0.00021294620389573525,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "1507": {
+      "truth": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "predicted": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "raw_scores": [
+        0.9122667530108699,
+        -0.06364181299021454,
+        0.06173613959624902,
+        0.02491490643537253,
+        -0.03476245598452138
+      ],
+      "probabilities": [
+        0.9691849800106068,
+        0.010671252414643083,
+        0.030574543873754505,
+        0.008959849216369532,
+        0.0025296870674015623
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          9.037153066079783e-05,
+          9.037153066079783e-05,
+          9.037153066079783e-05,
+          0.00021532632094275678,
+          0.00023926949693076893,
+          0.00023595747151568456,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "1553": {
+      "truth": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "predicted": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "raw_scores": [
+        -0.055646292866854685,
+        0.543530699730152,
+        0.24363858344940542,
+        0.9236735053045746,
+        -0.05245674956791119
+      ],
+      "probabilities": [
+        0.009418743168543837,
+        0.6277517565413181,
+        0.12571432889335019,
+        0.9911325168444387,
+        0.0019879522662822383
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          0.00011437133837719903,
+          0.00011437133837719903,
+          0.00011437133837719903,
+          0.00020692648904442983,
+          0.00020581348918763512,
+          0.0002100662452039134,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "1597": {
+      "truth": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "predicted": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "raw_scores": [
+        0.2482046721713486,
+        0.14829173588300953,
+        0.5288717278214125,
+        0.13962499122221544,
+        0.06762703927588914
+      ],
+      "probabilities": [
+        0.10798044466463826,
+        0.059186421715714026,
+        0.6081556013287849,
+        0.02921572350358632,
+        0.010156093911746293
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          0.00010945589383962455,
+          0.00010945589383962455,
+          0.00010945589383962455,
+          0.00018852844873077574,
+          0.00016386810302762222,
+          0.0001784316897304994,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "1778": {
+      "truth": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "predicted": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "raw_scores": [
+        0.9097541758754524,
+        0.07503490445022565,
+        -0.008989962423568032,
+        0.021636381338817512,
+        -0.04482459883293022
+      ],
+      "probabilities": [
+        0.9685504594866897,
+        0.033066924633076006,
+        0.017184384705730287,
+        0.008659738964478763,
+        0.00220575188548094
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          8.155425906661922e-05,
+          8.155425906661922e-05,
+          8.155425906661922e-05,
+          0.00020026797794042944,
+          0.0002578453162163545,
+          0.00023357282999256877,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "1903": {
+      "truth": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "predicted": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "raw_scores": [
+        0.17818721277777472,
+        0.3764528300849559,
+        0.49648747085411343,
+        0.1539024432511445,
+        0.10306917717449532
+      ],
+      "probabilities": [
+        0.0631048974032104,
+        0.29575204436836544,
+        0.5422658970144483,
+        0.03377374056960365,
+        0.016371996725620612
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          9.23610073667093e-05,
+          9.23610073667093e-05,
+          9.23610073667093e-05,
+          0.00023063097607685758,
+          0.00023226130316996512,
+          0.00021282881889507545,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "1917": {
+      "truth": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "predicted": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "raw_scores": [
+        -0.2706034924985419,
+        0.44053131149404445,
+        0.8057683659667928,
+        0.4993050111830461,
+        0.8865225642895288
+      ],
+      "probabilities": [
+        0.0015696026755801628,
+        0.4171617100889983,
+        0.9398566855125917,
+        0.5664637225325154,
+        0.9986397764317203
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          0.00010168906007612322,
+          0.00010168906007612322,
+          0.00010168906007612322,
+          0.00023467062661087522,
+          0.00022720211383755182,
+          0.00022108924958235684,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "1969": {
+      "truth": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "predicted": [
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "raw_scores": [
+        -0.26707739730043617,
+        0.9625806187826372,
+        0.44586838422707586,
+        1.355847817916441,
+        0.25848065371078954
+      ],
+      "probabilities": [
+        0.0016165567353765157,
+        0.9821780657748915,
+        0.43715514565991154,
+        0.9999036389402679,
+        0.12193281891078851
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          0.00010210579323316942,
+          0.00010210579323316942,
+          0.00010210579323316942,
+          0.00021076659613616545,
+          0.00023655996693336252,
+          0.00021951700960629324,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "2050": {
+      "truth": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "predicted": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "raw_scores": [
+        0.840391284190406,
+        0.013063467887502567,
+        0.0013005521202082426,
+        0.01896112832185637,
+        0.20992759826775637
+      ],
+      "probabilities": [
+        0.945145863693853,
+        0.020011434342333448,
+        0.018695621639536912,
+        0.008422251035775687,
+        0.0667935741370139
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          9.678699475587422e-05,
+          9.678699475587422e-05,
+          9.678699475587422e-05,
+          0.0002312311209390315,
+          0.0002293965566108739,
+          0.0002479097704263505,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "2126": {
+      "truth": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "predicted": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "raw_scores": [
+        -0.16243207233969997,
+        0.3919689606108639,
+        0.7686752073414893,
+        0.48678617930257984,
+        0.6637838909743332
+      ],
+      "probabilities": [
+        0.003873656106594499,
+        0.32333111795331293,
+        0.9197994294382876,
+        0.5339954419710996,
+        0.9723013487066684
+      ],
+      "quality": {
+        "flat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "extreme": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "limb_residual_mv": [
+          9.671615593705023e-05,
+          9.671615593705023e-05,
+          9.671615593705023e-05,
+          0.0002249554998157211,
+          0.00022089416912371546,
+          0.00024068316809529192,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "weight": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  }
+}

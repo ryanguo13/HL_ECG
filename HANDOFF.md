@@ -33,7 +33,8 @@
 
 | 策略 | 状态 | `fit` LOOCV Macro-AUROC | `dev` (Fold 9) Macro-AUROC | `test` (Fold 10) Macro-AUROC | 部署体积 | 备注 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| *(尚无实验策略)* | Pending Phase 2 | — | — | `LOCKED` | — | 由 `Gen-1` 从 Phase 1 起推进 |
+| `seed_v0` | Phase 2 基准 | 0.90042771 | 0.89553763 | `LOCKED` | 18,200 B | CPU P95 1.167 ms，调阈值 F1 0.70682 |
+| `seed_univariate` | 已剪枝对照 | 0.89763052 | 0.89433454 | `LOCKED` | 15,690 B | CPU P95 1.094 ms，调阈值 F1 0.70679 |
 
 ## 4. `Gen-1` 立即执行队列（Phase 1 → Phase 5）
 
@@ -45,7 +46,7 @@
    - `policies/interface.py` + `harness/audit_rules.py` + `harness/evaluate_policy.py`：统一契约 `fit -> artifact` / `predict_proba(x_12x5000) -> (5,)`；AST + 运行时拦截 `torch.nn` 可学习层、`autograd`、`GBDT/XGBoost/LightGBM`、外部网络/LLM 调用与元数据路径访问；统计推理代码 + 参数文件总字节数及 CPU 单条 ECG P95 延迟。
    - `tests/`：编写并跑通全套 `pytest` 单元测试，提交 `main`，然后检查上下文窗口。
 
-2. **Phase 2：种子策略 `policies/seed_v0/` 与 `dev`（Fold 9）错例谱系**
+2. **Phase 2：种子策略 `policies/seed_v0/` 与 `dev`（Fold 9）错例谱系（已完成）**
    - 实现极简闭式起点（纯代码导联质量门控 + 基础频域/统计特征 + Woodbury/Cholesky 闭式岭回归 + `fit` 帽子矩阵 LOOCV 单调概率标定）。
    - 评测 `dev`（Fold 9），在 `arena/` 生成首轮混淆矩阵与典型漏报/误报诊断账本（区分“观察量缺失” vs. “判别器混淆”），提交并检查上下文窗口。
 
@@ -63,11 +64,13 @@
 
 ## 5. 关键发现与已淘汰假设（随代数累加）
 
-- *(待 `Gen-1` 及后续代数记录)*
+- Gen-1 在 `a4102e3` 固定 Phase 1 评测底座，`cc9007f` 预注册 F1–F5，`60d83d0` 预注册种子删减对照。中间文件位于本机 `results/cache/`，复现见 [种子说明](policies/seed_v0/README.md)。
+- 两个种子均在 fit 选出 λ=1。删去全程导联间相关系数节省 2,510 B，dev Macro-AUROC 下降 0.001203。固定 0.5 阈值时改对 114、改错 143 个标签判断。保留完整版作主基准，简化版作为 Micro 候选。
+- [诊断卡](arena/seed_v0/diagnostics.html) 的 10 组漏报与误报覆盖 9 条不同错例。dev #647 同时出现 NORM 误报和 STTC 漏报，三条导联被完全降权。不得由极值个例推断疾病机制。下一步按 [预注册](arena/ideas.md) 和 [研究账本](arena/seed_v0/research.md) 实施异构结构对照。
 
 ## 6. 接力谱系日志（Relay Lineage）
 
 | 代数 | 状态 | 起止提交 | 关键产出 / 交接原因 | 交接时上下文占用 |
 | :--- | :--- | :--- | :--- | :---: |
 | `Gen-0`（Antigravity 规划会话） | Done | `ab9146f` → Relay Bootstrap Commit | 完成 `PLAN.md`、Git 初始化及 Codex 接力/监控设施，派发 `Gen-1` | N/A |
-| `Gen-1`（Codex `gpt-6.3-astra` `xhigh`） | Active | 起于 `c1fe6b7` | Phase 1 已验收，下一步为预注册和 Phase 2 种子策略，真实 Fold 10 仍封存 | `< 70%` |
+| `Gen-1`（Codex `gpt-6.3-astra` `xhigh`） | Active | 起于 `c1fe6b7` | 已完成 Phase 1–2，F1–F5 已预注册，Fold 10 仍封存 | `< 70%` |
