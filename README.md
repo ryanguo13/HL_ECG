@@ -23,6 +23,8 @@
 
 ## 开发阶段
 
+[C 的八格消融](arena/next/c_research.md)进一步区分逐导联早期时序、胸前过渡与相邻同步。时序贡献了 C 相对单列对照约 53% 的 MI 排序增量，胸前过渡对宏平均的贡献最大。各组合均未达到晋级线。
+
 **Gen-4 已完成 [fit 患者分组五折裁决](arena/next/research.md)，保留完整 T。** 14,817 名患者的 17,072 条记录按患者互斥分组，内外层分别重拟合词典。T 的五折 Macro-AUROC 为 0.93255886。候选 C 在五折均提高排序，均分为 0.93290331，提升 0.00034446，未达到预注册的 +0.0010。五个候选均未晋级。本轮未访问 dev 或 Fold 10，分组分数仅作为 fit 内部证据。
 
 [离线交互对照](arena/next/view.html) · [分组和判据](arena/next/preregister.md) · [22 项实验登记](arena/next/lineage.csv) · [分组验证复现](arena/next/reproduce.md) · [共同漏报复盘](arena/next/neighbors.json)
