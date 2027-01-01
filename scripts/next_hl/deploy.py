@@ -36,13 +36,14 @@ def _load(name, outer, dictionary, n, selected):
     return _pack(_numeric_arrays({**dictionary, **head})), prob[selected]
 
 
-def _audit(phase):
-    names = PHASES[phase]
+def _audit(phase, *, sources=None, joint=False):
+    names = PHASES[phase] if sources is None else tuple(sources)
     observe.verify_raw()
     _, fold = observe.index()
     dictionaries = observe.dictionaries()
     raw = observe.raw_data()
-    sources = {name: blocks.inference(name) for name in names}
+    if sources is None:
+        sources = {name: blocks.inference(name) for name in names}
     compiled = {name: _compile("inference.py", source) for name, source in sources.items()}
     thresholds = _npy(np.full(5, .5, dtype="<f8"))
     arms = {}
@@ -56,7 +57,7 @@ def _audit(phase):
         for branch in names:
             source = sources[branch]
             dictionary = {} if branch == "X" else dictionaries[str(outer)]
-            variants = (branch, branch + "_joint") if branch in blocks.WIDTH else (branch,)
+            variants = (branch, branch + "_joint") if joint or branch in blocks.WIDTH else (branch,)
             primary = None
             for name in variants:
                 packed, expected = _load(name, outer, dictionary, len(held), selected)
