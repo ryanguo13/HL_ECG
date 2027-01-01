@@ -6,14 +6,18 @@
 
 ## 当前状态
 
-- **Phase 2** 已完成种子策略和删减对照。真实 Fold 10 仍封存。运行方法见 [评测说明](harness/README.md) 和 [种子策略复现步骤](policies/seed_v0/README.md)。
+- **Phase 3** 正在比较五类预注册策略。真实 Fold 10 仍封存。运行方法见 [评测说明](harness/README.md)、[种子复现](policies/seed_v0/README.md) 和 [候选复现](policies/candidates/README.md)。
+
+开发集结果见 [候选配对比较](arena/family_summary.md)。[F2 心拍同步分析](arena/F2/research.md) 和 [F3 形态规则分析](arena/F3/research.md) 记录了新增特征对配对错例的影响。
 
 | 策略 | fit 留一 Macro-AUROC | Fold 9 Macro-AUROC | Fold 9 Macro-AUPRC | 调阈值 Macro-F1 | 部署字节 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [seed_v0](arena/seed_v0/metrics.json) | 0.90043 | 0.89554 | 0.74775 | 0.70682 | 18,200 |
 | [去除 66 个导联相关系数](arena/seed_univariate/metrics.json) | 0.89763 | 0.89433 | 0.74508 | 0.70679 | 15,690 |
+| [F2 心拍同步，去除离群拍残差](arena/F2_pruned/metrics.json) | 0.92148 | 0.91293 | 0.77571 | 0.73860 | 48,494 |
+| [F3 形态规则](arena/F3/metrics.json) | 0.92589 | 0.91901 | 0.79870 | 0.74991 | 41,676 |
 
-完整策略保留为下一阶段基准。开发集分数仅用于结构比较，不能直接与历史 Fold 10 成绩判定胜负。[研究账本](arena/seed_v0/research.md) · [错例诊断卡](arena/seed_v0/diagnostics.html) · [预注册](arena/ideas.md) · [历次实验](arena/lineage.csv)
+完整种子保留为各分支的共同基准。开发集分数仅用于结构比较，不能直接与历史 Fold 10 成绩判定胜负。[研究账本](arena/seed_v0/research.md) · [错例诊断卡](arena/seed_v0/diagnostics.html) · [预注册](arena/ideas.md) · [历次实验](arena/lineage.csv)
 
 ## 核心规则与基准靶标
 

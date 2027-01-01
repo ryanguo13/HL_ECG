@@ -35,6 +35,11 @@
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
 | `seed_v0` | Phase 2 基准 | 0.90042771 | 0.89553763 | `LOCKED` | 18,200 B | CPU P95 1.167 ms，调阈值 F1 0.70682 |
 | `seed_univariate` | 已剪枝对照 | 0.89763052 | 0.89433454 | `LOCKED` | 15,690 B | CPU P95 1.094 ms，调阈值 F1 0.70679 |
+| `F2` | 含离群拍残差 | 0.92067076 | 0.91228596 | `LOCKED` | 51,865 B | 调阈值 F1 0.74000 |
+| `F2_pruned` | F2 内优胜 | 0.92147687 | 0.91292600 | `LOCKED` | 48,494 B | 调阈值 F1 0.73860 |
+| `F3` | 形态规则 | 0.92588772 | 0.91901322 | `LOCKED` | 41,676 B | 调阈值 F1 0.74991 |
+| `F3_pruned` | 删五项电压量 | 0.92582022 | 0.91837623 | `LOCKED` | 41,488 B | 调阈值 F1 0.75024 |
+| `F4` | 分带小波与 SPD | 0.91633559 | 0.90892235 | `LOCKED` | 52,864 B | 调阈值 F1 0.73168 |
 
 ## 4. `Gen-1` 立即执行队列（Phase 1 → Phase 5）
 
@@ -50,7 +55,7 @@
    - 实现极简闭式起点（纯代码导联质量门控 + 基础频域/统计特征 + Woodbury/Cholesky 闭式岭回归 + `fit` 帽子矩阵 LOOCV 单调概率标定）。
    - 评测 `dev`（Fold 9），在 `arena/` 生成首轮混淆矩阵与典型漏报/误报诊断账本（区分“观察量缺失” vs. “判别器混淆”），提交并检查上下文窗口。
 
-3. **Phase 3：预注册 `arena/ideas.md` 与五大异构策略族 `F1–F5`**
+3. **Phase 3：预注册 `arena/ideas.md` 与五大异构策略族 `F1–F5`（五族代码已完成，按 F2 → F3 → F4 → F1 → F5 裁决）**
    - 跑分前先提交 `arena/ideas.md`，派发并行 subagent 在各自独立目录实现 `F1 (HL-FV-12Lead)`、`F2 (HL-BeatSync)`、`F3 (HL-CardioRules)`、`F4 (HL-WaveletSPD)`、`F5 (HL-DiffDx)`。
    - 在相同 `fit -> dev` 口径下配对比较“改对 / 改错”，执行至少一次打破全局均值线性假设的实验，冲击 **Tier 1 (`> 0.890`) → Tier 2 (`> 0.916`)**。
 
@@ -67,10 +72,11 @@
 - Gen-1 在 `a4102e3` 固定 Phase 1 评测底座，`cc9007f` 预注册 F1–F5，`60d83d0` 预注册种子删减对照。中间文件位于本机 `results/cache/`，复现见 [种子说明](policies/seed_v0/README.md)。
 - 两个种子均在 fit 选出 λ=1。删去全程导联间相关系数节省 2,510 B，dev Macro-AUROC 下降 0.001203。固定 0.5 阈值时改对 114、改错 143 个标签判断。保留完整版作主基准，简化版作为 Micro 候选。
 - [诊断卡](arena/seed_v0/diagnostics.html) 的 10 组漏报与误报覆盖 9 条不同错例。dev #647 同时出现 NORM 误报和 STTC 漏报，三条导联被完全降权。不得由极值个例推断疾病机制。下一步按 [预注册](arena/ideas.md) 和 [研究账本](arena/seed_v0/research.md) 实施异构结构对照。
+- `ff68354` 和 `be90a18` 实现 F1–F5。F2 首次试跑在 fit 阶段因极稀疏合成检峰回归中止，未观察 dev，修复后重跑。已验证心拍同步相较全程统计有增益，但去掉离群流后整体排序更好。F3 完整版优于删减版，主要提升在 MI 与 STTC。详见 [配对汇总](arena/family_summary.md)。
 
 ## 6. 接力谱系日志（Relay Lineage）
 
 | 代数 | 状态 | 起止提交 | 关键产出 / 交接原因 | 交接时上下文占用 |
 | :--- | :--- | :--- | :--- | :---: |
 | `Gen-0`（Antigravity 规划会话） | Done | `ab9146f` → Relay Bootstrap Commit | 完成 `PLAN.md`、Git 初始化及 Codex 接力/监控设施，派发 `Gen-1` | N/A |
-| `Gen-1`（Codex `gpt-6.3-astra` `xhigh`） | Active | 起于 `c1fe6b7` | 已完成 Phase 1–2，F1–F5 已预注册，Fold 10 仍封存 | `< 70%` |
+| `Gen-1`（Codex `gpt-6.3-astra` `xhigh`） | Active | 起于 `c1fe6b7` | 已完成 Phase 1–2，Phase 3 评测中，Fold 10 仍封存 | `< 70%` |
