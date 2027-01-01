@@ -6,6 +6,18 @@ import pytest
 
 from scripts.compare_runs import compare, write_pair
 from scripts.record_run import register
+from scripts.replay_pairs import explain_difference
+
+
+def test_raw_gap_separates_refitted_seed_from_new_measurements():
+    names = ("seed", "extra1", "extra2")
+    a, b = np.array([1., 4., 1.]), np.array([3., 3., 4.])
+    w = np.array([2., 2., -3.])
+    parts = explain_difference(names, w, a, b, 1)
+    assert parts["seed_block_gap"] == -4
+    assert parts["added_block_gap"] == 11
+    assert parts["largest_added_terms"][0]["feature"] == "extra2"
+    assert parts["seed_block_gap"] + parts["added_block_gap"] == a @ w - b @ w
 
 
 def test_flip_ledger_partitions_rows_and_uses_strict_thresholds(tmp_path):
