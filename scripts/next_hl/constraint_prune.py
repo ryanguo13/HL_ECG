@@ -43,11 +43,15 @@ def _changed(before, after):
 
 def score(full):
     small = full + "pruned"
-    data = assess((small, small + "_joint"))
+    data = assess(("T", small, small + "_joint"))
+    history = c.published()["folds"]
+    if json.loads(json.dumps(data["folds"].pop("T"))) != history["T"]:
+        raise ValueError("Baseline no longer reproduces during pruning")
+    del data["summary"]["T"]
     data["winner"] = full
     data["threshold_changes"] = _changed(full, small)
     publish("grouped_constraint_pruned", data)
-    folds = {**c.published()["folds"], **data["folds"]}
+    folds = {**history, **data["folds"]}
     changes = pairs.compare_pruned(full, small, folds)
     for k, field in (("fixed", "wins"), ("introduced", "losses")):
         count = sum(row[field] for row in changes["class_decisions"][small][full].values())

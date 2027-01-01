@@ -41,3 +41,26 @@ def test_private_changes_are_in_global_fit_order(tmp_path, monkeypatch):
 def test_pruning_a_control_is_forbidden():
     with pytest.raises(ValueError):
         prune.pairs.compare_pruned("Kall", "Kallpruned", {})
+
+
+def test_assessment_includes_and_rechecks_t(monkeypatch):
+    expected = ("T", "Kpruned", "Kpruned_joint")
+
+    def assess(names):
+        assert names == expected
+        return dict(folds={k: [k] for k in names}, summary={k: {"auroc": .8} for k in names})
+
+    published = {}
+    monkeypatch.setattr(prune, "assess", assess)
+    monkeypatch.setattr(prune.c, "published", lambda: {"folds": {"T": ["T"]}})
+    monkeypatch.setattr(prune, "_changed", lambda *args: {"fixed": 0, "introduced": 0})
+    monkeypatch.setattr(prune.pairs, "compare_pruned", lambda *args: {
+        "class_decisions": {"Kpruned": {"K": {}}}})
+    monkeypatch.setattr(prune, "publish", published.__setitem__)
+    prune.score("K")
+    assert set(published["grouped_constraint_pruned"]["folds"]) == set(expected[1:])
+    published.clear()
+    with pytest.raises(ValueError, match="Baseline"):
+        monkeypatch.setattr(prune.c, "published", lambda: {"folds": {"T": ["altered"]}})
+        prune.score("K")
+    assert not published
