@@ -67,7 +67,8 @@ def verify(run: Path, policy: Path) -> dict:
         report["fit_loo"] = compute_threshold_free_metrics(target, scores)
         report["fit_selection"] = {
             name: data[name].tolist()
-            for name in ("lambdas", "losses", "best_lambda", "review_lambda") if name in data
+            for name in ("lambdas", "ratios", "losses", "best_lambda", "best_ratio", "review_lambda")
+            if name in data
         }
         with np.load(run / "weights.npz", allow_pickle=False) as weights:
             has_dictionary = {"pca_whitening", "gmm_means", "gmm_vars"} <= set(weights.files)
