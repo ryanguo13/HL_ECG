@@ -4,8 +4,8 @@
 
 | 字段 | 当前值 |
 | :--- | :--- |
-| **当前活跃代数（Active Gen）** | `Gen-3`，Phase 1–5 已完成。完整 T 的唯一正式终测已消耗。 |
-| **最新成果提交** | `34af831768064fbc36e3e6b95627223ff1234fed`，与 GitHub 主分支核对一致。此后的状态提交只更新本文件。 |
+| **当前活跃代数（Active Gen）** | `Gen-4`，接手纯 HL 冲击 Tier 3 的 fit/dev 研究。Phase 1–5 已完成。完整 T 的唯一正式终测已消耗。 |
+| **最新成果提交** | `c75a2f2550ffbe7623541d4ad6994b54e38347d8`，与 GitHub 主分支核对一致。接下来的独立交接提交只更新本文件。 |
 | **主工作区路径** | `C:\Users\jguo121\Documents\NKW\HL_ECG` |
 | **GitHub 同步（所有接棒代强制执行）** | `origin` = [ryanguo13/HL_ECG](https://github.com/ryanguo13/HL_ECG)，首次推送至 `c1fe6b7`。每次阶段性本地提交后及交接启动前必须立即执行 `git push origin main`，包括独立的 `HANDOFF.md` 提交。核对远端 SHA 与本地 HEAD 一致。严格遵守 `.gitignore`，严禁推送大缓存、原始数据与未封存的 Fold 10 数据。 |
 | **Orca 工作区选择器** | `identity:wt2:local:f09379bf-6c79-4114-8161-73647a596904` |
@@ -15,6 +15,8 @@
 | **Python 解释器** | `C:\Users\jguo121\Documents\MyCAD\.venv\Scripts\python.exe` |
 
 ## 2. 已完成基线与最新提交
+
+- **Gen-3 后续研究。** 用户先要求基于 fit/dev 错例制定纯 HL 冲击 Tier 3 的方案，随后要求“继续所有进度”。现需实际开展[下一阶段研究](arena/next/plan.md)。`c75a2f2` 已提交并推送四项错例分析、脚本、19 项测试和五个拟议假设，四份 JSON 已重算复核。交接前复验四个审计模块及公开封存检查共 21 项通过。原生子代理均已结束，当前运行时无独立 `close_agent`，列表仅余主对话。未启动 Orca worker。新方向尚未进入训练。完整 T 的 fit 条件留一 / dev Macro-AUROC 为 **0.93520018 / 0.92706029**，五折重拟合对照尚未测量。
 
 - **Gen-3 验收**。正式结果见[报告](results/reports/phase5.md)、[交互图](results/figures/phase5.html)和[汇总](results/benchmarks/phase5.json)。阶段提交依次为 `60edfa0` 预注册、`c3c744b` 演练、`72c79f8` 封存、`4d40b1d` 领取凭据、`d33a83b` 配对、`dee2b05` 附录和 `34af831` 报告。完整 `python -B -m pytest -q -W error` 为 401 passed。只读统计重算与公开 JSON 完全相同。原生代理均已完成，本运行时未提供独立 `close_agent`，已通过代理列表确认零在途子任务。没有启动 Orca worker。
 
@@ -65,7 +67,14 @@
 
 Y、Y_pruned 和所有第二轮策略的留一均以固定 fit 词典为条件。完整 T 的 dev Macro-AUPRC 0.82297900，Macro-F1 在 0.5 / 各自调阈值为 0.73893991 / 0.76242829。原登记单线程 CPU P95 5.023375 ms。Micro 为 seed_univariate，Compact 为 T_pruned，Full 为 T。三档独立推理，Track A 唯一终测对象为完整 T。
 
-## 4. Phase 5 已验收，后续仅做只读复核
+## 4. Gen-4 立即执行队列
+
+1. 启动时按顺序完整阅读 `AGENTS.md`、本文件、`PLAN.md`、`skills/explore-ecg-policy/SKILL.md`，再读 [arena/next/plan.md](arena/next/plan.md) 和对应的[排序](arena/next/ranking.md)、[近邻](arena/next/cases.md)、[共同错误](arena/next/overlap.md)证据。核对交接父提交、远端、上下文脚本和已领取状态。后续训练只用 fit，结构裁决和最终阈值限 dev。不得加载终测归档、参考神经网络输出或再次访问 Fold 10。
+2. **先做分组与预注册。** 在新目录实现评测层专用的 fit 患者分组五折清单和断言，严格沿用底座官方顺序、过滤、标签摘要和记录数。先筛 fit 再读取记录，患者信息仅用于分组和互斥核验。不要改只读 harness 或已封存 T。把拆分摘要、预定特征、正则网格、内层选参、消融与淘汰条件在训练前提交并推送。只公开汇总与摘要，私有索引、特征和大缓存留在忽略目录。
+3. **建立可比的 T 对照并行开发 A、B、E。** 积极派发 `gpt-6.3-astra` / `xhigh` 原生子代理，分目录实现和合成测试。A 分离逐拍电压与传导，B 保留同拍同导联复极关系，E 只改闭式成对排序目标。外层及内层分别以各自训练子集拟合词典及统计量，禁止把已有全 fit 词典或观测矩阵当作外折输入。可在同一训练分区内共享已核验的特征计算。先做资源估计和小规模接线测试，再实际跑患者分组验证。
+4. **按预注册裁决并继续后续工作。** 记录目标组净逆序、五折同口径增益、改对和改错、部署开销。按计划触发删减、四格消融、C/D 分支或失败假设复盘，限制 dev 访问。只有满足预定条件的候选才能进入 dev 比较。原 T 的 dev 已超过 0.925，本轮内部目标为 0.930 及稳定增益。不得把开发验证写成新的独立 Tier 3 终测。每次阶段提交立即推送并核对，按 70%–80% 协议接力。
+
+### 4.1 Phase 5 历史结果与只读边界
 
 1. **终测次数已用尽。** [完整 T 封存目录](policies/selected/)与 [fold10.claim](policies/selected/fold10.claim) 必须永久保留。清单文件的 SHA-256 为 `0a45e325d0d217076c1dac72b5f8d4d2c8cb370579c70a2e149847040ba22624`。不可再次执行正式终测，不得通过重建工作树、重封存或其他入口读取测试记录。开发阶段的未领取说明仅为历史记录。
 2. **仅回读归档。** 本机 `results/cache/frozen_run/result.npz` 文件的 SHA-256 为 `b06c93dbf7510fa36edae704465887527c8085af075077d7b5da547a3cafa624`。只用 `load_result(expected_digest=...)` 或已核验的 `python -B -m scripts.phase5_analysis` 读回。没有本机缓存时使用公开汇总和 `tests/test_phase5_release.py`。禁止提交数据、逐条概率或临时缓存。
@@ -74,6 +83,8 @@ Y、Y_pruned 和所有第二轮策略的留一均以固定 fit 词典为条件�
 5. **附录只用 fit/dev。** [掩码](results/reports/masks.md)的 19,218 条均与参考逐位相同，B1、B2、B2_block 的 dev AUROC 为 0.84542845、0.92480735、0.92675127。[泛化附录](results/reports/transfer.md)的 23 子类 AUROC/AUPRC 为 0.91669250/0.46125350。100 Hz 原 T 的 AUROC 为 0.90197450，和 500 Hz H5 有幅度及预处理差异。未读测试集的额外模态，所有结果均不回流 T。
 
 ## 5. 关键发现与已淘汰假设（随代数累加）
+
+- Gen-3 的 fit/dev 排序审计发现，伴 CD 时 HYP 组内 AUROC 约 0.830/0.831，伴 MI 时 STTC 约 0.855/0.833。T 的逆序对有 63.07% / 64.05% 在六支策略上共同排错。HYP 降阈值在 dev 多找回 40 个阳性，同时多 53 个误报，且不能改变排序。X 的 CD 排序两边均优于 T，但直接加同步块的收益在已有 Fisher 后明显缩小。T 的 HYP #678 与 STTC #147 为假设来源，不能用个例证明机制。下一阶段优先做独立对照，禁用投票拼装和真实伴随标签门控。
 
 - Gen-1 在 `a4102e3` 固定 Phase 1 评测底座，`cc9007f` 预注册 F1–F5，`60d83d0` 预注册种子删减对照。中间文件位于本机 `results/cache/`，复现见 [种子说明](policies/seed_v0/README.md)。
 - 两个种子均在 fit 选出 λ=1。删去全程导联间相关系数节省 2,510 B，dev Macro-AUROC 下降 0.001203。固定 0.5 阈值时改对 114、改错 143 个标签判断。保留完整版作主基准，简化版作为 Micro 候选。
@@ -91,4 +102,5 @@ Y、Y_pruned 和所有第二轮策略的留一均以固定 fit 词典为条件�
 | `Gen-0`（Antigravity 规划会话） | Done | `ab9146f` → Relay Bootstrap Commit | 完成 `PLAN.md`、Git 初始化及 Codex 接力/监控设施，派发 `Gen-1` | N/A |
 | `Gen-1`（Codex `gpt-6.3-astra` `xhigh`） | Done | `c1fe6b7` → `99e7774` | Phase 1–3 完成，229 项测试通过，完整 F3 晋级。触发 HANDOFF_NOW，Fold 10 仍封存。 | 70.05% 触发 |
 | `Gen-2`（Codex `gpt-6.3-astra` `xhigh`） | Done | `9229cdd` → `4fae1e1` | 两轮锦标赛、剪枝、归因与三档部署完成，349 项测试通过。已合成排练单次落盘。Fold 10 仍封存。 | 71.17% 触发 |
-| `Gen-3`（Codex `gpt-6.3-astra` `xhigh`） | Done | `91a5fba` → `34af831` | Phase 5 封存、唯一终测、九组配对、三项开发集附录与报告全部完成。401 项测试通过。 | 验收时 59.29%，未触发交接 |
+| `Gen-3`（Codex `gpt-6.3-astra` `xhigh`） | Done | `91a5fba` → `c75a2f2` | Phase 5 唯一终测、九组配对与附录完成，401 项测试通过。后续 fit/dev 错例分析与 Tier 3 方案完成，19 项新增测试通过。尚未启动新训练。 | 70.11% 触发 HANDOFF_NOW |
+| `Gen-4`（Codex `gpt-6.3-astra` `xhigh`） | Active | 起于 Gen-3 独立交接提交 | 执行纯 HL 分组验证、A/B/E 与后续分支裁决。Fold 10 已领取，保持关闭。 | 待检查 |
