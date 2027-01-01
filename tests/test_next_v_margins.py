@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 from scripts.next_hl import v_margins as vm
+from scripts.next_hl.split import PUBLIC
 
 
 def test_raw_and_replaced_columns_close_independently():
@@ -144,3 +145,30 @@ def test_near_hyp_strata_recompose_each_fold_and_pooled_margins():
             p = vm.STAT.index(k + ".T")
             expected = row["mean"][p:p+3] + [sum(row["mean"][p+3:p+5])]
             np.testing.assert_allclose(pooled, expected, rtol=0, atol=2e-9)
+
+
+def test_displayed_tables_follow_unrounded_sums():
+    groups = vm._read("v_margins")["groups"]
+    mi = groups["MI_only"]
+    text = (PUBLIC / "v_margins.md").read_text(encoding="utf-8").replace("−", "-")
+    rows = [[v.strip() for v in line.strip("|").split("|")] for line in text.splitlines()
+            if line.startswith("| ") and not line.startswith("| ---") and ("| +" in line or "| -" in line)]
+    tags = ("fixed", "introduced", "fixed_011", "introduced_011", "fixed_001", "introduced_001",
+            "always_wrong", "near_correct")
+    for tag, values in zip(tags, rows[:8], strict=True):
+        row = mi["margins"][tag]
+        assert values[1] == f"{row['n']:,.0f}"
+        assert values[2:] == [f"{row['mean'][j]:+.5f}" for j in (0, 6, 8, 7, 9, 10, 3)]
+    for j, values in enumerate(rows[8:12]):
+        sub = mi["near_negative"]["with_HYP" if j < 2 else "without_HYP"]
+        offset = 1 if j % 2 == 0 else 6
+        n, t, i, f, new = sub["pooled"][offset:offset+5]
+        assert values[1] == f"{sub['pooled'][0]:,.0f}"
+        assert values[3:8] == [f"{v:+.6f}" for v in (new, t, f, i, t + i + f + new)]
+        assert values[8] == "、".join(str(int(r[offset])) for r in sub["folds"])
+        assert int(values[9]) == n
+    order = [("MI_only", k) for k in vm.COMPARED]
+    order.extend((g, "V") for g in ("MI", "MI_norm", "STTC_MI", "HYP_no_STTC"))
+    for (g, k), values in zip(order, rows[12:], strict=True):
+        mean = groups[g]["auroc"][k]["mean"]
+        assert values[1:] == [f"{v*1e6:+.1f}" for v in (*mean, sum(mean))]
