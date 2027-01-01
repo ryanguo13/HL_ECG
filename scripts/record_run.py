@@ -69,7 +69,9 @@ def verify(run: Path, policy: Path) -> dict:
             name: data[name].tolist()
             for name in ("lambdas", "losses", "best_lambda", "review_lambda") if name in data
         }
-        if policy.name in {"F1", "F1_pruned"}:
+        with np.load(run / "weights.npz", allow_pickle=False) as weights:
+            has_dictionary = {"pca_whitening", "gmm_means", "gmm_vars"} <= set(weights.files)
+        if has_dictionary:
             report["fit_loo_scope"] = "Ridge LOOCV conditional on the fixed fit-only PCA/GMM dictionary"
         if "review_lambda" in data:
             report["fit_loo_scope"] = "Nested leave-one-record-out with fixed ridge penalties"
