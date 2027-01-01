@@ -27,7 +27,7 @@ STRATA = ("both_supported", "missing_positive", "missing_negative", "missing_bot
 def _support(fold):
     from .occupancy_design import support
     ticks, _ = support(fold)
-    if (ticks.shape != fold.shape or ticks.dtype.kind not in "iu"
+    if (ticks.shape != fold.shape or ticks.dtype.kind not in "iu" or np.any(ticks > 980)
             or np.any(ticks % 40) or np.any((ticks != 0) & (ticks < 200))):
         raise ValueError("Invalid P complete-window support")
     return ticks > 0

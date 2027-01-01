@@ -15,6 +15,18 @@ def _loss(truth, scores):
     return .5 * (1. - np.sign(scores[truth, None] - scores[~truth]))
 
 
+def test_p_complete_window_support_contract(monkeypatch):
+    from scripts.next_hl import occupancy_design
+    fold = np.array([0, 1, 2, 3])
+    ticks = np.array([0, 200, 400, 960])
+    monkeypatch.setattr(occupancy_design, "support", lambda f: (ticks, np.zeros(len(f), int)))
+    assert cases._support(fold).tolist() == [False, True, True, True]
+    for invalid in (160, 201, 1000):
+        ticks[0] = invalid
+        with pytest.raises(ValueError, match="support"):
+            cases._support(fold)
+
+
 def test_p_direct_half_losses_and_all_four_support_cells():
     rng = np.random.default_rng(173)
     truth = np.arange(130) % 3 != 0  # span multiple loss blocks
