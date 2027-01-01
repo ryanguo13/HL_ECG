@@ -58,12 +58,17 @@ def ridge_residual(x, extra, y, w, lam, mult):
 
 
 def run():
-    verify_inputs()
-    y, fold = index()
     extra = load_blocks("ABCDX")
     arms = {}
     for phase in ("first", "second"):
         arms.update(json.loads((PUBLIC / f"grouped_{phase}.json").read_bytes())["folds"])
+    return replay(arms, extra)
+
+
+def replay(arms, extra):
+    """Check a registered set of outer predictions against its own design blocks."""
+    verify_inputs()
+    y, fold = index()
     errors = dict(ridge=0., pair=0., mean=0., scores=0., probability=0.)
     for i in FOLDS:
         t = t_matrix((i,), fold)

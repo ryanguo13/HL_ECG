@@ -14,8 +14,9 @@ from .observe import chunks, digest, index, raw_data, save, t_sources, verify_ra
 from .split import PRIVATE, ROOT
 
 WIDTH = {"A": 176, "A0": 88, "A1": 88, "B": 268, "B0": 192, "C": 93, "C0": 1,
-         "C1": 77, "D": 19, "D0": 7, "D1": 16}
-VARIANTS = {"A": ("A", "A0"), "B": ("B", "B0"), "C": ("C", "C0"), "D": ("D", "D0", "D1")}
+         "C1": 77, "D": 19, "D0": 7, "D1": 16, "G": 165, "Gshift": 165, "Gcount": 101}
+VARIANTS = {"A": ("A", "A0"), "B": ("B", "B0"), "C": ("C", "C0"), "D": ("D", "D0", "D1"),
+            "G": ("G", "Gshift", "Gcount")}
 BLOCKS = PRIVATE / "blocks"
 
 
@@ -24,13 +25,25 @@ def fragment(letter):
     src = path.read_text(encoding="utf-8")
     lines = [line for line in src.splitlines()
              if not line.startswith(("from policies.candidates.F3.extension import ",
-                                     "from policies.candidates.next_a.features import "))]
+                                     "from policies.candidates.next_a.features import ",
+                                     "from policies.candidates.next_c.features import "))]
     return _once("\n".join(lines), "def features(x):", f"def block_{letter}(x):")
 
 
 def block_source(letter):
     if letter == "X":
         return x_sources()[0]
+    if letter == "G":
+        # Keep C byte-for-byte intact, including its original same-beat overlap.
+        order = _once(fragment("G"), "def block_G(x):", "def _order(x):")
+        return block_source("C") + ("\n" + order + """
+
+
+def block_G(x):
+    c = block_C(x)[0]
+    paired, shifted = _order(x)
+    return tuple(np.concatenate((c, z)) for z in (paired, shifted, paired[::9]))
+""").encode()
     src = t_sources()[0].decode()
     if letter in "CD":
         src += "\n\n" + fragment("A")
