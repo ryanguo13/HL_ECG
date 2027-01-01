@@ -16,22 +16,24 @@ TARGETS = ("MI_only", "STTC_MI")
 DECISIONS = ("wins", "losses", "both_wrong")
 
 
-def _scores(data):
+def _scores(data, *, names=NAMES, references=None):
     folds = data["folds"]
-    old = _read("grouped_constraint")["folds"]
-    pruned = _read("grouped_constraint_pruned")["folds"]["Kpruned"]
-    if (set(folds) != {*REFS, "Kpruned", *NAMES} or folds["Kpruned"] != pruned
-            or any(folds[k] != old[k] for k in REFS)
+    if references is None:
+        old = _read("grouped_constraint")["folds"]
+        references = {k: old[k] for k in REFS}
+        references["Kpruned"] = _read("grouped_constraint_pruned")["folds"]["Kpruned"]
+    if (set(folds) != {*references, *names}
+            or any(folds[k] != v for k, v in references.items())
             or sum(r["n"] for r in folds["T"]) != 17072):
-        raise ValueError("Changed spatial references or arm set")
-    for name in NAMES:
+        raise ValueError("Changed references or arm set")
+    for name in names:
         for i, r, base in zip(FOLDS, folds[name], folds["T"], strict=True):
             auc = r["inner_macro_auroc"]
             if (r["fold"] != i or r["n"] != base["n"] or r["grid"] != GRID
                     or not all(_digest(r[k + "_sha256"]) for k in ("scores", "probabilities"))
                     or not all(0 <= a <= 1 for a in auc) or len(auc) != len(GRID)
                     or r["chosen"] != max(zip(auc, GRID))[1]):
-                raise ValueError("Invalid spatial fold, selection or digest")
+                raise ValueError("Invalid fold, selection or digest")
             classes = list(r["classes"].values())
             if (set(r["classes"]) != set(CLASSES) or set(r["groups"]) != set(base["groups"])
                     or any(r["macro"][key] != average(classes, key) for key in base["macro"])
@@ -42,7 +44,7 @@ def _scores(data):
                     _counts(values, base[section][key], key)
     summary = {k: summarize(rows) for k, rows in folds.items()}
     if data["summary"] != summary:
-        raise ValueError("Spatial summary changed")
+        raise ValueError("Grouped summary changed")
     return summary
 
 
@@ -54,15 +56,16 @@ def _decisions(d, old_errors, new_errors, same):
         raise ValueError("Invalid paired threshold decisions")
 
 
-def _pairs(pairs, folds):
-    if (tuple(pairs["references"]) != REFS or tuple(pairs["models"]) != REFS + NAMES
+def _pairs(pairs, folds, *, names=NAMES):
+    models = REFS + names
+    if (tuple(pairs["references"]) != REFS or tuple(pairs["models"]) != models
             or set(pairs["groups"]) != set(GROUPS)):
-        raise ValueError("Changed spatial pair models or groups")
+        raise ValueError("Changed pair models or groups")
     for key, group in pairs["groups"].items():
         rows = deepcopy(group["folds"])
         for i, row in zip(FOLDS, rows, strict=True):
             base = folds["T"][i]["groups"][key]
-            if (row.pop("outer") != i or set(row["arms"]) != set(REFS + NAMES)
+            if (row.pop("outer") != i or set(row["arms"]) != set(models)
                     or any(row[k] != base[k] for k in ("positive", "negative", "pairs"))):
                 raise ValueError("Changed pair order or support")
             for name, arm in row["arms"].items():
@@ -89,7 +92,7 @@ def _pairs(pairs, folds):
         if _summary(rows) != group:
             raise ValueError("Changed pair totals, rates or fractions")
     classes = pairs["class_decisions"]
-    for name in REFS + NAMES:
+    for name in models:
         for ref in REFS:
             for cls in CLASSES:
                 d = classes[name][ref][cls]
