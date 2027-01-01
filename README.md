@@ -6,7 +6,24 @@
 
 ## 当前状态
 
-**Phase 4 已完成，Fold 10 仍封存。** 从完整 F3 出发，[第一轮](arena/round1/research.md)晋级 Y，[第二轮](arena/round2/research.md)晋级完整 T。T 在 Fold 9 的 Macro-AUROC 为 0.92706029。三个档位均为单策略，按实际源码、参数和阈值合计字节。下表的 Y、T 和 T_pruned 留一分数均以固定 fit 词典为条件。
+**Phase 5 已完成。Fold 10 的唯一终测已领取，禁止重跑。** [封存的完整 T](policies/selected/freeze.md)在官方 Fold 10 的 2,155 条记录上达到 **0.92177 Macro-AUROC**，95% 区间为 0.91423–0.92871。按点估计达到 Tier 2。部署共 115,082 字节，单线程 CPU 推理 P95 为 4.776 ms。Track A 只接收 MyCAD HDF5 中的 12 导联 500 Hz 波形。现有上游打包代码包含信号清洗。
+
+| Fold 10 方法 | Macro-AUROC | Macro-AUPRC | Macro-F1 @0.5 | Macro-F1 @dev |
+| --- | ---: | ---: | ---: | ---: |
+| Track A · 完整 T | 0.92177 | 0.81352 | 0.72637 | 0.74779 |
+| MyCAD A4b 12 导联 | 0.92828 | 0.82637 | 0.75455 | 0.75408 |
+| MyCAD 三模型 Hybrid | 0.93079 | 0.83201 | 0.76175 | 0.75477 |
+| Track B3 · T 与 A4b 12 等权平均 | 0.93172 | 0.83281 | 0.74763 | 0.75482 |
+
+预注册主比较中，T 相对 A4b 12 的 AUROC 差为 −0.00651，配对 95% 区间为 [−0.01118, −0.00175]，双侧 p = 0.00999。B3 使用既有神经网络概率，较 A4b 12 提高 0.00344，较 Hybrid 提高 0.00093，后者差异不显著（p = 0.310）。
+
+[终测报告与复核方法](results/reports/phase5.md) · [离线交互图](results/figures/phase5.html) · [配对统计 JSON](results/benchmarks/phase5.json) · [历史基线](results/benchmarks/historical.md) · [预注册](arena/phase5.md) · [领取凭据](policies/selected/fold10.claim)
+
+另见仅使用 fit/dev 的[24 掩码及联合输入](results/reports/masks.md)与[23 诊断子类及 100 Hz 迁移](results/reports/transfer.md)。终测只评估完整 T，所有后续比较均使用已保存的输出。仓库仅发布聚合结果。保留封存目录及领取凭据，不向 `choice/` 写入额外文件或 Python 字节码。
+
+## 开发阶段
+
+从完整 F3 出发，[第一轮](arena/round1/research.md)晋级 Y，[第二轮](arena/round2/research.md)晋级完整 T。T 在 Fold 9 的 Macro-AUROC 为 0.92706029。三个档位均为单策略，按实际源码、参数和阈值合计字节。下表的 Y、T 和 T_pruned 留一分数均以固定 fit 词典为条件。
 
 [评测说明](harness/README.md) · [种子复现](policies/seed_v0/README.md) · [候选复现](policies/candidates/README.md) · [两轮复现](policies/candidates/tournament.md) · [部署前沿](arena/pareto.md)
 
@@ -35,7 +52,7 @@
 | :--- | :--- |
 | **HL 合规红线** | 训练与推理均严禁神经网络（含随机/冻结 NN 变体）、反向传播与梯度下降（含 GBDT）、预训练权重、推理期 LLM 调用及元数据泄露（主赛道仅输入单条 `12 × 5000` 波形） |
 | **允许方法** | 确定性信号处理与小波/SPD 变换、纯代码心电形态学与临床准则、无监督 PCA/GMM/Fisher Vector、闭式解岭回归（含对偶 Woodbury）与 LOOCV 单调概率标定 |
-| **主评测协议** | PTB-XL 5 大超类多标签分类（`NORM / MI / STTC / CD / HYP`），官方零患者泄漏 `ptbxl_strat_fold`：`fit` Folds 1–8 (`17,072`) / `dev` Fold 9 (`2,146`) / 封存 `test` Fold 10 (`2,155`) |
+| **主评测协议** | PTB-XL 5 大超类多标签分类（`NORM / MI / STTC / CD / HYP`），官方零患者泄漏 `ptbxl_strat_fold`，`fit` Folds 1–8 (`17,072`) / `dev` Fold 9 (`2,146`) / 已终测 `test` Fold 10 (`2,155`) |
 | **Tier 1 / 2 / 3 靶标** | `Legacy TimesNet` (`0.8336` seed42) / `RF_PSF` (`0.8849`) → `CardiacCRT` (`0.9156`) → `CRT` (`0.9281`) / `TimesNetOpt A4b 12-Lead` (`0.9283`, Fold 10 Macro-AUROC) |
 
 ## 规划目录结构
