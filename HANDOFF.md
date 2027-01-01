@@ -6,6 +6,7 @@
 | :--- | :--- |
 | **当前活跃代数（Active Gen）** | `Gen-1`（由 Phase 0 规划会话首次派发） |
 | **主工作区路径** | `C:\Users\jguo121\Documents\NKW\HL_ECG` |
+| **GitHub 同步（所有接棒代强制执行）** | `origin` = [ryanguo13/HL_ECG](https://github.com/ryanguo13/HL_ECG)，首次推送至 `c1fe6b7`。每次阶段性本地提交后及交接启动前必须立即执行 `git push origin main`，包括独立的 `HANDOFF.md` 提交。核对远端 SHA 与本地 HEAD 一致。严格遵守 `.gitignore`，严禁推送大缓存、原始数据与未封存的 Fold 10 数据。 |
 | **Orca 工作区选择器** | `identity:wt2:local:f09379bf-6c79-4114-8161-73647a596904` |
 | **模型与推理档位契约** | `codex` / `gpt-6.3-astra` / `xhigh`（主对话、原生 subagent 与 Orca worker 一致） |
 | **上下文窗口交接区间** | `70.0% – 80.0%`（由 `scripts/check_context_window.py` 实时判定） |
@@ -31,7 +32,7 @@
 
 ## 4. `Gen-1` 立即执行队列（Phase 1 → Phase 5）
 
-请 `Gen-1` 积极派发 `gpt-6.3-astra`（`xhigh`）原生 subagent 并行实现互不冲突的模块；每完成一个阶段并提交 Git 后立即运行 `scripts/check_context_window.py`。
+请各代主对话积极派发 `gpt-6.3-astra`（`xhigh`）原生 subagent 并行实现互不冲突的模块。每完成一个阶段、一次提交或一次代理批次均须运行 `scripts/check_context_window.py`，并按 `AGENTS.md` 第 4 节同步 GitHub 和交接。
 
 1. **Phase 1：不可变评测底座与零泄漏数据桥接**
    - `pyproject.toml` + `harness/data_vault.py`：只读对接 `D:\dataset\ptbxl_preprocessed_mycad\ptbxl_keypoints.h5` 与 PTB-XL v1.0.3 CSV；严格校验 `ptbxl_strat_fold` 样本数 **`17,072 / 2,146 / 2,155`** 与零患者重叠；Track A 仅暴露 `(12, 5000)` 波形，**屏蔽外部关键点**；实现 `seal.sha256` 密码学封存锁，未封存前硬拒绝读取 Fold 10。
@@ -64,4 +65,4 @@
 | 代数 | 状态 | 起止提交 | 关键产出 / 交接原因 | 交接时上下文占用 |
 | :--- | :--- | :--- | :--- | :---: |
 | `Gen-0`（Antigravity 规划会话） | Done | `ab9146f` → Relay Bootstrap Commit | 完成 `PLAN.md`、Git 初始化及 Codex 接力/监控设施，派发 `Gen-1` | N/A |
-| `Gen-1`（Codex `gpt-6.3-astra` `xhigh`） | Active | 起于 Relay Bootstrap Commit | 待启动 Phase 1 | `< 70%` |
+| `Gen-1`（Codex `gpt-6.3-astra` `xhigh`） | Active | 起于 `c1fe6b7` | Phase 1 进行中，已验证合成封存锁与一次性消费记录，真实 Fold 10 仍封存 | `< 70%` |

@@ -28,6 +28,10 @@
 
 ## 4. 强制 70%–80% 上下文窗口交接协议
 
+### 4.0 GitHub 同步（各代主对话必须执行）
+
+主工作树的 `origin` 固定为 `https://github.com/ryanguo13/HL_ECG.git`。每次取得阶段性进展并在 `main` 完成本地提交后，立即执行 `git push origin main`，包括单独的交接提交。交接启动前须再次执行 `git push origin main` 并核实远端 `main` 与本地 `HEAD` 一致。遵守 `.gitignore`，提交前检查暂存内容，禁止推送大缓存、原始数据或任何未封存的 Fold 10 数据。推送失败时保留本地提交，排查原因并重试，不得强推或把未同步的进度写成已推送。
+
 ### 4.1 检查时机
 
 **每完成一个子阶段、一次 Git 提交、一批 subagent 回收，以及启动任何重型实验步骤之前**，必须运行：
@@ -43,8 +47,8 @@ C:\Users\jguo121\Documents\MyCAD\.venv\Scripts\python.exe scripts\check_context_
 一旦脚本输出 `handoff_required=True`（`usage_pct >= 70.0%`，即 `STATE=HANDOFF_NOW` [70%–80%] 或 `STATE=HANDOFF_URGENT` [>80%]），**立即停止启动新实验或新 subagent 批次**（预留 70%→80% 缓冲空间确保收尾不超窗），严格按顺序执行：
 
 1. **收束在途任务**：等待并关闭所有活跃原生 subagent（`close_agent`）；若曾启动 Orca worker，核实 `worker-list` 中零运行中 worker。
-2. **验证与提交代码**：对已完成模块运行相关 `pytest` 测试，确保工作树代码与实验产出全部干净提交至 `main`（`git status` 无未跟踪脏文件）。
-3. **完整更新 `HANDOFF.md`**：递增代数（`Gen-N → Gen-(N+1)`），记录最新 commit SHA、已验证的 `fit` LOOCV 与 `dev`（Fold 9）分数、关键发现与已淘汰思路、Fold 10 封存状态、下一代可立即执行的原子任务清单，并在谱系表中追加本代交接记录；单独提交 `HANDOFF.md`（`git add HANDOFF.md; git commit -m "chore: handoff from Gen-N to Gen-(N+1)"`）。
+2. **验证、提交与同步代码**：对已完成模块运行相关 `pytest` 测试，将可发布代码与实验产出干净提交至 `main`（`git status` 无未跟踪脏文件），立即执行 `git push origin main`。
+3. **完整更新 `HANDOFF.md` 并推送**：递增代数（`Gen-N → Gen-(N+1)`），记录最新 commit SHA、已验证的 `fit` LOOCV 与 `dev`（Fold 9）分数、关键发现与已淘汰思路、Fold 10 封存状态、下一代可立即执行的原子任务清单，并在谱系表中追加本代交接记录。单独提交 `HANDOFF.md`（`git add HANDOFF.md; git commit -m "chore: handoff from Gen-N to Gen-(N+1)"`），立即执行 `git push origin main`。启动接棒主对话前用 `git ls-remote origin refs/heads/main` 核对远端 SHA 与 `git rev-parse HEAD` 一致。
 4. **启动唯一接棒主对话**（`--prompt` 保持单引号纯文本，不含反引号、嵌套引号或换行）：
    ```powershell
    C:\Users\jguo121\AppData\Local\Programs\Orca\resources\bin\orca.exe agent launch --environment local --worktree 'identity:wt2:local:f09379bf-6c79-4114-8161-73647a596904' --agent codex --model gpt-6.3-astra --effort xhigh --prompt '你是 HL_ECG 工作区唯一接棒的独立 Codex 主对话。请立即完整阅读 AGENTS.md、HANDOFF.md 与 PLAN.md，核实当前 Git 状态与上下文监控脚本 scripts/check_context_window.py，按要求派发 gpt-6.3-astra xhigh subagent 继续推进下一阶段工作，并在上下文达到 70%-80% 时按协议交接给下一代主对话。' --json
