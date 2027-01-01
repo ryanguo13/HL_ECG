@@ -1,0 +1,37 @@
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+
+# Testing, linting & notebook caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large datasets & raw/HDF5 ECG files
+data/
+*.h5
+*.hdf5
+*.hea
+*.dat
+*.mat
+
+# HL arena scratch caches & large fitted payloads
+arena/*/cache/
+results/cache/
+results/weights/*.bin
+results/weights/*.npz
+results/weights/*.pt
+results/weights/*.pth
+results/logs/*.log
