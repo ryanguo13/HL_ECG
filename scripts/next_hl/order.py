@@ -30,20 +30,29 @@ def additions():
     return {k: data[k] for k in NAMES}
 
 
-def fit():
+def fit_design(names, load_design):
+    """Run the registered grid on a new C extension, preserving all reference arms."""
+    if set(names) & {"T", "C", "C0", "C_joint", "C0_joint"}:
+        raise ValueError("Reference arm in new experiment")
     nested.audit_heads()
     nested.verify_inputs()
     observe.verify_raw()
     locked_rows()
     y, fold = observe.index()
-    design = additions()
+    design = load_design()
+    if set(design) != set(names):
+        raise ValueError("Unexpected design columns")
     for held in nested.PARTS:
-        nested.run_partition(held, y, fold, design, NAMES)
+        nested.run_partition(held, y, fold, design, names)
         print("Solved", observe.token(held), flush=True)
-    for name in NAMES:
+    for name in names:
         for outer in FOLDS:
             for fixed in (False, True):
                 nested.finalize(name, outer, fold, y, fixed)
+
+
+def fit():
+    fit_design(NAMES, additions)
 
 
 def contrast(summary, suffix=""):

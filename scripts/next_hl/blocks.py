@@ -14,9 +14,10 @@ from .observe import chunks, digest, index, raw_data, save, t_sources, verify_ra
 from .split import PRIVATE, ROOT
 
 WIDTH = {"A": 176, "A0": 88, "A1": 88, "B": 268, "B0": 192, "C": 93, "C0": 1,
-         "C1": 77, "D": 19, "D0": 7, "D1": 16, "G": 165, "Gshift": 165, "Gcount": 101}
+         "C1": 77, "D": 19, "D0": 7, "D1": 16, "G": 165, "Gshift": 165, "Gcount": 101,
+         "Hphase": 285, "Hsort": 285, "Hloop": 351, "Habs": 351}
 VARIANTS = {"A": ("A", "A0"), "B": ("B", "B0"), "C": ("C", "C0"), "D": ("D", "D0", "D1"),
-            "G": ("G", "Gshift", "Gcount")}
+            "G": ("G", "Gshift", "Gcount"), "H": ("Hphase", "Hsort", "Hloop", "Habs")}
 BLOCKS = PRIVATE / "blocks"
 
 
@@ -33,6 +34,15 @@ def fragment(letter):
 def block_source(letter):
     if letter == "X":
         return x_sources()[0]
+    if letter == "H":
+        trajectory = _once(fragment("H"), "def block_H(x):", "def _trajectory(x):")
+        return block_source("C") + ("\n" + trajectory + """
+
+
+def block_H(x):
+    c = block_C(x)[0]
+    return tuple(np.concatenate((c, z)) for z in _trajectory(x))
+""").encode()
     if letter == "G":
         # Keep C byte-for-byte intact, including its original same-beat overlap.
         order = _once(fragment("G"), "def block_G(x):", "def _order(x):")

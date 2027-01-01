@@ -13,7 +13,8 @@ from .nested import FIRST, OOF, SECOND
 from .split import FOLDS, PUBLIC
 
 
-PHASES = {"first": FIRST, "second": SECOND["C"] + SECOND["D"], "order": blocks.VARIANTS["G"]}
+PHASES = {"first": FIRST, "second": SECOND["C"] + SECOND["D"],
+          "order": blocks.VARIANTS["G"], "trajectory": blocks.VARIANTS["H"]}
 SAMPLE = 32
 TOL = 2e-10
 HEAD = ("coef", "bias", "slope", "offset")
