@@ -1,0 +1,117 @@
+"""Synthetic fit partition and cache controls. No ECG files."""
+
+import numpy as np
+import pytest
+
+from scripts.next_hl import lag_fit as fit
+
+
+def test_unchanged_three_outputs_and_both_reference_controls():
+    ref = np.zeros((6, 4, 5))
+    pred = {k: ref.copy() for k in fit.NAMES}
+    pred["AH"][:, :, [2, 4]] = .5
+    assert fit._controls(pred, ref, ref) == dict.fromkeys(fit.SAME, 0.)
+    for k, c in (("AHoff", 2), ("AHsame", 4), ("AHrev", 1), ("AHr", 3), ("AHq", 0)):
+        pred[k][5, 3, c] += 1e-6
+        with pytest.raises(ValueError):
+            fit._controls(pred, ref, ref)
+        pred[k][5, 3, c] -= 1e-6
+
+
+def test_cache_binds_both_independent_fallbacks(tmp_path, monkeypatch):
+    monkeypatch.setattr(fit.nested, "GRID", tmp_path/"grid")
+    monkeypatch.setattr(fit, "AUDIT", tmp_path/"audit")
+    blocks = {k: np.zeros((2, fit.design.width(k))) for k in fit.NAMES}
+    missing, missing_i = np.array([True, False]), np.array([False, True])
+    blocks["AHjump"][0, -1] = .2  # AC is missing, I is valid.
+    stamp = fit._signature(np.array(7), blocks, missing, missing_i)
+    heads = {k: (np.zeros((6, 5, 5)), np.ones((6, 5))) for k in fit.NAMES}
+    held = (0, 3)
+    raw = {i: {k: np.full((6, 3, 5), i, float) for k in fit.NAMES} for i in held}
+    fit._save(held, stamp, heads, raw)
+    restored, stored = fit._load(held, stamp)
+    for name in fit.NAMES:
+        for i in held:
+            np.testing.assert_array_equal(stored[i][name], raw[i][name])
+        for actual, expected in zip(restored[name], heads[name], strict=True):
+            np.testing.assert_array_equal(actual, expected)
+    empty = np.zeros(2, bool)
+    for m, mi in ((empty, missing_i), (missing, empty)):
+        with pytest.raises(ValueError, match="partition"):
+            fit._load(held, fit._signature(np.array(7), blocks, m, mi))
+    blocks["AHrev"][0, -1] = .2
+    with pytest.raises(ValueError, match="partition"):
+        fit._load(held, fit._signature(np.array(7), blocks, missing, missing_i))
+    blocks["AHrev"][1, -1] = .2
+    with pytest.raises(ValueError, match="fallback"):
+        fit._signature(np.array(7), blocks, missing, missing_i)
+
+
+@pytest.mark.parametrize("held", [(0, 3), (1,)])
+def test_partition_replay_checks_all_cells_without_solving_again(tmp_path, monkeypatch, held):
+    monkeypatch.setattr(fit.nested, "GRID", tmp_path/"grid")
+    monkeypatch.setattr(fit.nested, "OOF", tmp_path/"oof")
+    monkeypatch.setattr(fit, "AUDIT", tmp_path/"audit")
+    n = 15
+    fold = np.arange(n) % 5
+    y = np.tile([1., 0., 1., 0., 1.], (n, 1))
+    t, f, z, ac, h = [np.zeros((n, w)) for w in (1895, 408, 408, 960, 639)]
+    missing, support = np.arange(n) == 0, np.arange(n) >= 2
+    for a in (t, f, z, ac, h):
+        a[:, 0] = np.arange(n)
+    blocks = {k: np.zeros((n, fit.design.width(k))) for k in fit.NAMES}
+    for k in fit.solver.FULL:
+        blocks[k][support, 0] = np.arange(support.sum())
+    blocks["AHq"] = blocks["AH"][:, :192]
+    monkeypatch.setattr(fit.aa, "_features", lambda *_: (t, f, z, missing))
+    ref = np.zeros((6, 4310, 5)), np.tile(y[0], (6, 1))
+    raw = {i: np.tile(y[fold == i], (6, 1, 1)) for i in held}
+    monkeypatch.setattr(fit, "_reference", lambda *_: (ac, ref, raw, np.array(7)))
+    monkeypatch.setattr(fit.design, "load", lambda *_: blocks)
+    monkeypatch.setattr(fit.design, "support", lambda *_: support)
+    old = {k: np.zeros((n, fit.ag.design.width(k))) for k in fit.ag.NAMES}
+    old["AG"] = blocks["AHsame"].copy()
+    old["AGq"] = old["AG"][:, :192].copy()
+    ag_head = np.zeros((6, 4310+336, 5)), np.tile(y[0], (6, 1))
+    ag_raw = {i: {"AG": raw[i].copy()} for i in held}
+    monkeypatch.setattr(fit.ag.design, "load", lambda *_: old)
+    monkeypatch.setattr(fit.ag.design, "support", lambda *_: support)
+    monkeypatch.setattr(fit.ag, "_load", lambda *_: ({"AG": ag_head}, ag_raw))
+    old["AG"][2, 0] += 1e-14
+    with pytest.raises(ValueError, match="AHsame observations"):
+        fit._partition(held, y, fold, h, replay=True)
+    old["AG"][2, 0] = blocks["AHsame"][2, 0]
+    with monkeypatch.context() as guard:
+        guard.setattr(fit.solver, "solve", lambda *_: pytest.fail("no fitting on missing replay cache"))
+        with pytest.raises(FileNotFoundError):
+            fit._partition(held, y, fold, h, replay=True)
+    result = fit._partition(held, y, fold, h)
+    assert result["train"] == n-3*len(held) and result["missing"] == 1 and result["missing_i"] == 2
+    monkeypatch.setattr(fit.solver, "solve", lambda *_: pytest.fail("replay must not solve"))
+    if len(held) == 1:
+        monkeypatch.setattr(fit.nested, "choose", lambda *_: (3, np.ones(5), np.zeros(5), np.zeros(6)))
+        for name in fit.NAMES:
+            fit.nested.finalize(name, held[0], fold, y)
+    assert fit._partition(held, y, fold, h) == result
+    replay = fit._partition(held, y, fold, h, replay=True, observations=(blocks, support))
+    assert replay["controls"] == dict.fromkeys(fit.SAME, 0.)
+    assert replay["max_error"] == dict(scores=0., probability=0., mean=0., ridge=0.)
+    if len(held) == 1:
+        with monkeypatch.context() as guard:
+            guard.setattr(fit.nested, "choose", lambda *_: (3, np.ones(5), np.ones(5), np.zeros(6)))
+            with pytest.raises(ValueError, match="calibration"):
+                fit._partition(held, y, fold, h, replay=True)
+    # Both the training head and the stored held-out AG controls cover all six cells.
+    for a in (ag_head[1], ag_raw[held[-1]]["AG"][:, 0, :]):
+        a[0, 4] += 1e-5
+        with pytest.raises(ValueError, match="AHsame vs AG"):
+            fit._partition(held, y, fold, h, replay=True)
+        a[0, 4] = 1.
+    # A changed prediction in an unselected cell invalidates the entire cache.
+    path = fit.nested.GRID / "AHsame" / (fit.observe.token(held)+".npz")
+    with np.load(path, allow_pickle=False) as data:
+        changed = dict(data)
+    changed[f"v{held[-1]}"][0, 0, 2] += 1e-12
+    np.savez(path, **changed)
+    with pytest.raises(ValueError, match="grid changed"):
+        fit._partition(held, y, fold, h, replay=True)
