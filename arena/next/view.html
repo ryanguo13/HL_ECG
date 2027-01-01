@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>HL_ECG · 患者分组五折对照</title>
+<style>
+:root{--bg:#f4f6f5;--paper:#fff;--ink:#142e37;--sub:#516972;--rule:#d8e1e0;--faint:#edf2f1;--good:#006e59;--bad:#a43725;--accent:#15577b;--goal:#936019;--mono:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:auto;padding:24px 34px 40px}
+.top,.flex,.selectbar,.footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.top{border-bottom:1px solid #bdcdcc;padding-bottom:16px;color:var(--sub);font-size:13px}
+.brand{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.03em}
+.brand b{font:700 17px var(--mono);color:var(--ink)}
+.scope{font-weight:650;color:var(--accent)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,3.3vw,36px);letter-spacing:-.025em;line-height:1.3;margin:24px 0 7px}
+h2{font-size:19px;line-height:1.5}
+h3{font-size:16px}
+.muted,small,.note,.footer{color:var(--sub)}
+.note,small,.footer{font-size:13px}
+.num,.key,.delta{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.positive{color:var(--good)}
+.negative{color:var(--bad)}
+.unchanged{color:var(--sub)}
+button,select{font:inherit;color:inherit;cursor:pointer}
+:is(button,select,summary):focus-visible{outline:3px solid #2b78b2;outline-offset:3px}
+.quick{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0}
+.quick button{display:grid;text-align:left;grid-template-columns:auto 1fr;align-items:center;gap:4px 9px;border:1px solid #cbd8d7;background:#fff;border-radius:9px;padding:12px 14px;line-height:1.5}
+.quick button:hover{border-color:var(--accent)}
+.quick [aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:#edf5fa}
+.quick .key{font-size:18px;font-weight:700}
+.quick .delta{font-size:18px;font-weight:650;grid-column:1/-1}
+.quick small{font-size:13px;color:var(--sub)}
+.selectbar{background:#153640;color:#fff;padding:16px 22px;border-radius:12px 12px 0 0}
+.selectbar label{font-weight:650}
+.selectbar select{margin-left:12px;color:var(--ink);background:white;border:1px solid transparent;border-radius:6px;padding:8px 9px;max-width:100%;min-width:280px}
+.selectbar small{color:#deebed}
+.panel{border:1px solid var(--rule);background:white;border-radius:12px;padding:21px 23px;margin-top:14px;min-width:0}
+.primary{border-radius:0 0 12px 12px;margin:0}
+.metrics{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:18px}
+.metric{min-width:0}
+.metric:not(:first-child){border-left:1px solid var(--rule);padding-left:22px}
+.metric b{display:block;font:650 clamp(22px,2.35vw,29px)/1.45 var(--mono);letter-spacing:-.035em}
+.metric small{display:block}
+.metric .desc{font-size:13px;color:var(--sub)}
+.gate{display:flex;align-items:baseline;gap:6px 17px;flex-wrap:wrap;margin-top:15px;padding-top:13px;border-top:1px solid var(--rule);font-size:13px}
+.gate strong{font-size:14px}
+.intro{display:flex;align-items:baseline;gap:6px 18px;margin:24px 0 0;flex-wrap:wrap}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chart{--label:61px;--number:96px}
+.chart .note{margin-top:4px;min-height:41px}
+.axis,.barrow{display:grid;grid-template-columns:var(--label) minmax(0,1fr) var(--number);align-items:center;column-gap:8px}
+.axis{font:12px var(--mono);margin:6px 0;color:var(--sub)}
+.axis span{display:flex;justify-content:space-between;position:relative}
+.axis i{position:absolute;left:50%;transform:translateX(-50%);font-style:normal}
+.barrow{min-height:36px}
+.barrow .num{text-align:right;font-size:14px;white-space:nowrap}
+.barrow .name{font-size:14px}
+.barrow+.barrow{border-top:1px solid #f1f4f3}
+.track{position:relative;height:13px;background:#f0f4f4;border-radius:2px}
+.track:before{content:"";position:absolute;top:-6px;bottom:-6px;left:50%;width:1px;z-index:1;background:#70878b}
+.fill{display:block;position:absolute;top:1px;bottom:1px;background:currentColor;border-radius:2px}
+.goal{position:absolute;top:-8px;bottom:-8px;border-left:2px dashed #ad761d;z-index:2}
+.mean{margin-top:7px;border-top:1px solid #bacac9;padding-top:6px;font-weight:650}
+.goaltext{color:var(--goal);margin-top:9px;font-size:13px}
+.goaltext:before{display:inline-block;content:"";height:12px;border-left:2px dashed #ad761d;margin-right:8px;vertical-align:-1px}
+.subtext{margin-top:12px;border-top:1px solid var(--rule);padding-top:11px}
+.legend{font-size:13px;display:flex;gap:16px;flex-wrap:wrap}
+.counts{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:15px}
+.counts b{font:650 23px/1.4 var(--mono);display:block}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:13px 0 10px}
+th,td{padding:10px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--faint);font-weight:400}
+th:first-child,td:first-child{text-align:left}
+thead th{color:var(--sub);background:#f3f6f5;font-size:13px}
+.focus{background:#edf6f8}
+.focus th{font-weight:650;color:#184f65}
+.focus th:after{content:"相关";font-size:11px;margin-left:9px;color:var(--accent)}
+td{font-family:var(--mono)}
+details{padding:15px 0;border-bottom:1px solid #cbd8d7;color:var(--sub);font-size:14px}
+summary{cursor:pointer;font-weight:650;color:var(--ink);font-size:15px}
+details p{margin-top:8px}
+.footer{padding-top:13px;overflow-wrap:anywhere}
+@media(max-width:900px){
+ main{padding:17px 22px 32px}.panel{padding:17px}.quick button{padding:10px}.quick .delta{font-size:16px}.quick small{font-size:12px}
+ .metric:not(:first-child){padding-left:14px}.chart{--label:51px;--number:84px}.barrow .num{font-size:13px}
+ .axis,.barrow{column-gap:5px}.axis{font-size:11px}.charts{gap:10px}
+}
+@media(max-width:760px){
+ .charts{grid-template-columns:1fr;gap:0}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metric:nth-child(3){padding:0;border:0}
+ .counts{grid-template-columns:repeat(3,1fr)}.chart .note{min-height:0;margin-bottom:14px}
+ .selectbar{padding:14px 17px;gap:6px}.selectbar>div{width:100%}.selectbar select{display:block;margin:6px 0 0;width:100%;min-width:0}
+ .quick{gap:6px}.quick button{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:8px 3px}.quick small{display:none}.quick .delta{font-size:13px}
+ table,tbody{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px 8px;gap:8px 4px;border-bottom:1px solid var(--rule)}
+ tbody th{grid-column:1/-1;font-weight:650;white-space:normal}
+ th,td{border:0;text-align:left;font-size:13px;padding:0}
+ td:before{content:attr(data-label);display:block;color:var(--sub);font:12px/1.5 "Microsoft YaHei",sans-serif}
+}
+@media(max-width:480px){
+ main{padding:14px 12px 25px}.top{gap:7px;padding-bottom:12px}.brand{font-size:13px}
+ h1{margin-top:17px;font-size:25px}.muted{font-size:14px}.panel{padding:15px 13px}
+ .quick{margin:15px 0;gap:4px}.quick button{border-radius:6px}.quick .delta{font-size:11px;letter-spacing:-.045em}
+ .metric b{font-size:21px}.metric .desc,.note{font-size:12px}.metrics{gap:10px}
+ .counts b{font-size:20px}.flex{gap:5px}.chart{--number:82px;--label:47px}.axis{font-size:10px}
+ .barrow .name{font-size:13px}.footer{gap:6px}.gate{gap:5px 12px}
+}
+@media(max-width:350px){.quick .delta{font-size:10px}.metric b{font-size:19px}.axis{font-size:9px}td{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top"><div class="brand"><b>HL_ECG</b> 患者分组五折对照</div><span class="scope" id="scope">仅限 fit · 五折外层验证</span></header>
+  <h1>五个候选均未晋级，保留 T</h1>
+  <p class="muted" id="lead"></p>
+  <nav class="quick" id="quick" aria-label="切换正式候选，数值为相对 T 的宏平均差"></nav>
+  <div class="selectbar">
+    <div><label for="arm">全部 22 支</label><select id="arm"></select></div>
+    <small id="role"></small>
+  </div>
+  <section class="panel primary" aria-label="当前策略汇总" aria-live="polite">
+    <div id="metrics" class="metrics"></div>
+    <div id="gate" class="gate"></div>
+  </section>
+  <div class="intro"><h2>AUROC 变化</h2><div class="legend"><span class="positive">＋ 高于 T</span><span class="negative">− 低于 T</span><span>两图同尺度，随策略调整</span></div></div>
+  <div class="charts">
+    <section class="panel chart">
+      <h3>五个外折</h3>
+      <p class="note">每折分别计算五类的宏平均。晋级线只用于五折均值。</p>
+      <div id="folds"></div>
+      <div class="goaltext">宏平均晋级线 +0.001000</div>
+    </section>
+    <section class="panel chart">
+      <h3>五个诊断类别</h3>
+      <p class="note">每类先算同折差，再对五折等权平均。</p>
+      <div id="classes"></div>
+      <p class="note subtext" id="floor"></p>
+    </section>
+  </div>
+  <section class="panel">
+    <div class="flex"><h2>固定 0.5 阈值下的改判</h2><span class="note">每条记录的每个标签分别计数</span></div>
+    <div id="counts" class="counts"></div>
+  </section>
+  <section class="panel">
+    <div class="flex"><h2>困难组的逆序变化</h2><div class="legend"><span class="positive">− 逆序减少</span><span class="negative">＋ 逆序增加</span></div></div>
+    <p class="note" id="groupnote"></p>
+    <table aria-label="各困难组的逆序率、相对 T 的百分点变化和配对改动">
+      <thead><tr><th scope="col">比较组</th><th scope="col">T 逆序率</th><th scope="col">当前逆序率</th><th scope="col">变化（百分点）</th><th scope="col">修复对数</th><th scope="col">新增对数</th><th scope="col">净修复对数</th></tr></thead>
+      <tbody id="groups"></tbody>
+    </table>
+    <p class="note">阳性排在阴性之后计 1 对，同分计半对。逆序率按折等权平均，修复和新增按折求和，两者的变化方向可能不同。分组会重叠，不能相加。</p>
+  </section>
+  <details>
+    <summary>验证口径与分组定义</summary>
+    <p>仅使用 fit 的五个患者互斥外折。每折重拟合词典、统计量与分类头，外折留出记录不参与选参。此页未使用开发集或独立测试集。图中外折编号为 0 至 4，与数据集官方折号无关。</p>
+    <p>AUROC 使用校准前原始分数。所有差值均为当前策略减 T。宏平均增益须至少为 +0.001，至少 4 折为正，每类平均差不得低于 −0.002。正式候选还须通过各自的困难组与机制检验。后缀 _joint 表示新增观测块和原始块采用相同的正则强度。</p>
+    <p>NORM 为正常，MI 为心肌梗死，STTC 为 ST/T 改变，CD 为传导障碍，HYP 为心肌肥厚。伴随标签仅用于离线分组。仅 MI 组的阳性只含 MI。CD 或 HYP 合并其他异常组的阳性须同时带有至少一种其他异常。这三组的正负两侧均排除 NORM，阴性均为不含目标标签的记录。</p>
+    <p>阈值判断用校准概率严格大于 0.5。改对指 T 错而当前策略正确，改错则相反。净改对为两者之差。部署体积计推理源码、数值参数及五个占位阈值，取各外折最大值。延迟为各折单线程 CPU P95 的均值。</p>
+  </details>
+  <footer class="footer"><span id="deploy"></span><span>数据源 · grouped_first.json / grouped_second.json / lineage.csv</span></footer>
+  <noscript>请启用本地 JavaScript 以切换策略和查看各项差值。</noscript>
+</main>
+<script id="data" type="application/json">{"n":17072,"fold_n":[3415,3415,3414,3414,3414],"arms":{"T":{"title":"完整基线","role":"baseline","phase":"first","auroc":0.9325588588378642,"auprc":0.8375745564808149,"delta":0.0,"up":0,"fold_delta":[0.0,0.0,0.0,0.0,0.0],"class_delta":{"NORM":0.0,"MI":0.0,"STTC":0.0,"CD":0.0,"HYP":0.0},"groups":{"HYP_CD":{"rate":0.18345442657957003,"delta_rate":0.0,"fixed":0.0,"introduced":0.0},"HYP_no_STTC":{"rate":0.12788141656896349,"delta_rate":0.0,"fixed":0.0,"introduced":0.0},"STTC_MI":{"rate":0.14837510584348074,"delta_rate":0.0,"fixed":0.0,"introduced":0.0},"STTC_no_MI":{"rate":0.045516204416224185,"delta_rate":0.0,"fixed":0.0,"introduced":0.0},"HYP_other":{"rate":0.11321481627238754,"delta_rate":0.0,"fixed":0.0,"introduced":0.0},"MI_only":{"rate":0.10495488380956756,"delta_rate":0.0,"fixed":0.0,"introduced":0.0},"CD_other":{"rate":0.09377789555114718,"delta_rate":0.0,"fixed":0.0,"introduced":0.0}},"counts":{"fp":3528,"fn":5564,"wins":0,"losses":0,"both_wrong":9092},"checks":{},"max_bytes":115099,"p95_ms":5.012805},"A":{"title":"逐拍电压与传导","role":"candidate","phase":"first","auroc":0.932710106788768,"auprc":0.8378810072861652,"delta":0.00015124795090369237,"up":3,"fold_delta":[-0.0002243972784649051,0.0008099026963160449,-0.0003372898358855236,0.00042813944235899906,7.988473019384656e-05],"class_delta":{"NORM":7.120081904370412e-05,"MI":0.0003425705021640635,"STTC":0.00034518258703011286,"CD":0.0006307195907580221,"HYP":-0.0006334337444774407},"groups":{"HYP_CD":{"rate":0.1846115648884635,"delta_rate":0.0011571383088934497,"fixed":2882.0,"introduced":3281.0},"HYP_no_STTC":{"rate":0.1286436885911717,"delta_rate":0.0007622720222082105,"fixed":11395.0,"introduced":13022.0},"STTC_MI":{"rate":0.14789649050330161,"delta_rate":-0.0004786153401791167,"fixed":3389.0,"introduced":3034.0},"STTC_no_MI":{"rate":0.04525971030797228,"delta_rate":-0.0002564941082519041,"fixed":13662.0,"introduced":12121.0},"HYP_other":{"rate":0.11398390639958329,"delta_rate":0.000769090127195761,"fixed":9575.0,"introduced":11335.0},"MI_only":{"rate":0.10408386078480684,"delta_rate":-0.0008710230247607226,"fixed":8326.0,"introduced":6549.0},"CD_other":{"rate":0.0927287043910205,"delta_rate":-0.001049191160126695,"fixed":11664.0,"introduced":8894.0}},"counts":{"fp":3514,"fn":5570,"wins":203,"losses":195,"both_wrong":8889},"checks":{"macro":false,"folds":false,"class_floor":true,"target":false,"no_STTC":false,"vs_template":false},"max_bytes":128996,"p95_ms":7.545715},"A0":{"title":"单模板电压与传导","role":"control","phase":"first","auroc":0.9325108407880016,"auprc":0.8374873438838802,"delta":-4.801804986259927e-05,"up":2,"fold_delta":[-4.1981913481592414e-05,4.11841413002767e-05,-0.000338236714189577,-1.430213415498649e-05,0.00011324637121288284],"class_delta":{"NORM":3.562416345108677e-05,"MI":0.00016510040856370088,"STTC":0.00023061298457158764,"CD":-1.5645943062736477e-05,"HYP":-0.0006557818628366352},"groups":{"HYP_CD":{"rate":0.1845163275662128,"delta_rate":0.0010619009866427603,"fixed":1710.0,"introduced":2134.0},"HYP_no_STTC":{"rate":0.12873778343509304,"delta_rate":0.0008563668661295553,"fixed":6232.0,"introduced":8050.0},"STTC_MI":{"rate":0.14801928132760214,"delta_rate":-0.0003558245158785863,"fixed":2119.0,"introduced":1854.0},"STTC_no_MI":{"rate":0.04539962621377254,"delta_rate":-0.00011657820245163514,"fixed":7604.0,"introduced":6871.0},"HYP_other":{"rate":0.11390836254875995,"delta_rate":0.0006935462763724145,"fixed":5454.0,"introduced":7136.0},"MI_only":{"rate":0.10455154455969173,"delta_rate":-0.0004033392498758387,"fixed":4892.0,"introduced":4069.0},"CD_other":{"rate":0.09378581882596368,"delta_rate":7.923274816514267e-06,"fixed":5009.0,"introduced":5026.0}},"counts":{"fp":3522,"fn":5568,"wins":108,"losses":106,"both_wrong":8984},"checks":{},"max_bytes":125580,"p95_ms":7.283842},"B":{"title":"同拍复极关系","role":"candidate","phase":"first","auroc":0.9326649594899219,"auprc":0.8382750083959296,"delta":0.00010610065205769902,"up":3,"fold_delta":[-0.0004299299800888612,0.00030654905660099097,0.00042070488780097113,-6.215624233174566e-06,0.00023939492020856877],"class_delta":{"NORM":0.00039070119920783244,"MI":-0.00018384787921097435,"STTC":0.0007291053680508419,"CD":0.0003277005901719754,"HYP":-0.0007331560179311802},"groups":{"HYP_CD":{"rate":0.18507027965363104,"delta_rate":0.0016158530740610065,"fixed":3242.0,"introduced":3827.0},"HYP_no_STTC":{"rate":0.12924091641648774,"delta_rate":0.0013594998475242545,"fixed":12295.0,"introduced":14960.0},"STTC_MI":{"rate":0.1473978120147375,"delta_rate":-0.0009772938287432103,"fixed":4613.0,"introduced":3967.0},"STTC_no_MI":{"rate":0.04488846763995059,"delta_rate":-0.0006277367762735879,"fixed":14865.0,"introduced":11056.0},"HYP_other":{"rate":0.11398561074876046,"delta_rate":0.0007707944763729147,"fixed":11898.0,"introduced":13734.0},"MI_only":{"rate":0.10487031231277207,"delta_rate":-8.457149679550323e-05,"fixed":7979.0,"introduced":7811.0},"CD_other":{"rate":0.09325247391465473,"delta_rate":-0.0005254216364924538,"fixed":12993.0,"introduced":11608.0}},"counts":{"fp":3505,"fn":5555,"wins":233,"losses":201,"both_wrong":8859},"checks":{"macro":false,"folds":false,"class_floor":true,"target":true,"vs_marginal":true,"fp_tradeoff":true},"max_bytes":130363,"p95_ms":8.318465},"B0":{"title":"复极边际统计","role":"control","phase":"first","auroc":0.9325904662180037,"auprc":0.8381094847024608,"delta":3.160738013943564e-05,"up":3,"fold_delta":[-0.0005918958763019511,0.00022170590865755457,0.0003393666790599825,-8.905100383316267e-06,0.00019776528966490846],"class_delta":{"NORM":0.00024109758206067867,"MI":-0.0002269684589301324,"STTC":0.0006194754436614324,"CD":0.0004593417795429655,"HYP":-0.000934909445637766},"groups":{"HYP_CD":{"rate":0.18525141298712028,"delta_rate":0.0017969864075502398,"fixed":2387.0,"introduced":3043.0},"HYP_no_STTC":{"rate":0.12970726582158756,"delta_rate":0.0018258492526240643,"fixed":9048.0,"introduced":12840.0},"STTC_MI":{"rate":0.14745359426108087,"delta_rate":-0.000921511582399847,"fixed":3855.0,"introduced":3236.0},"STTC_no_MI":{"rate":0.045051891096365794,"delta_rate":-0.0004643133198583919,"fixed":12295.0,"introduced":9492.0},"HYP_other":{"rate":0.11417974203534853,"delta_rate":0.0009649257629610148,"fixed":8724.0,"introduced":11052.0},"MI_only":{"rate":0.10490427944046188,"delta_rate":-5.0604369105693254e-05,"fixed":6293.0,"introduced":6193.0},"CD_other":{"rate":0.09305620832324472,"delta_rate":-0.0007216872279024606,"fixed":12022.0,"introduced":10125.0}},"counts":{"fp":3503,"fn":5564,"wins":196,"losses":171,"both_wrong":8896},"checks":{},"max_bytes":127453,"p95_ms":7.077135},"E":{"title":"分层等权排序","role":"candidate","phase":"first","auroc":0.9282522742539443,"auprc":0.8178974410593524,"delta":-0.00430658458391994,"up":0,"fold_delta":[-0.004439508122086622,-0.003855495089007022,-0.005464752973072784,-0.00238823583044141,-0.005384930904991858],"class_delta":{"NORM":-0.009265709991184567,"MI":-0.0013832666360571455,"STTC":-0.0001256969818018483,"CD":-0.0032427245237171,"HYP":-0.007515524786839034},"groups":{"HYP_CD":{"rate":0.1988520377821565,"delta_rate":0.015397611202586467,"fixed":14080.0,"introduced":20242.0},"HYP_no_STTC":{"rate":0.1286220223402246,"delta_rate":0.0007406057712611124,"fixed":65878.0,"introduced":67683.0},"STTC_MI":{"rate":0.1617369211540263,"delta_rate":0.013361815310545574,"fixed":9196.0,"introduced":18553.0},"STTC_no_MI":{"rate":0.04440546004674115,"delta_rate":-0.0011107443694830358,"fixed":43957.0,"introduced":37086.0},"HYP_other":{"rate":0.12437355607818598,"delta_rate":0.011158739805798457,"fixed":57846.0,"introduced":85502.0},"MI_only":{"rate":0.1036507927875929,"delta_rate":-0.001304091021974666,"fixed":31349.0,"introduced":28788.0},"CD_other":{"rate":0.09921910384620167,"delta_rate":0.005441208295054487,"fixed":30434.0,"introduced":44786.0}},"counts":{"fp":4513,"fn":5084,"wins":1285,"losses":1790,"both_wrong":7807},"checks":{"macro":false,"folds":false,"class_floor":false,"group_vs_T_and_F":false,"macro_vs_F":false},"max_bytes":115123,"p95_ms":5.282573},"F":{"title":"原频率排序","role":"control","phase":"first","auroc":0.9325925705403117,"auprc":0.821297291732975,"delta":3.3711702447565274e-05,"up":1,"fold_delta":[-0.00044111449637536105,-0.0003387040612886194,-0.0005869569166869981,0.0017273395529667113,-0.00019200556637790633],"class_delta":{"NORM":0.0006383167122169464,"MI":-0.0005381358779821044,"STTC":0.0003468535697499275,"CD":-0.0009753694048282747,"HYP":0.0006968935130813314},"groups":{"HYP_CD":{"rate":0.1887588105899721,"delta_rate":0.005304384010402075,"fixed":14664.0,"introduced":16772.0},"HYP_no_STTC":{"rate":0.11753232482621798,"delta_rate":-0.010349091742745505,"fixed":69079.0,"introduced":47077.0},"STTC_MI":{"rate":0.15936635577186106,"delta_rate":0.010991249928380348,"fixed":9103.0,"introduced":16819.0},"STTC_no_MI":{"rate":0.0431034809046695,"delta_rate":-0.002412723511554686,"fixed":43494.0,"introduced":28900.0},"HYP_other":{"rate":0.11918571084430918,"delta_rate":0.005970894571921649,"fixed":55155.0,"introduced":70066.0},"MI_only":{"rate":0.11143597523943032,"delta_rate":0.006481091429862746,"fixed":21749.0,"introduced":35355.0},"CD_other":{"rate":0.09755792574847484,"delta_rate":0.003780030197327651,"fixed":30485.0,"introduced":40431.0}},"counts":{"fp":4526,"fn":4876,"wins":1003,"losses":1313,"both_wrong":8089},"checks":{},"max_bytes":115069,"p95_ms":5.406268},"A_joint":{"title":"逐拍电压与传导 · 固定同一正则","role":"control","phase":"first","auroc":0.9325229864861067,"auprc":0.8371463021951822,"delta":-3.587235175753992e-05,"up":2,"fold_delta":[-0.0006628778028057835,0.0011975513721532937,-0.0010298432895871957,0.0005579822381482691,-0.0002421742766962831],"class_delta":{"NORM":-8.874348820020473e-07,"MI":5.1117433102199075e-05,"STTC":0.00011207551263172632,"CD":0.0007296364979695102,"HYP":-0.001071303767609133},"groups":{"HYP_CD":{"rate":0.18571246316040058,"delta_rate":0.002258036580830542,"fixed":5727.0,"introduced":6528.0},"HYP_no_STTC":{"rate":0.1286872566476148,"delta_rate":0.0008058400786513048,"fixed":24141.0,"introduced":25825.0},"STTC_MI":{"rate":0.1480388148434832,"delta_rate":-0.00033629099999752646,"fixed":6208.0,"introduced":5929.0},"STTC_no_MI":{"rate":0.045650401017594454,"delta_rate":0.0001341966013702713,"fixed":23525.0,"introduced":24320.0},"HYP_other":{"rate":0.11474131438573573,"delta_rate":0.0015264981133481913,"fixed":19511.0,"introduced":23085.0},"MI_only":{"rate":0.1040895727733236,"delta_rate":-0.0008653110362439627,"fixed":16598.0,"introduced":14846.0},"CD_other":{"rate":0.09222936221621642,"delta_rate":-0.0015485333349307714,"fixed":21492.0,"introduced":17422.0}},"counts":{"fp":3518,"fn":5600,"wins":374,"losses":400,"both_wrong":8718},"checks":{},"max_bytes":128963,"p95_ms":7.582273},"A0_joint":{"title":"单模板电压与传导 · 固定同一正则","role":"control","phase":"first","auroc":0.9325883125724486,"auprc":0.83762638643235,"delta":2.9453734584370397e-05,"up":3,"fold_delta":[-0.00013483976700978673,0.00036207082768493495,-0.000338236714189577,0.00010978832169064034,0.00014848600474564043],"class_delta":{"NORM":7.055609371664495e-05,"MI":0.0002944186018450479,"STTC":0.00013887664720610982,"CD":-3.022696221537391e-05,"HYP":-0.00032635570763057676},"groups":{"HYP_CD":{"rate":0.18364353009581608,"delta_rate":0.00018910351624604261,"fixed":4013.0,"introduced":4071.0},"HYP_no_STTC":{"rate":0.1279448923124335,"delta_rate":6.347574347000675e-05,"fixed":15751.0,"introduced":15807.0},"STTC_MI":{"rate":0.14825888628551476,"delta_rate":-0.0001162195579659721,"fixed":3975.0,"introduced":3844.0},"STTC_no_MI":{"rate":0.04545003874993371,"delta_rate":-6.616566629047657e-05,"fixed":13461.0,"introduced":12992.0},"HYP_other":{"rate":0.11345697486940957,"delta_rate":0.00024215859702203068,"fixed":13166.0,"introduced":13733.0},"MI_only":{"rate":0.10416532762617343,"delta_rate":-0.0007895561833941295,"fixed":10119.0,"introduced":8460.0},"CD_other":{"rate":0.09363735360580325,"delta_rate":-0.00014054194534393271,"fixed":11017.0,"introduced":10639.0}},"counts":{"fp":3534,"fn":5575,"wins":229,"losses":246,"both_wrong":8863},"checks":{},"max_bytes":125579,"p95_ms":7.079527},"B_joint":{"title":"同拍复极关系 · 固定同一正则","role":"control","phase":"first","auroc":0.9315268873066442,"auprc":0.8366729087787599,"delta":-0.0010319715312200283,"up":0,"fold_delta":[-0.001646164069334244,-0.0009014906760890895,-0.0013059851926642719,-0.0006306015065509207,-0.000675616211461616],"class_delta":{"NORM":-5.504958500590629e-05,"MI":-0.0016156872334830651,"STTC":0.00044080636553924803,"CD":-0.001514221181133224,"HYP":-0.0024157060220171946},"groups":{"HYP_CD":{"rate":0.18920015170498833,"delta_rate":0.0057457251254182775,"fixed":8423.0,"introduced":10755.0},"HYP_no_STTC":{"rate":0.13168901256555782,"delta_rate":0.003807595996594326,"fixed":33234.0,"introduced":40920.0},"STTC_MI":{"rate":0.1492371414274797,"delta_rate":0.0008620355839989794,"fixed":10595.0,"introduced":11234.0},"STTC_no_MI":{"rate":0.04455216603058698,"delta_rate":-0.0009640383856372029,"fixed":38043.0,"introduced":31994.0},"HYP_other":{"rate":0.1161863082126922,"delta_rate":0.0029714919403046824,"fixed":30925.0,"introduced":38424.0},"MI_only":{"rate":0.10738813199059236,"delta_rate":0.002433248181024793,"fixed":19230.0,"introduced":24019.0},"CD_other":{"rate":0.09485887570825675,"delta_rate":0.0010809801571095665,"fixed":31380.0,"introduced":34222.0}},"counts":{"fp":3506,"fn":5572,"wins":673,"losses":659,"both_wrong":8419},"checks":{},"max_bytes":130377,"p95_ms":7.118759},"B0_joint":{"title":"复极边际统计 · 固定同一正则","role":"control","phase":"first","auroc":0.9318904462351529,"auprc":0.8372493424640688,"delta":-0.000668412602711208,"up":1,"fold_delta":[-0.0016069440840805528,-0.000662322791337111,7.058935741548478e-05,-0.0005038893925412458,-0.0006394961030126156],"class_delta":{"NORM":0.00024542251502626124,"MI":-0.000857481453964648,"STTC":0.0005097596833577578,"CD":-7.121169040840148e-05,"HYP":-0.00316855206756701},"groups":{"HYP_CD":{"rate":0.18847911912074727,"delta_rate":0.005024692541177223,"fixed":5461.0,"introduced":7440.0},"HYP_no_STTC":{"rate":0.13306666754222693,"delta_rate":0.005185250973263433,"fixed":20172.0,"introduced":30984.0},"STTC_MI":{"rate":0.14854587604746367,"delta_rate":0.00017077020398295037,"fixed":8784.0,"introduced":8921.0},"STTC_no_MI":{"rate":0.04503649068105216,"delta_rate":-0.0004797137351720225,"fixed":29133.0,"introduced":26140.0},"HYP_other":{"rate":0.1163292587074602,"delta_rate":0.003114442435072659,"fixed":19964.0,"introduced":27794.0},"MI_only":{"rate":0.10553004109972683,"delta_rate":0.0005751572901592614,"fixed":15119.0,"introduced":16323.0},"CD_other":{"rate":0.09293601997366104,"delta_rate":-0.0008418755774861657,"fixed":27521.0,"introduced":25313.0}},"counts":{"fp":3510,"fn":5560,"wins":521,"losses":499,"both_wrong":8571},"checks":{},"max_bytes":127450,"p95_ms":6.798867},"C":{"title":"早期除极的空间次序","role":"candidate","phase":"second","auroc":0.9329033144204221,"auprc":0.8385321192333036,"delta":0.00034445558255798755,"up":5,"fold_delta":[0.0002243957641201888,0.0004514022425392783,0.00010079405600296187,0.00046236128972003686,0.0004833245604074721],"class_delta":{"NORM":0.00019304780045159564,"MI":0.0012158373577945357,"STTC":1.5104512016317351e-05,"CD":0.0002573105580167434,"HYP":4.0977684510745684e-05},"groups":{"HYP_CD":{"rate":0.18238567475716078,"delta_rate":-0.0010687518224092659,"fixed":2920.0,"introduced":2501.0},"HYP_no_STTC":{"rate":0.1276433698314346,"delta_rate":-0.00023804673752888858,"fixed":11324.0,"introduced":10827.0},"STTC_MI":{"rate":0.14905865162827253,"delta_rate":0.0006835457847917906,"fixed":3005.0,"introduced":3503.0},"STTC_no_MI":{"rate":0.0454137159284584,"delta_rate":-0.0001024884877657848,"fixed":8971.0,"introduced":8384.0},"HYP_other":{"rate":0.11321479380929467,"delta_rate":-2.246309286631047e-08,"fixed":10231.0,"introduced":10188.0},"MI_only":{"rate":0.10258081971918458,"delta_rate":-0.002374064090383002,"fixed":15009.0,"introduced":10219.0},"CD_other":{"rate":0.09330292514004353,"delta_rate":-0.0004749704111036675,"fixed":8887.0,"introduced":7648.0}},"counts":{"fp":3494,"fn":5542,"wins":247,"losses":191,"both_wrong":8845},"checks":{"macro":false,"folds":true,"class_floor":true,"target":true,"class_gain":true},"max_bytes":129907,"p95_ms":6.537643},"C0":{"title":"单导联最大负面积","role":"control","phase":"second","auroc":0.9325185037510302,"auprc":0.8375609233281243,"delta":-4.0355086833967496e-05,"up":3,"fold_delta":[-0.00016924209438331505,-9.126675849877586e-05,2.0749493158511712e-05,5.8841882522031594e-08,3.792508367121972e-05],"class_delta":{"NORM":1.5218325571408897e-05,"MI":-6.635667014061042e-05,"STTC":-9.250529274074103e-06,"CD":-1.813398975276659e-05,"HYP":-0.00012325257057379523},"groups":{"HYP_CD":{"rate":0.18379544975144596,"delta_rate":0.0003410231718759283,"fixed":534.0,"introduced":685.0},"HYP_no_STTC":{"rate":0.1280328790280502,"delta_rate":0.00015146245908668901,"fixed":2100.0,"introduced":2419.0},"STTC_MI":{"rate":0.14835770563182665,"delta_rate":-1.7400211654068535e-05,"fixed":283.0,"introduced":274.0},"STTC_no_MI":{"rate":0.045525793367979094,"delta_rate":9.588951754912463e-06,"fixed":951.0,"introduced":1006.0},"HYP_other":{"rate":0.11332916360682717,"delta_rate":0.00011434733443961803,"fixed":1860.0,"introduced":2175.0},"MI_only":{"rate":0.10498478510640785,"delta_rate":2.9901296840267905e-05,"fixed":3474.0,"introduced":3568.0},"CD_other":{"rate":0.09380465364352661,"delta_rate":2.6758092379435058e-05,"fixed":469.0,"introduced":538.0}},"counts":{"fp":3529,"fn":5568,"wins":36,"losses":41,"both_wrong":9056},"checks":{},"max_bytes":126357,"p95_ms":7.024802},"D":{"title":"重复传导形态","role":"candidate","phase":"second","auroc":0.9326028932187495,"auprc":0.8375623742738452,"delta":4.403438088537827e-05,"up":3,"fold_delta":[-0.0006103018810255989,0.00024412409209606523,-8.882984304257047e-05,0.0005056597104389438,0.00016951982596005166],"class_delta":{"NORM":-1.1852954137969717e-06,"MI":-8.510075689489582e-05,"STTC":-0.00013315670721627537,"CD":5.98076905730105e-05,"HYP":0.00037980697337884893},"groups":{"HYP_CD":{"rate":0.18267695053076954,"delta_rate":-0.000777476048800521,"fixed":2965.0,"introduced":2557.0},"HYP_no_STTC":{"rate":0.1272763836116032,"delta_rate":-0.000605032957360286,"fixed":10804.0,"introduced":9542.0},"STTC_MI":{"rate":0.14835456701565425,"delta_rate":-2.053882782644389e-05,"fixed":968.0,"introduced":955.0},"STTC_no_MI":{"rate":0.045691628579500744,"delta_rate":0.00017542416327655965,"fixed":3051.0,"introduced":4098.0},"HYP_other":{"rate":0.11262591009226171,"delta_rate":-0.0005889061801258251,"fixed":9647.0,"introduced":7982.0},"MI_only":{"rate":0.1050851110563598,"delta_rate":0.00013022724679224271,"fixed":2589.0,"introduced":2861.0},"CD_other":{"rate":0.09365386986235195,"delta_rate":-0.00012402568879523395,"fixed":3576.0,"introduced":3246.0}},"counts":{"fp":3526,"fn":5569,"wins":70,"losses":73,"both_wrong":9022},"checks":{"macro":false,"folds":false,"class_floor":true,"target":true,"class_gain":true},"max_bytes":127613,"p95_ms":7.092607},"D0":{"title":"单模板传导","role":"control","phase":"second","auroc":0.9327362721402302,"auprc":0.8378486331778557,"delta":0.00017741330236588303,"up":4,"fold_delta":[9.46134890049688e-05,0.0001721778051176237,-0.00012887973129067644,0.0005671579146734551,0.00018199703432404403],"class_delta":{"NORM":-1.0986716942862352e-05,"MI":1.8658527210391184e-06,"STTC":-9.129529938900483e-06,"CD":2.5551824600400508e-05,"HYP":0.0008797650813897384},"groups":{"HYP_CD":{"rate":0.1820509961120234,"delta_rate":-0.0014034304675466613,"fixed":3266.0,"introduced":2629.0},"HYP_no_STTC":{"rate":0.12644107378479894,"delta_rate":-0.0014403427841645521,"fixed":12033.0,"introduced":8947.0},"STTC_MI":{"rate":0.14826889315118144,"delta_rate":-0.00010621269229929742,"fixed":846.0,"introduced":775.0},"STTC_no_MI":{"rate":0.04553963408292885,"delta_rate":2.3429666704667e-05,"fixed":2846.0,"introduced":2978.0},"HYP_other":{"rate":0.1121563668288168,"delta_rate":-0.001058449443570749,"fixed":10440.0,"introduced":7698.0},"MI_only":{"rate":0.1049854983694457,"delta_rate":3.0614559878148483e-05,"fixed":2702.0,"introduced":2771.0},"CD_other":{"rate":0.09353740892773255,"delta_rate":-0.00024048662341464837,"fixed":3655.0,"introduced":3029.0}},"counts":{"fp":3518,"fn":5565,"wins":74,"losses":65,"both_wrong":9018},"checks":{},"max_bytes":127172,"p95_ms":8.038283},"D1":{"title":"去除连续性","role":"control","phase":"second","auroc":0.9326847673735441,"auprc":0.8375778726014789,"delta":0.0001259085356800016,"up":3,"fold_delta":[-9.631599546982006e-05,0.0002126038548441178,-0.0001239088480823103,0.000507632591364482,0.00012953107574353862],"class_delta":{"NORM":2.186815599847236e-06,"MI":-6.003999798831483e-05,"STTC":-9.175023120566728e-05,"CD":9.415252807887241e-06,"HYP":0.0007697308391862556},"groups":{"HYP_CD":{"rate":0.18253901655223964,"delta_rate":-0.0009154100273303763,"fixed":2512.0,"introduced":2074.0},"HYP_no_STTC":{"rate":0.1264590720872893,"delta_rate":-0.0014223444816742143,"fixed":9753.0,"introduced":6726.0},"STTC_MI":{"rate":0.1483388700973944,"delta_rate":-3.623574608630042e-05,"fixed":718.0,"introduced":696.0},"STTC_no_MI":{"rate":0.04564604517559403,"delta_rate":0.00012984075936984746,"fixed":2290.0,"introduced":3064.0},"HYP_other":{"rate":0.11246084347122268,"delta_rate":-0.0007539728011648544,"fixed":8325.0,"introduced":6331.0},"MI_only":{"rate":0.10505755261735852,"delta_rate":0.00010266880779096049,"fixed":2130.0,"introduced":2344.0},"CD_other":{"rate":0.09369567940097298,"delta_rate":-8.221615017421329e-05,"fixed":2623.0,"introduced":2403.0}},"counts":{"fp":3523,"fn":5567,"wins":57,"losses":55,"both_wrong":9035},"checks":{},"max_bytes":127510,"p95_ms":7.132661},"X":{"title":"心拍同步与节律","role":"control","phase":"second","auroc":0.9304187319167962,"auprc":0.8286397376890304,"delta":-0.0021401269210680066,"up":0,"fold_delta":[-0.002439867429053111,-0.0007003241760923596,-0.0012049436893473153,-0.0026452137705364363,-0.0037102855403108093],"class_delta":{"NORM":-0.005122224402162612,"MI":-0.006895512599932574,"STTC":-0.004562031990739368,"CD":0.0023528789258951965,"HYP":0.003526255461599326},"groups":{"HYP_CD":{"rate":0.1738742111731994,"delta_rate":-0.009580215406370619,"fixed":22920.0,"introduced":19031.0},"HYP_no_STTC":{"rate":0.12291727602328999,"delta_rate":-0.004964140545673507,"fixed":93430.0,"introduced":82917.0},"STTC_MI":{"rate":0.1516133708334548,"delta_rate":0.0032382649899740865,"fixed":22386.0,"introduced":24526.0},"STTC_no_MI":{"rate":0.0477508573363525,"delta_rate":0.0022346529201283266,"fixed":76749.0,"introduced":89920.0},"HYP_other":{"rate":0.10795342133999877,"delta_rate":-0.005261394932388778,"fixed":84261.0,"introduced":71175.0},"MI_only":{"rate":0.12139625953836167,"delta_rate":0.016441375728794082,"fixed":36890.0,"introduced":71014.0},"CD_other":{"rate":0.08805325992732438,"delta_rate":-0.005724635623822806,"fixed":77716.0,"introduced":62719.0}},"counts":{"fp":3571,"fn":5933,"wins":1477,"losses":1889,"both_wrong":7615},"checks":{},"max_bytes":70244,"p95_ms":5.944084},"C_joint":{"title":"早期除极的空间次序 · 固定同一正则","role":"control","phase":"second","auroc":0.9329754824283268,"auprc":0.8387037395165496,"delta":0.00041662359046267477,"up":4,"fold_delta":[-0.00010830847357938822,0.0006146508746469159,0.00010079405600296187,0.0007535441455151393,0.0007224373497277447],"class_delta":{"NORM":0.00027414208676561634,"MI":0.0011112183305746147,"STTC":-6.114090566926578e-05,"CD":0.0005199507701431294,"HYP":0.00023894767049927878},"groups":{"HYP_CD":{"rate":0.18175768158726607,"delta_rate":-0.0016967449923039359,"fixed":5155.0,"introduced":4469.0},"HYP_no_STTC":{"rate":0.1271706950309263,"delta_rate":-0.0007107215380372056,"fixed":21527.0,"introduced":20121.0},"STTC_MI":{"rate":0.15010734046378965,"delta_rate":0.0017322346203089167,"fixed":5571.0,"introduced":6816.0},"STTC_no_MI":{"rate":0.04537469793622949,"delta_rate":-0.00014150647999469607,"fixed":16838.0,"introduced":16035.0},"HYP_other":{"rate":0.1130427440431939,"delta_rate":-0.00017207222919362903,"fixed":18587.0,"introduced":18014.0},"MI_only":{"rate":0.1021548084645972,"delta_rate":-0.0028000753449703686,"fixed":24220.0,"introduced":18562.0},"CD_other":{"rate":0.0929254618288925,"delta_rate":-0.0008524337222546964,"fixed":16388.0,"introduced":14166.0}},"counts":{"fp":3504,"fn":5560,"wins":421,"losses":393,"both_wrong":8671},"checks":{},"max_bytes":129903,"p95_ms":6.978924},"C0_joint":{"title":"单导联最大负面积 · 固定同一正则","role":"control","phase":"second","auroc":0.9325365063673834,"auprc":0.8376015615212031,"delta":-2.235247048090639e-05,"up":3,"fold_delta":[-0.00016924209438331505,-9.126675849877586e-05,5.471661646574422e-05,5.8841882522031594e-08,9.397104212929274e-05],"class_delta":{"NORM":1.981434844355867e-05,"MI":1.8116437234860782e-05,"STTC":-1.1934901868704273e-05,"CD":-2.2347332414773823e-05,"HYP":-0.00011541090379947327},"groups":{"HYP_CD":{"rate":0.1837590439525808,"delta_rate":0.000304617373010746,"fixed":613.0,"introduced":749.0},"HYP_no_STTC":{"rate":0.12800124762247114,"delta_rate":0.0001198310535076412,"fixed":2420.0,"introduced":2673.0},"STTC_MI":{"rate":0.14832556628415638,"delta_rate":-4.953955932434313e-05,"fixed":378.0,"introduced":346.0},"STTC_no_MI":{"rate":0.04553156669146231,"delta_rate":1.53622752381208e-05,"fixed":1189.0,"introduced":1279.0},"HYP_other":{"rate":0.11333040533684169,"delta_rate":0.00011558906445414656,"fixed":2121.0,"introduced":2438.0},"MI_only":{"rate":0.10484053664520813,"delta_rate":-0.00011434716435943299,"fixed":4746.0,"introduced":4555.0},"CD_other":{"rate":0.09380918427757154,"delta_rate":3.1288726424366266e-05,"fixed":541.0,"introduced":622.0}},"counts":{"fp":3523,"fn":5562,"wins":52,"losses":45,"both_wrong":9040},"checks":{},"max_bytes":126363,"p95_ms":6.857376},"D_joint":{"title":"重复传导形态 · 固定同一正则","role":"control","phase":"second","auroc":0.9326087415303419,"auprc":0.837483794507245,"delta":4.988269247756972e-05,"up":3,"fold_delta":[-0.0006103018810255989,0.00020625105491400841,-0.00022291035001607007,0.0006946913598573134,0.00018168327865819567],"class_delta":{"NORM":2.7230240535591755e-05,"MI":-0.00019298452720502014,"STTC":-0.00021812472819959794,"CD":9.711427716927457e-05,"HYP":0.0005361782000876004},"groups":{"HYP_CD":{"rate":0.18226405626548353,"delta_rate":-0.0011903703140864982,"fixed":4757.0,"introduced":4170.0},"HYP_no_STTC":{"rate":0.12705972325429932,"delta_rate":-0.0008216933146641736,"fixed":17092.0,"introduced":15399.0},"STTC_MI":{"rate":0.1484327968777605,"delta_rate":5.769103427980195e-05,"fixed":1615.0,"introduced":1649.0},"STTC_no_MI":{"rate":0.04580607805356139,"delta_rate":0.0002898736373372151,"fixed":5367.0,"introduced":7103.0},"HYP_other":{"rate":0.11235657892564839,"delta_rate":-0.0008582373467391321,"fixed":15490.0,"introduced":13122.0},"MI_only":{"rate":0.10532278008299749,"delta_rate":0.0003678962734299084,"fixed":4370.0,"introduced":5129.0},"CD_other":{"rate":0.09346141025232706,"delta_rate":-0.00031648529882012243,"fixed":6873.0,"introduced":6036.0}},"counts":{"fp":3517,"fn":5586,"wins":113,"losses":124,"both_wrong":8979},"checks":{},"max_bytes":127640,"p95_ms":6.810037},"D0_joint":{"title":"单模板传导 · 固定同一正则","role":"control","phase":"second","auroc":0.9327867007270099,"auprc":0.8376695541434398,"delta":0.0002278418891455969,"up":4,"fold_delta":[9.46134890049688e-05,0.0001721778051176237,-0.00012887973129067644,0.0008273530610968694,0.00017394482179919902],"class_delta":{"NORM":7.768968470123205e-06,"MI":-5.1400582394767194e-05,"STTC":-9.581919439871634e-06,"CD":6.489350787721725e-05,"HYP":0.0011275294712152829},"groups":{"HYP_CD":{"rate":0.18198891302545875,"delta_rate":-0.0014655135541112962,"fixed":4001.0,"introduced":3348.0},"HYP_no_STTC":{"rate":0.12589592129547855,"delta_rate":-0.0019854952734849364,"fixed":15291.0,"introduced":11166.0},"STTC_MI":{"rate":0.14837044371069977,"delta_rate":-4.662132780952535e-06,"fixed":1082.0,"introduced":1077.0},"STTC_no_MI":{"rate":0.04551537523696896,"delta_rate":-8.291792552179856e-07,"fixed":4091.0,"introduced":4068.0},"HYP_other":{"rate":0.11187869108026241,"delta_rate":-0.0013361251921251206,"fixed":13411.0,"introduced":9980.0},"MI_only":{"rate":0.10512147555787724,"delta_rate":0.00016659174830966822,"fixed":3602.0,"introduced":3949.0},"CD_other":{"rate":0.09343123346099833,"delta_rate":-0.00034666209014884994,"fixed":4778.0,"introduced":3872.0}},"counts":{"fp":3514,"fn":5570,"wins":95,"losses":87,"both_wrong":8997},"checks":{},"max_bytes":127172,"p95_ms":8.26176},"D1_joint":{"title":"去除连续性 · 固定同一正则","role":"control","phase":"second","auroc":0.9326267965529759,"auprc":0.8373759335231821,"delta":6.793771511155455e-05,"up":3,"fold_delta":[-0.00028211990020745594,0.00014022346414337415,-0.0003430252205411044,0.0007419607724374222,8.264945972553672e-05],"class_delta":{"NORM":1.15647231490712e-05,"MI":-0.00019248121924611005,"STTC":-0.0002046053838182349,"CD":3.427559092841204e-05,"HYP":0.0006909348645446345},"groups":{"HYP_CD":{"rate":0.18301348602820008,"delta_rate":-0.00044094055136993714,"fixed":4373.0,"introduced":4108.0},"HYP_no_STTC":{"rate":0.1265759532824528,"delta_rate":-0.0013054632865106626,"fixed":16371.0,"introduced":13694.0},"STTC_MI":{"rate":0.1485101814550764,"delta_rate":0.0001350756115957187,"fixed":1415.0,"introduced":1508.0},"STTC_no_MI":{"rate":0.04574127709885044,"delta_rate":0.00022507268262625464,"fixed":5046.0,"introduced":6382.0},"HYP_other":{"rate":0.11246444315296278,"delta_rate":-0.0007503731194247661,"fixed":14507.0,"introduced":12465.0},"MI_only":{"rate":0.10524601508020755,"delta_rate":0.00029113127063998284,"fixed":4272.0,"introduced":4878.0},"CD_other":{"rate":0.09353986878538842,"delta_rate":-0.000238026765758772,"fixed":6212.0,"introduced":5581.0}},"counts":{"fp":3510,"fn":5574,"wins":113,"losses":105,"both_wrong":8979},"checks":{},"max_bytes":127536,"p95_ms":7.435824}}}</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const {n,arms} = JSON.parse(el("data").textContent);
+const T = arms.T, goal = .001;
+const candidates = ["A","B","C","D","E"];
+const related = {A:["HYP_CD","HYP_no_STTC"],B:["STTC_MI"],C:["MI_only"],D:["CD_other"],
+                 E:["HYP_other","STTC_MI"],F:["HYP_other","STTC_MI"],X:["CD_other"],T:[]};
+const groups = {HYP_CD:"伴 CD 的 HYP",HYP_no_STTC:"无 STTC 的 HYP",STTC_MI:"伴 MI 的 STTC",
+  STTC_no_MI:"无 MI 的 STTC",HYP_other:"HYP 合并其他异常",MI_only:"仅 MI 对其他异常",CD_other:"CD 合并其他异常"};
+const checks = {macro:"宏平均增益",folds:"上升折数",class_floor:"单类下限",target:"目标组逆序率",
+ no_STTC:"无 STTC 组",vs_template:"优于单模板",vs_marginal:"优于边际统计",fp_tradeoff:"漏报与误报",
+ group_vs_T_and_F:"困难组优于 T 和 F",macro_vs_F:"宏平均优于 F",class_gain:"目标类增益"};
+const roles = {candidate:"正式候选",control:"对照",baseline:"基线"};
+const sign = x => x > 0 ? "+" : x < 0 ? "−" : "";
+const value = (x,d=6) => x!==0 && Math.abs(x)<.5*10**-d ? sign(x)+Math.abs(x).toExponential(1) : sign(x)+Math.abs(x).toFixed(d);
+const tone = x => x>0 ? "positive" : x<0 ? "negative" : "unchanged";
+const count = x => x.toLocaleString("zh-CN");
+const net = x => sign(x) + count(Math.abs(x));
+const badge = (x,txt) => `<span class="num ${tone(x)}">${txt}</span>`;
+const line = (label,txt,desc,css="") => `<div class="metric"><small>${label}</small><b class="${css}">${txt}</b><span class="desc">${desc}</span></div>`;
+function bars(entries,scale,mean){
+  const tick = scale.toFixed(4);
+  const axis = `<div class="axis"><b></b><span>−${tick}<i>0</i>+${tick}</span></div>`;
+  function row(label,x,isMean=false){
+    const width = Math.abs(x)/scale*50;
+    const left = x<0 ? 50-width : 50;
+    const gate = isMean ? `<span class="goal" style="left:${50+50*goal/scale}%"></span>` : "";
+    return `<div class="barrow ${isMean?"mean":""}"><span class="name">${label}</span>
+      <span class="track" aria-hidden="true"><span class="fill ${tone(x)}" style="left:${left}%;width:${width}%"></span>${gate}</span>
+      ${badge(x,value(x))}</div>`;
+  }
+  return axis + entries.map(([k,x])=>row(k,x)).join("") + (mean===undefined?"":row("均值",mean,true));
+}
+function choose(key){
+  const a = arms[key], c = a.counts, family = key[0];
+  el("arm").value = key;
+  for(const b of el("quick").querySelectorAll("button")) b.setAttribute("aria-pressed",String(b.value===key));
+  el("role").textContent = (a.phase==="first"?"第一批":"第二批")+" · "+roles[a.role]+(a.role==="candidate"?" · 未晋级":"");
+  el("metrics").innerHTML =
+    line("Macro-AUROC",a.auroc.toFixed(6),"T 为 "+T.auroc.toFixed(6))+
+    line("相对 T 的宏平均差",value(a.delta),"晋级要求 ≥ +0.001000",tone(a.delta))+
+    line("上升折数",a.up+" / 5",key==="T"?"全部持平":"至少 4 折上升")+
+    line("Macro-AUPRC",a.auprc.toFixed(6),"T 为 "+T.auprc.toFixed(6));
+  const fail = Object.keys(a.checks).filter(k=>!a.checks[k]).map(k=>checks[k]);
+  el("gate").innerHTML = a.role==="candidate"
+    ? `<strong class="negative">未通过</strong><span>${fail.join("、")}</span>`
+    : `<strong>${roles[a.role]}</strong><span>${key==="T"?"其余策略均与同一外折的 T 比较。":"用于检查机制或正则强度，不参加晋级。"} </span>`;
+  const classes = Object.entries(a.class_delta);
+  const scale = Math.ceil(Math.max(goal,...a.fold_delta.map(Math.abs),...Object.values(a.class_delta).map(Math.abs))*11000)/10000;
+  el("folds").innerHTML = bars(a.fold_delta.map((x,i)=>["外折 "+i,x]),scale,a.delta);
+  el("classes").innerHTML = bars(classes,scale);
+  const low = classes.reduce((p,q)=>p[1]<q[1]?p:q);
+  el("floor").innerHTML = (key==="T"?"五类均与自身持平。":`最低为 ${low[0]} ${badge(low[1],value(low[1]))}。`)+"单类下限为 −0.002000。";
+  const cols = [["改对",count(c.wins),"positive"],["改错",count(c.losses),"negative"],
+    ["净改对",net(c.wins-c.losses),tone(c.wins-c.losses)],["共同错误",count(c.both_wrong),""],["误报",count(c.fp),""],["漏报",count(c.fn),""]];
+  el("counts").innerHTML = cols.map(([k,v,cl])=>`<div><small>${k}</small><b class="${cl}">${v}</b></div>`).join("");
+  const first = related[family], keys = first.concat(Object.keys(groups).filter(k=>!first.includes(k)));
+  el("groupnote").textContent = key==="T"?"基线与自身比较，变化量均为零。":"相关组置顶。逆序率越低越好，净修复对数为修复减新增。";
+  el("groups").innerHTML = keys.map(k=>{
+    const g = a.groups[k], improvement = g.fixed-g.introduced;
+    return `<tr class="${first.includes(k)?"focus":""}"><th scope="row">${groups[k]}</th>
+      <td data-label="T 逆序率">${(100*T.groups[k].rate).toFixed(4)}%</td>
+      <td data-label="当前逆序率">${(100*g.rate).toFixed(4)}%</td>
+      <td data-label="变化（百分点）" class="${tone(-g.delta_rate)}">${value(100*g.delta_rate,5)}</td>
+      <td data-label="修复对数">${count(g.fixed)}</td><td data-label="新增对数">${count(g.introduced)}</td>
+      <td data-label="净修复对数" class="${tone(improvement)}">${net(improvement)}</td></tr>`;
+  }).join("");
+  el("deploy").textContent = key+" · 最大部署体积 "+count(a.max_bytes)+" B · 平均单折 P95 "+a.p95_ms.toFixed(3)+" ms";
+}
+el("scope").textContent = `仅限 fit · ${count(n)} 条记录 · 五折外层验证`;
+el("lead").textContent = `正式候选中，C 的增益最大。五折均高于 T，宏平均 AUROC 提升 ${arms.C.delta.toFixed(6)}，低于晋级所需的 0.001。`;
+const options = [["正式候选",candidates],["基线与机制对照",["T","A0","B0","C0","D0","D1","F","X"]],
+                 ["固定同一正则",Object.keys(arms).filter(k=>k.endsWith("_joint")).sort()]];
+el("arm").innerHTML = options.map(([label,keys])=>`<optgroup label="${label}">${keys.map(k=>`<option value="${k}">${k} · ${arms[k].title}</option>`).join("")}</optgroup>`).join("");
+el("arm").addEventListener("change",event=>choose(event.target.value));
+el("quick").innerHTML = candidates.map(k=>`<button type="button" value="${k}" aria-label="${k} ${arms[k].title}，宏平均差 ${value(arms[k].delta)}">
+ <span class="key">${k}</span><small>${["电压与传导","同拍复极","早期除极","重复传导","分层排序"][candidates.indexOf(k)]}</small>
+ <span class="delta ${tone(arms[k].delta)}">${value(arms[k].delta)}</span></button>`).join("");
+for(const button of el("quick").querySelectorAll("button")) button.addEventListener("click",()=>choose(button.value));
+choose("C");
+</script>
+</body>
+</html>

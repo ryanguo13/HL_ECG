@@ -23,7 +23,11 @@
 
 ## 开发阶段
 
-[下一阶段纯 HL 方案](arena/next/plan.md)基于完整 T 的 fit 条件留一和 Fold 9 错例，给出[逆序对分解](arena/next/ranking.md)、[近邻与分数贡献](arena/next/cases.md)及[六支策略的共同错误](arena/next/overlap.md)。候选尚未训练，后续开发不再使用 Fold 10。
+**Gen-4 已完成 [fit 患者分组五折裁决](arena/next/research.md)，保留完整 T。** 14,817 名患者的 17,072 条记录按患者互斥分组，内外层分别重拟合词典。T 的五折 Macro-AUROC 为 0.93255886。候选 C 在五折均提高排序，均分为 0.93290331，提升 0.00034446，未达到预注册的 +0.0010。五个候选均未晋级。本轮未访问 dev 或 Fold 10，分组分数仅作为 fit 内部证据。
+
+[离线交互对照](arena/next/view.html) · [分组和判据](arena/next/preregister.md) · [22 项实验登记](arena/next/lineage.csv) · [分组验证复现](arena/next/reproduce.md) · [共同漏报复盘](arena/next/neighbors.json)
+
+[原始假设](arena/next/plan.md)来自完整 T 的 fit 条件留一和 Fold 9 错例，见[逆序对分解](arena/next/ranking.md)、[近邻与分数贡献](arena/next/cases.md)及[六支历史策略的共同错误](arena/next/overlap.md)。
 
 从完整 F3 出发，[第一轮](arena/round1/research.md)晋级 Y，[第二轮](arena/round2/research.md)晋级完整 T。T 在 Fold 9 的 Macro-AUROC 为 0.92706029。三个档位均为单策略，按实际源码、参数和阈值合计字节。下表的 Y、T 和 T_pruned 留一分数均以固定 fit 词典为条件。
 
