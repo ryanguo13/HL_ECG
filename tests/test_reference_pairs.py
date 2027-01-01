@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from harness import metrics
-from scripts.reference_pairs import HYBRID, OPT12, OPT24, OPT36, reference_pairs
+from scripts.reference_pairs import HYBRID, LATE_CLASS, LATE_SCALAR, OPT12, OPT24, OPT36, reference_pairs
 
 
 def _inputs(rows=(27, 31)):
@@ -101,6 +101,32 @@ def test_b3_still_compares_with_both_components_without_hybrid():
     assert HYBRID in result["track_a"]["unavailable"]
     assert "b3_minus_hybrid" not in result["track_b3"]
     assert {"b3_minus_opt_fold10_12", "b3_minus_hl"} <= result["track_b3"].keys()
+
+
+@pytest.mark.parametrize("key", [LATE_SCALAR, LATE_CLASS])
+def test_optional_two_way_fusions_replay_before_pairing(key):
+    args = _inputs()
+    ref = args["reference"]
+    w = .975 if key == LATE_SCALAR else np.array([.97, .92, .93, 1., .99])
+    pairs = [{"w_12": float(v), "w_24": round(1. - float(v), 6)} for v in np.atleast_1d(w)]
+    weights = pairs[0] if key == LATE_SCALAR else dict(zip(metrics.SUPERCLASS_NAMES, pairs))
+    args["late_weights"] = {key: weights}
+    for part in ("val", "test"):
+        suffix = f"__y_{part}_prob"
+        p = w * ref[OPT12 + suffix] + (1. - w) * ref[OPT24 + suffix]
+        ref[key + suffix] = p.astype(np.float32)
+        if part == "val":
+            thr = metrics.tune_thresholds_f1(args["dev_y"], p)
+            ref[key + "__val_tuned_thr"] = thr.astype(np.float32)
+    expected = metrics.paired_bootstrap(args["test_y"], args["test_p"], p,
+                                        args["thresholds"], thr, n_bootstrap=4)
+    result = reference_pairs(**args)["track_a"]
+    assert result["references"][key] == expected["model_b"]
+    assert result["hl_minus_reference"][key]["metrics"] == expected["metrics"]
+    ref[key + "__y_test_prob"][0, 0] = 1.
+    assert "probabilities" in reference_pairs(**args)["track_a"]["unavailable"][key]
+    pairs[0]["w_24"] = .033
+    assert "0.005" in reference_pairs(**args)["track_a"]["unavailable"][key]
 
 
 @pytest.mark.parametrize("part", ["val", "test"])
