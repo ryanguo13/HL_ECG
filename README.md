@@ -23,6 +23,8 @@
 
 ## 开发阶段
 
+**Gen-5 完成三次先注册后求解的纯 HL 分组验证，保留 T。** [同拍先后次序 G](arena/next/order_research.md) 在整体 MI 上未胜过移拍对照。[连续 QRS 轨迹 Hloop](arena/next/trajectory_research.md) 的五折 Macro-AUROC 为 0.93329840，比 T 高 0.00073954。[加入复极与主波方向的 Irel](arena/next/repolarization_research.md) 达到 0.93341541，但 MI 排序退步。最高的排序对照 Isort 为 0.93353981，仍差 0.00001905 才达到总增益线。全部结果仅使用 fit，未进入新的 dev 验收，不能作为独立 Tier 3 成绩。
+
 [C 的八格消融](arena/next/c_research.md)进一步区分逐导联早期时序、胸前过渡与相邻同步。时序贡献了 C 相对单列对照约 53% 的 MI 排序增量，胸前过渡对宏平均的贡献最大。各组合均未达到晋级线。
 
 **Gen-4 已完成 [fit 患者分组五折裁决](arena/next/research.md)，保留完整 T。** 14,817 名患者的 17,072 条记录按患者互斥分组，内外层分别重拟合词典。T 的五折 Macro-AUROC 为 0.93255886。候选 C 在五折均提高排序，均分为 0.93290331，提升 0.00034446，未达到预注册的 +0.0010。五个候选均未晋级。本轮未访问 dev 或 Fold 10，分组分数仅作为 fit 内部证据。
