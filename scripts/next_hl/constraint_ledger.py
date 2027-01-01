@@ -81,7 +81,7 @@ def _scores(data):
     return summary
 
 
-def _deployment(deploy, replay, folds, *, names=OUTPUTS, phase="constraint"):
+def _deployment(deploy, replay, folds, *, names=OUTPUTS, phase="constraint", distinct_sources=False):
     errors, arms = replay["max_abs_error"], deploy["arms"]
     if (replay["arms"] != len(names) or replay["outer_heads"] != len(names) * len(FOLDS)
             or replay["held_out_records"] != 17072 or not replay["prediction_hashes_match"]
@@ -92,7 +92,7 @@ def _deployment(deploy, replay, folds, *, names=OUTPUTS, phase="constraint"):
     if (deploy["phase"] != phase or deploy["split"] != "fit" or deploy["cpu_threads"] != 1
             or deploy["rows_per_fold"] != 32 or not deploy["reverse_order_bitwise_equal"]
             or deploy["threshold_placeholders"] != [.5] * 5 or set(arms) != set(names)
-            or len({a["inference_sha256"] for a in arms.values()}) != 1):
+            or len({a["inference_sha256"] for a in arms.values()}) != (len(names) if distinct_sources else 1)):
         raise ValueError("Incomplete constraint deployment or different inference sources")
     for name, arm in arms.items():
         primary, rows = name.removesuffix("_joint"), arm["folds"]

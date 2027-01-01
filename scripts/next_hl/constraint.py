@@ -33,6 +33,10 @@ GRID = nested.options("J")
 
 
 def specification(name):
+    if name.startswith("L"):
+        from .spatial_design import width
+        mask, base = specification("K")
+        return mask[:width(name)], base
     prune = name.endswith("pruned")
     key = name.removesuffix("pruned")
     if key not in DESIGN or (prune and key not in CANDIDATES):
@@ -142,16 +146,25 @@ def gate(summary, name):
     return dict(checks=checks, pass_fit=all(checks.values()))
 
 
-def fixed_grid():
+def fixed_grid(names=NAMES, *, invariant_reference=None):
     """A single registered grid cell, with no selection and no calibration."""
     from sklearn.metrics import roc_auc_score
     y, fold = observe.index()
-    rows = {k: [] for k in NAMES}
+    rows = {k: [] for k in names}
+    deviations = {}
     for i in FOLDS:
         truth = y[fold == i].astype(bool)
-        for name in NAMES:
+        if invariant_reference:
+            with np.load(nested.GRID / invariant_reference / f"{i}.npz", allow_pickle=False) as f:
+                ref = f[f"v{i}"][GRID.index((10., 10.))]
+        for name in names:
             with np.load(nested.GRID / name / f"{i}.npz", allow_pickle=False) as f:
                 s = f[f"v{i}"][GRID.index((10., 10.))]
+            if invariant_reference:
+                err = float(np.abs((s - ref)[:, [0, 1, 3]]).max())
+                if not err < 2e-10:
+                    raise ValueError("Closed outputs changed in " + name)
+                deviations[name] = max(err, deviations.get(name, 0.))
             auc = roc_auc_score(truth, s, average=None)
             row = dict(macro=float(auc.mean()), **dict(zip(SUPERCLASS_NAMES, auc.tolist(), strict=True)))
             for group in GROUPS:
@@ -159,8 +172,11 @@ def fixed_grid():
                 j = SUPERCLASS_NAMES.index(cls)
                 row[group] = float(1 - roc_auc_score(truth[mask, j], s[mask, j]))
             rows[name].append(row)
-    return dict(grid=[10, 10], folds=rows,
-                mean={k: {col: float(np.mean([r[col] for r in rr])) for col in rr[0]} for k, rr in rows.items()})
+    result = dict(grid=[10, 10], folds=rows,
+                  mean={k: {col: float(np.mean([r[col] for r in rr])) for col in rr[0]} for k, rr in rows.items()})
+    if invariant_reference:
+        result["closed_max_error"] = deviations
+    return result
 
 
 def score():
@@ -200,10 +216,15 @@ def replay(rows, z):
     for i in FOLDS:
         t = nested.t_matrix((i,), fold)
         valid = fold == i
-        x, a, truth = t[~valid], z[~valid], y[~valid]
-        validation = np.column_stack((t[valid], z[valid]))
+        x, truth = t[~valid], y[~valid]
+        last = None
         for branch, records in rows.items():
             name = branch.removesuffix("_joint")
+            design = z[name] if isinstance(z, dict) else z
+            if design is not last:
+                a = design[~valid]
+                validation = np.column_stack((t[valid], design[valid]))
+                last = design
             mask, base = specification(name)
             best, slope, offset, auc = nested.choose(name, i, fold, y, name != branch)
             with np.load(nested.OOF / branch / f"{i}.npz", allow_pickle=False) as f:

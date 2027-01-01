@@ -21,7 +21,7 @@ def _decide(truth, old, new):
 
 def _fold(truth, raw, prob, models, refs):
     """Accumulate half-loss integers. Do all repair intersections before summing."""
-    if tuple(models[:len(refs)]) != refs or refs[:3] != REFERENCES:
+    if tuple(models[:len(refs)]) != refs or (refs[:3] != REFERENCES and refs != ("T", "K")):
         raise ValueError("Unexpected reference order")
     positive, negative = int(truth.sum()), int((~truth).sum())
     fields = ("fixed", "introduced", "retained_over_T", "retained_over_Hloop")
