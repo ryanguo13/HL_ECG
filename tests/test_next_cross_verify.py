@@ -5,7 +5,6 @@ import pytest
 
 from scripts.next_hl import cross_verify as cv
 from scripts.next_hl.order_ledger import _read
-from scripts.next_hl.split import PUBLIC
 
 
 def test_equal_marginals_opposite_within_tick_direction():
@@ -50,7 +49,6 @@ def test_controls_are_independent_of_unmodified_diagonal():
         cv._controls(blocks, np.array([0]))
 
 
-@pytest.mark.skipif(not (PUBLIC / "cross_verify.json").exists(), reason="waveform audit pending")
 def test_published_waveform_check():
     data = _read("cross_verify")
     assert data["summary"] == cv.validate(data["folds"])
