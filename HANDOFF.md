@@ -4,8 +4,8 @@
 
 | 字段 | 当前值 |
 | :--- | :--- |
-| **当前活跃代数（Active Gen）** | `Gen-7` 接手纯 HL 冲击 Tier 3。Gen-6 完成 MI 与 STTC 取舍复盘、J/K 输出约束、删减、限定 Fold 9 验收与 L 胸导合并。K 胜出 fit，开发证据不足，保留原 T。Phase 1–5 已完成，唯一终测已消耗。 |
-| **最新实验复核提交** | `95bc85f92af582c29f5e18d8235e5de0f049fdcb`，与 GitHub 主分支核对一致。独立交接提交只更新本文件。 |
+| **当前活跃代数（Active Gen）** | `Gen-8` 接手纯 HL 冲击 Tier 3。Gen-7 完成 K 的旧列收缩与阈值错例复盘、M 形态系数约束和 N 电压乘积对照。两支均未晋级，K 为既有 fit 胜者，保留 T。仅用 fit，既有 K 的 Fold 9 验收已结束，唯一终测已消耗。 |
+| **最新实验复核提交** | `dad2bc3a9dfa9bc36547ec3653d343eba9afdb7e`，与 GitHub 主分支核对一致。独立交接提交只更新本文件。 |
 | **主工作区路径** | `C:\Users\jguo121\Documents\NKW\HL_ECG` |
 | **GitHub 同步（所有接棒代强制执行）** | `origin` = [ryanguo13/HL_ECG](https://github.com/ryanguo13/HL_ECG)，首次推送至 `c1fe6b7`。每次阶段性本地提交后及交接启动前必须立即执行 `git push origin main`，包括独立的 `HANDOFF.md` 提交。核对远端 SHA 与本地 HEAD 一致。严格遵守 `.gitignore`，严禁推送大缓存、原始数据与未封存的 Fold 10 数据。 |
 | **Orca 工作区选择器** | `identity:wt2:local:f09379bf-6c79-4114-8161-73647a596904` |
@@ -15,6 +15,9 @@
 | **Python 解释器** | `C:\Users\jguo121\Documents\MyCAD\.venv\Scripts\python.exe` |
 
 ## 2. 已完成基线与最新提交
+
+- **Gen-7 执行记录。** 起于 `2148d8c`，先做 [J → K 逐块分差、切点和近邻复盘](arena/next/k_review.md) `c1b1359`。[M 注册](arena/next/morphology_preregister.md) `7f8a1b7`，约束求解 `a78ec53`，裁决与回退代码 `2a5d446`，[结果](arena/next/morphology_research.md) `41fa9cb`。另从 K 做[两侧近分电压对照](arena/next/k_voltage.json) `b8ed3cc`，[N 注册](arena/next/voltage_preregister.md) `d2c18d7`，求解 `8d6a241`，登记复核 `385d047`，[裁决](arena/next/voltage_research.md) `dad2bc3`。各阶段提交立即推送并核对远端，每轮均在自己的注册推送后才训练。
+- **Gen-7 验收。** 12 个新方案，60 个外折头。两轮均对五外层、十内层训练集分别求解，复核解、同格原分、零系数、选参、校准与单条 CPU 正反序。使用指定解释器执行 `python -B -m pytest -q -W error` 加全部 `tests/test_next_*.py`，474 项通过，交接时两轮公开结果及近分电压另复验 10 项通过。3 名 gpt-6.3-astra xhigh 原生子代理均已完成，当前运行时无独立 close_agent，已核实无在途任务。未启动 Orca worker。首次监控报告 70.33% 后只做收尾和交接。无 dev 记录、终测记录、终测归档或外部预测访问。仅核对过已公开的 K 验收汇总，未改只读底座和封存。
 
 - **Gen-6 执行记录。** 用户要求继续纯 HL，复盘 MI 与 STTC 取舍，实际验证输出特异的观测约束，先注册推送再训练。起于 `636e22e`。J/K [预注册](arena/next/constraint_preregister.md) `982b6ad`，折外归因与受约束岭头 `a60bc97`，两支过线及 90 个头的复核 `566c21d`，删减和验收代码 `2541c33`，全 fit 重拟合及锁定摘要 `5049ca0`，[唯一一轮限定 dev 验收](arena/next/constraint_research.md) `5581230`。随后仅在 fit 做 L [预注册](arena/next/spatial_preregister.md) `1c71e1b`、实现 `fa2b300`、[配对与裁决](arena/next/spatial_research.md) `95bc85f`。全部逐次推送核对。无终测记录、终测归档或外部预测访问，底座及原封存未改。
 - **Gen-6 验收。** 24 个分组方案共 120 个外折头通过选参、概率、原分、正规方程、硬零约束、单条 CPU 正反序和部署核查。完整 K 与 Kpruned 在 dev 前已锁定全 fit 工件，两者均仅验收一次。两套共享配对重抽样各 1,000 次均有效。开发汇总与两支登记独立核对。交接时复验 `python -B -m pytest -q -W error` 加全部 `tests/test_next_*.py`，359 项通过。3 位原生子代理均为指定模型与档位且已完成。运行时无独立 close_agent，已核实无在途任务。未启动 Orca worker。主对话监控首次报告 70.42% 后只做收尾与交接。
@@ -110,7 +113,28 @@ T 历史条件留一 / dev 为 **0.93520018 / 0.92706029**。下表仅列本轮�
 
 K 相对 T 的 dev 增益 **+0.00069686**，记录配对 95% 区间 [−0.00108561, +0.00241109]，患者整组配对 [−0.00114875, +0.00250675]。K 的 dev Macro-AUPRC 为 0.82115232，0.5 / 调阈 Macro-F1 为 0.74198210 / 0.76377003。开发登记见 [CSV](arena/next/constraint_dev_lineage.csv)及[汇总](arena/next/constraint_dev.json)。T 与 K 的 fit 和 dev 差值必须按各自口径配对。
 
-## 4. Gen-7 立即执行队列
+### 3.3 Gen-7 新增 fit 分组研究
+
+T 历史条件留一和 dev 保持 **0.93520018 / 0.92706029**，K 历史单次 dev **0.92775715**。M、N 均无新增条件留一或 dev。下列分数来自 17,072 条 fit、14,817 名患者的同一套分组外折。各外折原分 AUROC 等权平均，不能作为独立 Tier 3 证明。
+
+| 策略 | 五折 Macro-AUROC | 较 K | 判决 |
+| --- | ---: | ---: | --- |
+| T | 0.93255886 | −0.00175461 | 原策略保留 |
+| K | 0.93431347 | 0 | 既有 fit 胜者 |
+| M | 0.93429442 | −0.00001905 | 五折均低于 K，未过 |
+| Mdrop / Mpruned | 0.93432740 / 0.93406924 | +0.00001393 / −0.00024423 | 直接删列仅两折上升，全部共享受损。均不得改选 |
+| N | 0.93431522 | +0.00000175 | 三折上升，未胜过等宽机制对照 |
+| Nsort / Nshift | 0.93431593 / 0.93432287 | +0.00000246 / +0.00000940 | 仅归因，不得改选 |
+
+## 4. Gen-8 立即执行队列
+
+1. 依 AGENTS.md 完整读四份文件并核实 Git、独立交接提交的父提交、远端、监控和封存清单摘要及领取凭据。用户要求持续推进纯 HL，积极派发 gpt-6.3-astra xhigh 原生子代理。先读[分组规程](arena/next/preregister.md)、[复现手册](arena/next/reproduce.md)、[J/K](arena/next/constraint_preregister.md)、[K 的 fit 复盘](arena/next/k_review.md)、[M](arena/next/morphology_research.md)、[N](arena/next/voltage_research.md)及各自注册。M、N 已完成，不重跑当作新结构。K 的 Fold 9 验收已关闭，绝不执行 constraint_dev run 或 resume、不动检查点、不依其结果调参。禁止重新领取、重测、打开 Fold 10 记录或归档、使用终测结论做开发。不得用神经网络或外部预测。
+2. **先查 fit 共同逆序中仍缺什么信息。** 两轮 HYP 约束或乘积都未挽回 43 条原始新增漏报，且无 STTC 的 HYP 在 J 与 K 仍共错 211,953 对。反向检查原有 Fisher 码的作用。按 `policies/candidates/F1` 的实际源码核实 PCA、GMM 的编码与标准化顺序，分开一阶、二阶残差，检查 HYP、STTC 与 MI 的修复、新增及共同错对。各分区词典不同，不能直接跨折比较相同分量编号。匹配近邻仍应在外折同组内，标准化仅用相应训练分区。J 换 K 后原 T 的惩罚改变，多个块的拟合系数一起变化，不能将分解当成删列因果证据。
+3. **用证据选一项真正改变表示的假设，以下尚未注册。** 可以检查现有 Fisher 汇聚是否把相似局部波形在不同心动时相、相邻拍或不同导联分布的差异抹平。先读历史 U 和 U_block 的失败，避免照搬分时相码。例子是对同一记录的局部描述量，比较可复现的拍间共同部分与偏离该部分的残差，用保边际的错拍配对、去残差和同规模非同步对照区分拍间对应的价值。另一方向是区分原 Fisher 码、形态及 Hloop 的共享成分和各自独有的残差，必须有训练分区内的实质约束与等规模错位验证。不要只调整 λ、再换电压乘积或改选旧对照。根据 fit 复盘可换更有依据的检验。
+4. 按原规程先单独提交、推送注册并核实远端，再对 15 个分区重新求解。完整 T、K 均作参照。坚持对 T 五折宏增益 ≥0.0010、至少四折为正、各类均差 ≥−0.0020、MI 和 STTC 整体与两个困难组都改善，事先锁定相对 K 的进步和机制条件。用一个原始波形到一个五输出矩阵，不拼 OOF，不用真实伴随标签门控。过线与否均要复核配对修复、回退、部署和删减，严格限制 dev。不得宣称已拿到新的独立 Tier 3 成绩。阶段提交立即推送，70%–80% 按协议交接。
+5. 只读 fit 的 `results/cache/next_hl/` 中原始波形、分组、分区词典、分片、网格与外折结果。用 `constraint.audited_inputs(False)`、`constraint.published()`、`morphology.locked()`、`voltage.locked()` 等核对。禁用全 fit 的词典、全 fit 重拟合工件或开发缓存作外折输入。M、N 的逐条变化和全格审计留在私有目录。[M 登记](arena/next/morphology_lineage.csv)和 [N 登记](arena/next/voltage_lineage.csv)可单凭公开汇总重建，CPU 耗时不能跨批次简单比较。
+
+### Gen-7 已执行的历史队列
 
 1. 遵守 AGENTS.md 顺序完整读四份指定文件，核实独立交接提交父提交、远端 main、监控、封存清单 SHA 和领取凭据。继续用户要求的纯 HL 研究，积极派发 gpt-6.3-astra xhigh 原生子代理。先读[分组规程](arena/next/preregister.md)、[复现步骤](arena/next/reproduce.md)、[J/K](arena/next/constraint_research.md)和[L](arena/next/spatial_research.md)及各自预注册。不得读取 Fold 10、终测归档或外部预测，不用终测结果开发。
 2. **K 与删减的 Fold 9 验收已结束。** 不运行 `constraint_dev run` 或 `resume`，不删改检查点或对 Kall、L 补测。禁止依据这次 dev 调参、扩网格或更换胜者。用 `scripts.next_hl.constraint_release` 只核对公开汇总。分组登记为 [J/K](arena/next/constraint_lineage.csv)及[L](arena/next/spatial_lineage.csv)。历史 `arena/lineage.csv` 的 fit 条件留一及整集 P95 和本轮口径不同。本轮开发登记单列。
@@ -154,6 +178,9 @@ K 相对 T 的 dev 增益 **+0.00069686**，记录配对 95% 区间 [−0.001085
 
 ## 5. 关键发现与已淘汰假设（随代数累加）
 
+- Gen-7 的 J → K 在无 STTC 的 HYP 净修复 8,456 对，其中 564 条共同漏报贡献 +9,270 对。新增 43 条漏报、找回 11 条。两种依次替换方法平均，原分变化令漏报 +59.5，标定切点下移抵消 27.5。43 条新漏报的原分均降 0.09247，其中 272 个源形态量为 −0.09052，Fisher 为 −0.04806，奇偶响应各自部分抵消。仅 MI 原分无变化，伴 MI 的 STTC 净修复 1,116 对，伴 CD 的 HYP 净修复 228 对。
+- M 在 HYP 对相关最高半数的源形态和奇响应强制共享系数，未胜 K 或直接删奇响应的 Mdrop。Mpruned 全部共享后相对 M 在无 STTC 的 HYP 净新增 4,678 对逆序，部署包未缩小。N 将两种电压分别乘侧壁劳损，未胜 Nshift，HYP 整体不及 Nsort 和 NC。M、N 均保留 K 在该组原有修复的 99% 以上，但都没有找回 43 条新增漏报。各臂全选五折 (10,10)，同格与内选不是两次独立验证。
+
 - Gen-6 复盘发现 Irel 相对 Hloop 在仅 MI 组净新增 13,544 对逆序，13,505 对来自同步换参的四折。J 仅对 STTC 与 HYP 开放 r 和 qr。K 还只在这两类将原 T 惩罚乘 10。K 相对 T 在仅 MI 和伴 MI 的 STTC 净修复 5,944 与 2,357 对，无 STTC 的 HYP 则在严格 0.5 下多 31 次漏报。J 比 Jall 的优势在固定 (10,10) 后反向，Kall 也高于 K。支持按输出区分惩罚，未证明硬约束本身更优。K 未满足预设 dev ≥0.930 且配对区间下界 >0。
 - Gen-6 继续。Lboth 合并相邻胸导 r 和 qr 后比等宽远对照 Lfar 高 0.00008286，比 K 低 0.00003451，保留 K 在伴 MI 的 STTC 上相对 T 修复的 92.87%。折内最大体积只节省 960 字节。三个不开放输出在相同网格下最大原分差低于 2.7×10⁻¹⁵。不要将固定格子和内选一致误读成独立复验。
 
@@ -186,4 +213,5 @@ K 相对 T 的 dev 增益 **+0.00069686**，记录配对 95% 区间 [−0.001085
 | `Gen-4`（Codex `gpt-6.3-astra` `xhigh`） | Done | `df4ea34` → `9021caf` | 两批分组验证、22 项登记、配对错误与部署复核，追加 C 八格拆解。125 项测试通过。保留 T，未访问 dev 或重开 Fold 10。 | 70.04% 触发 HANDOFF_NOW |
 | `Gen-5`（Codex `gpt-6.3-astra` `xhigh`） | Done | `8e5b2ed` → `c1e7e10` | G、H、I 三轮 22 个版本、110 个外折模型、233 项测试。未访问 dev 或重开终测。 | 70.30% 触发 HANDOFF_NOW |
 | `Gen-6`（Codex `gpt-6.3-astra` `xhigh`） | Done | `636e22e` → `95bc85f` | J/K、删减、一次限定 Fold 9 验收与胸导合并 L，120 个外折头，359 项测试。保留 T，未重开终测。 | 70.42% 触发 HANDOFF_NOW |
-| `Gen-7`（Codex `gpt-6.3-astra` `xhigh`） | Active | 起于 Gen-6 独立交接提交 | 用 fit 拆解 K 的原有特征收缩与错例，继续验证纯 HL 结构。 | 待检查 |
+| `Gen-7`（Codex `gpt-6.3-astra` `xhigh`） | Done | `2148d8c` → `dad2bc3` | K 折内旧列和阈值复盘、M 与 N 两轮共 60 个外折头。474 项测试通过。保留 T，无新增 dev 或终测。 | 70.33% 触发 HANDOFF_NOW |
+| `Gen-8`（Codex `gpt-6.3-astra` `xhigh`） | Active | 起于 Gen-7 独立交接提交 | 仅用 fit 追查共错与 Fisher 表示，预注册后检验纯 HL 新结构。 | 待检查 |
