@@ -1,0 +1,67 @@
+# HL_ECG 跨对话接力状态单（`HANDOFF.md`）
+
+## 1. 当前接力元数据
+
+| 字段 | 当前值 |
+| :--- | :--- |
+| **当前活跃代数（Active Gen）** | `Gen-1`（由 Phase 0 规划会话首次派发） |
+| **主工作区路径** | `C:\Users\jguo121\Documents\NKW\HL_ECG` |
+| **Orca 工作区选择器** | `identity:wt2:local:f09379bf-6c79-4114-8161-73647a596904` |
+| **模型与推理档位契约** | `codex` / `gpt-6.3-astra` / `xhigh`（主对话、原生 subagent 与 Orca worker 一致） |
+| **上下文窗口交接区间** | `70.0% – 80.0%`（由 `scripts/check_context_window.py` 实时判定） |
+| **Fold 10 测试集封存状态** | **`LOCKED`（未触碰 — 严禁在 Phase 5 `freeze.md` + `seal.sha256` 完成前读取）** |
+| **Python 解释器** | `C:\Users\jguo121\Documents\MyCAD\.venv\Scripts\python.exe` |
+
+## 2. 已完成基线与最新提交
+
+- **Phase 0（已完成，root commit `ab9146f`）**：
+  - 完成项目规划书 `PLAN.md`、项目概览 `README.md`、`.gitignore`、`.gitattributes` 并初始化 `main` 分支。
+  - 已核验本地 PTB-XL 数据集路径与 `MyCAD` 零泄漏 Fold 10 神经网络基准（`RF_PSF 0.8849` / `Opt 24-Lead 0.8662` / `CardiacCRT 0.9156` / `Euclidean_SSM 0.9268` / `CRT 0.9281` / `TimesNetOpt A4b 12-Lead 0.9283` / `36-Lead 0.9287` / `Hybrid 0.9308`）。
+- **接力与子代理治理设施（已完成，见当前 `HEAD` 提交）**：
+  - `AGENTS.md`：单主对话不变量、`gpt-6.3-astra` `xhigh` subagent 策略、70%–80% 自动交接六步法与 HL 红线。
+  - `scripts/check_context_window.py`：零依赖 Codex 实时上下文占用检测脚本（已用真实 `rollout-*.jsonl` 校验通过）。
+  - `skills/explore-ecg-policy/SKILL.md`：面向 ECG 的 HL 错例诊断、预注册、假设审计与剪枝指南。
+  - `HANDOFF.md`：本接力文件。
+
+## 3. 当前已验证成绩（`fit` LOOCV / `dev` Fold 9 / `test` Fold 10）
+
+| 策略 | 状态 | `fit` LOOCV Macro-AUROC | `dev` (Fold 9) Macro-AUROC | `test` (Fold 10) Macro-AUROC | 部署体积 | 备注 |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| *(尚无实验策略)* | Pending Phase 2 | — | — | `LOCKED` | — | 由 `Gen-1` 从 Phase 1 起推进 |
+
+## 4. `Gen-1` 立即执行队列（Phase 1 → Phase 5）
+
+请 `Gen-1` 积极派发 `gpt-6.3-astra`（`xhigh`）原生 subagent 并行实现互不冲突的模块；每完成一个阶段并提交 Git 后立即运行 `scripts/check_context_window.py`。
+
+1. **Phase 1：不可变评测底座与零泄漏数据桥接**
+   - `pyproject.toml` + `harness/data_vault.py`：只读对接 `D:\dataset\ptbxl_preprocessed_mycad\ptbxl_keypoints.h5` 与 PTB-XL v1.0.3 CSV；严格校验 `ptbxl_strat_fold` 样本数 **`17,072 / 2,146 / 2,155`** 与零患者重叠；Track A 仅暴露 `(12, 5000)` 波形，**屏蔽外部关键点**；实现 `seal.sha256` 密码学封存锁，未封存前硬拒绝读取 Fold 10。
+   - `harness/metrics.py`：与 `C:\Users\jguo121\Documents\MyCAD\utils\metrics.py` 逐位对齐（`compute_threshold_free_metrics`、`tune_thresholds_f1`、`compute_thresholded_metrics`、`evaluate_multilabel_predictions` 及 1,000 次配对 Bootstrap `boot_seed=2026`）。
+   - `policies/interface.py` + `harness/audit_rules.py` + `harness/evaluate_policy.py`：统一契约 `fit -> artifact` / `predict_proba(x_12x5000) -> (5,)`；AST + 运行时拦截 `torch.nn` 可学习层、`autograd`、`GBDT/XGBoost/LightGBM`、外部网络/LLM 调用与元数据路径访问；统计推理代码 + 参数文件总字节数及 CPU 单条 ECG P95 延迟。
+   - `tests/`：编写并跑通全套 `pytest` 单元测试，提交 `main`，然后检查上下文窗口。
+
+2. **Phase 2：种子策略 `policies/seed_v0/` 与 `dev`（Fold 9）错例谱系**
+   - 实现极简闭式起点（纯代码导联质量门控 + 基础频域/统计特征 + Woodbury/Cholesky 闭式岭回归 + `fit` 帽子矩阵 LOOCV 单调概率标定）。
+   - 评测 `dev`（Fold 9），在 `arena/` 生成首轮混淆矩阵与典型漏报/误报诊断账本（区分“观察量缺失” vs. “判别器混淆”），提交并检查上下文窗口。
+
+3. **Phase 3：预注册 `arena/ideas.md` 与五大异构策略族 `F1–F5`**
+   - 跑分前先提交 `arena/ideas.md`，派发并行 subagent 在各自独立目录实现 `F1 (HL-FV-12Lead)`、`F2 (HL-BeatSync)`、`F3 (HL-CardioRules)`、`F4 (HL-WaveletSPD)`、`F5 (HL-DiffDx)`。
+   - 在相同 `fit -> dev` 口径下配对比较“改对 / 改错”，执行至少一次打破全局均值线性假设的实验，冲击 **Tier 1 (`> 0.890`) → Tier 2 (`> 0.916`)**。
+
+4. **Phase 4：两轮四选一进化锦标赛与体积帕累托压缩**
+   - 以 Phase 3 胜出策略为起点，运行两轮 `4-way`（`W/X/Y/Z` → `R/S/T/U`）演化锦标赛（优先用 Orca child-worktree worker 或隔离目录 subagent），每轮晋级后执行冗余规则剪枝，维护 `arena/lineage.csv`。
+   - 产出三个单策略体积档位：`Micro (< 16 KB)`、`Compact (< 2 MB)`、`Full (< 64 MB)`，力争在 `dev` 上逼近 **Tier 3 (`0.925–0.930+`)**。
+
+5. **Phase 5：定稿封存、Fold 10 单次终测与 Track B 跨范式协同**
+   - 定稿写入 `policies/selected/freeze.md` 与 `seal.sha256`；解锁 Fold 10 执行单次终测，并与 `MyCAD` 全部神经网络基线做 1,000 次配对 Bootstrap。
+   - 开展 Track B（`24-Mask beat_aligned HL` 与 `HL + TimesNetOpt` 晚概率融合检验）及综合报告。
+
+## 5. 关键发现与已淘汰假设（随代数累加）
+
+- *(待 `Gen-1` 及后续代数记录)*
+
+## 6. 接力谱系日志（Relay Lineage）
+
+| 代数 | 状态 | 起止提交 | 关键产出 / 交接原因 | 交接时上下文占用 |
+| :--- | :--- | :--- | :--- | :---: |
+| `Gen-0`（Antigravity 规划会话） | Done | `ab9146f` → Relay Bootstrap Commit | 完成 `PLAN.md`、Git 初始化及 Codex 接力/监控设施，派发 `Gen-1` | N/A |
+| `Gen-1`（Codex `gpt-6.3-astra` `xhigh`） | Active | 起于 Relay Bootstrap Commit | 待启动 Phase 1 | `< 70%` |
