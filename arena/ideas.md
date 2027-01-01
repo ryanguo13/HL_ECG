@@ -1,6 +1,6 @@
 # Track A 首轮预注册
 
-后续登记单独保留时间顺序。见[患者分组验证](next/preregister.md)、[C 时序与空间八格](next/c_preregister.md)、[G 同拍先后次序](next/order_preregister.md)及 [H 相位与转向](next/trajectory_preregister.md)。
+后续登记单独保留时间顺序。见[患者分组验证](next/preregister.md)、[C 时序与空间八格](next/c_preregister.md)、[G 同拍先后次序](next/order_preregister.md)、[H 相位与转向](next/trajectory_preregister.md)及 [I 复极与主波关系](next/repolarization_preregister.md)。
 
 本记录写于首次真实策略跑分之前，评测底座版本为 `a4102e3`。以下场景是可检验的预测，尚未从错例中观察到。后续依据实际错例修订的条目须另记 Git 提交和决策依据。
 
