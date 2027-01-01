@@ -11,6 +11,27 @@ from scripts import round_replay as rr
 from scripts.family_summary import Run
 
 
+def test_parent_neighbors_do_not_replace_program_ledger(tmp_path, monkeypatch):
+    parent = tmp_path / "arena" / "Y"
+    parent.mkdir(parents=True)
+    prior = parent / "program_ledger.json"
+    prior.write_text("existing", encoding="utf-8")
+    report = {"weights_sha256": "w", "inference_sha256": "i"}
+    run = Run(report, None, None, np.ones(5))
+    monkeypatch.setattr(rr, "ROOT", tmp_path)
+    monkeypatch.setattr(rr, "checked_run", lambda root, name: run)
+    record = {**report, "thresholds": [0.] * 5}
+    monkeypatch.setattr(rr.diag, "build_ledger", lambda name: record)
+    with pytest.raises(ValueError, match="changed"):
+        rr.neighbors("Y")
+    record["thresholds"] = [1.] * 5
+    path = rr.neighbors("Y")
+    assert path.name == "neighbors.json" and json.loads(path.read_text()) == record
+    assert prior.read_text() == "existing"
+    with pytest.raises(FileExistsError):
+        rr.neighbors("Y")
+
+
 SOURCE = """
 import numpy as np
 FEATURE_NAMES = {names!r}

@@ -193,6 +193,25 @@ def replay(parent, ledger, children, *, vault=None):
     return list(targets.values())
 
 
+def neighbors(parent):
+    """Mine a new champion's errors without replacing its existing replay ledger."""
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", parent):
+        raise ValueError("Expected a registered parent")
+    path = ROOT / "arena" / parent / "neighbors.json"
+    if path.exists():
+        raise FileExistsError(path)
+    registered = checked_run(ROOT, parent)
+    ledger = diag.build_ledger(parent)
+    if (ledger["weights_sha256"] != registered.report["weights_sha256"]
+            or ledger["inference_sha256"] != registered.report["inference_sha256"]
+            or not np.array_equal(ledger["thresholds"], registered.thresholds)):
+        raise ValueError("Parent changed during diagnostics")
+    data = json.dumps(ledger, indent=2, ensure_ascii=False, allow_nan=False)
+    with path.open("x", encoding="utf-8", newline="\n") as fp:
+        fp.write(data + "\n")
+    return path
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("parent")
