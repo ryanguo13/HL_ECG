@@ -1,0 +1,1 @@
+{"arms":8,"held_out_records":17072,"outer_heads":40,"prediction_hashes_match":true,"selection_and_calibration_match":true,"exact_zeros":true,"max_abs_error":{"ridge":7.660649892216043e-12,"mean":1.1102230246251565e-16,"scores":2.9976021664879227e-15,"probability":0.0},"all_grid_max_abs_error":{"Vfull_vs_Pwhole":2.4424906541753444e-13},"training_partitions_checked":15}
