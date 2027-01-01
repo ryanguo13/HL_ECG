@@ -176,6 +176,10 @@ def reference_pairs(
         b3 = _summarize(test_y, mixed_test, mixed_thr, indices)
         result["track_b3"] = {
             "weights": {"hl": 0.5, OPT12: 0.5}, "b3": b3[0],
+            "dev_thresholds": dict(zip(_CLASSES, mixed_thr.tolist(), strict=True)),
             "b3_minus_opt_fold10_12": _difference(b3, refs[OPT12]),
+            "b3_minus_hl": _difference(b3, hl),
         }
+        if HYBRID in refs:
+            result["track_b3"]["b3_minus_hybrid"] = _difference(b3, refs[HYBRID])
     return _json_safe(result)

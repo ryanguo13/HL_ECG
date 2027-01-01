@@ -75,10 +75,32 @@ def test_shared_draws_exact_pairing_and_separate_equal_weight_b3(monkeypatch):
     assert a["hl"] == expected["model_a"]
     assert a["references"][OPT12] == expected["model_b"]
     assert result["track_b3"]["b3"] == b3["model_a"]
+    assert result["track_b3"]["dev_thresholds"] == dict(zip(metrics.SUPERCLASS_NAMES, b3_t))
+    monkeypatch.setattr(metrics, "compute_bootstrap_draws", original)
+    mixed = .5 * (p + test12)
+    vs_hl = metrics.paired_bootstrap(y, mixed, p, b3_t, t, n_bootstrap=4)
+
+    def hybrid(part):
+        return sum(ref[k + "__y_" + part + "_prob"].astype(float) * w
+                   for k, w in zip((OPT36, OPT12, OPT24), (.02, .48, .5)))
+
+    ht = metrics.tune_thresholds_f1(args["dev_y"], hybrid("val"))
+    vs_hybrid = metrics.paired_bootstrap(y, mixed, hybrid("test"), b3_t, ht, n_bootstrap=4)
     for field in ("metrics", "n_valid_pairs"):
         assert a["hl_minus_reference"][OPT12][field] == expected[field]
         assert result["track_b3"]["b3_minus_opt_fold10_12"][field] == b3[field]
+        assert result["track_b3"]["b3_minus_hl"][field] == vs_hl[field]
+        assert result["track_b3"]["b3_minus_hybrid"][field] == vs_hybrid[field]
     json.dumps(result, allow_nan=False)
+
+
+def test_b3_still_compares_with_both_components_without_hybrid():
+    args = _inputs()
+    del args["hybrid_weights"]
+    result = reference_pairs(**args, include_b3=True)
+    assert HYBRID in result["track_a"]["unavailable"]
+    assert "b3_minus_hybrid" not in result["track_b3"]
+    assert {"b3_minus_opt_fold10_12", "b3_minus_hl"} <= result["track_b3"].keys()
 
 
 @pytest.mark.parametrize("part", ["val", "test"])
