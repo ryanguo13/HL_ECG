@@ -177,3 +177,26 @@ def test_public_fold_aggregation_and_matching():
             assert max(row["gaps"]) <= .05*row["n"]
             for k in out["matches"]["fields"]:
                 assert all(0 <= x <= row["n"] for x in row[k][-2:])
+
+
+def test_report_angles_repeatability_and_strata():
+    out = _public()
+    doc = (ROOT / "arena/next/al_beats.md").read_text(encoding="utf-8")
+    for side, data in out["blocks"].items():
+        v = data["eligible"]
+        angles = [f"{v[k][1]:.3f}" for k in ("base_angle", "angle", "delta_angle", "flip_angle")]
+        assert f"| {side} | " + " | ".join(angles) + " |" in doc
+        for split, name in (("odd", "奇偶"), ("half", "前后")):
+            repeat = [f"{v[split+'_'+k][1]:.4f}".lstrip("0") for k in
+                      ("same", "aligned", "change", "other", "flip")]
+            assert f"| {side} {name} | " + " | ".join(repeat) + " |" in doc
+    for name in ("Q_amp_0", "Q_amp_3", "drift_0", "drift_3", "bpm_0", "bpm_3", "short", "repeat_1", "top_1"):
+        parts = []
+        for side in "QR":
+            row = out["blocks"][side][name.replace("Q_", side+"_")]
+            parts.append(f"{row['edge_rate'][1]*100:.2f} / {row['reduction'][1]*100:.2f}")
+        assert " | ".join(parts) in doc
+    for group in out["matches"]["groups"].values():
+        n = sum(v["n"] for v in group)
+        parts = [f"{sum(v[k][3] for v in group)/n:.2%}" for k in ("odd_reg_across", "reg_same")]
+        assert " | ".join(parts) in doc
