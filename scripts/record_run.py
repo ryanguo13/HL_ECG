@@ -67,8 +67,12 @@ def verify(run: Path, policy: Path) -> dict:
         report["fit_loo"] = compute_threshold_free_metrics(target, scores)
         report["fit_selection"] = {
             name: data[name].tolist()
-            for name in ("lambdas", "losses", "best_lambda") if name in data
+            for name in ("lambdas", "losses", "best_lambda", "review_lambda") if name in data
         }
+        if policy.name in {"F1", "F1_pruned"}:
+            report["fit_loo_scope"] = "Ridge LOOCV conditional on the fixed fit-only PCA/GMM dictionary"
+        if "review_lambda" in data:
+            report["fit_loo_scope"] = "Nested leave-one-record-out with fixed ridge penalties"
     report["label_order_sha256"] = {"fit": fit_digest, "dev": dev_digest}
     report["dev_probability_sha256"] = sha256(p.astype("<f8").tobytes()).hexdigest()
     return report

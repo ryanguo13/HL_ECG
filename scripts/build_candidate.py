@@ -13,6 +13,7 @@ SWITCHES = {
     "F3": "INCLUDE_REDUNDANT_VOLTAGES",
     "F4": "INCLUDE_SECOND_ORDER",
 }
+FAMILIES = ("F1", "F2", "F3", "F4", "F5")
 
 _JOIN = """
 
@@ -36,6 +37,15 @@ def _once(source, old, new):
 
 def sources(name: str, prune: bool = False, *, root=ROOT) -> tuple[bytes, bytes]:
     """Compose once, with every deployed line included in the audited source."""
+    if name in ("F1", "F5"):
+        if name == "F1":
+            from policies.candidates.F1.builder import sources as assemble
+        else:
+            from policies.candidates.F5.builder import sources as assemble
+        inference, training = assemble(prune=prune)
+        audit_source(inference, "inference.py")
+        audit_source(training, "training.py")
+        return inference, training
     if name not in SWITCHES:
         raise ValueError(f"Unknown extension {name!r}")
     seed = root / "policies/seed_v0"
@@ -67,7 +77,7 @@ def build(name, prune=False, *, root=ROOT):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("family", choices=sorted(SWITCHES))
+    parser.add_argument("family", choices=FAMILIES)
     parser.add_argument("--prune", action="store_true")
     args = parser.parse_args()
     print(build(args.family, args.prune))
