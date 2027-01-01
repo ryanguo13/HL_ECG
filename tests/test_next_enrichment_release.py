@@ -16,6 +16,19 @@ def test_enrichment_release_is_reproducible():
     assert [row["arm"] for row in rows if row["gate"] != "not_eligible"] == ["V"]
 
 
+def test_report_rounds_each_metric_from_source():
+    data = ledger._read("grouped_enrichment")
+    rates = ledger._read("enrichment_cases")["mi_norm_rate"]
+    text = (ledger.PUBLIC / "enrichment_research.md").read_text(encoding="utf-8")
+    for k in ("P", *ledger.NAMES):
+        summary = data["summary"][k]
+        mi = sum(r["classes"]["MI"]["auroc"] for r in data["folds"][k]) / 5
+        group = summary["groups"]
+        values = [f"{summary['auroc']:.8f}", f"{mi:.8f}", f"{rates[k]:.5%}",
+                  f"{group['MI_only']['rate']:.5%}", f"{group['STTC_MI']['rate']:.5%}"]
+        assert " | ".join(values) in text
+
+
 @pytest.mark.parametrize("failure", ["support", "missing", "zero", "max"])
 def test_observation_guards(failure):
     report = ledger._read("enrichment_verify")
