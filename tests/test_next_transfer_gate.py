@@ -76,10 +76,11 @@ def test_group_equality_and_empty_support(group, ref, equality):
     assert not ag.gate(data, cases)["pass_fit"]
 
 
+@pytest.mark.parametrize("group", ("STTC_MI", "HYP_no_STTC", "MI_only", "MI_norm"))
 @pytest.mark.parametrize("side", ("positive", "negative"))
-def test_empty_fold_cannot_hide_behind_a_finite_mean(side):
+def test_empty_fold_cannot_hide_behind_a_finite_mean(group, side):
     data, cases = example()
-    part = cases["groups"]["STTC_MI"]["folds"][3]
+    part = cases["groups"][group]["folds"][3]
     part[side] = part["pairs"] = 0
     decision = ag.gate(data, cases)
     assert not decision["pass_fit"] and not decision["checks"]["support"]
@@ -139,3 +140,35 @@ def test_closed_classes_only_compared_at_same_grid_and_off_reproduces_ac(monkeyp
     data["folds"]["AGoff"][2]["classes"]["STTC"] += .001
     with pytest.raises(ValueError, match="AGoff"):
         ag._check(data)
+
+
+def test_energy_control_is_required_on_sttc_mi_and_lead_turn_is_not():
+    data, cases = example()
+    rates = cases["groups"]["STTC_MI"]["mean_rate"]
+    rates["AGturn"] = .001
+    assert ag.gate(data, cases)["pass_fit"]
+    rates["AGiso"] = rates["AG"]
+    decision = ag.gate(data, cases)
+    assert not decision["pass_fit"]
+    assert [k for k, value in decision["checks"].items() if not value] == ["sttc_mi_AGiso"]
+
+
+def test_all_stage_entrypoints_use_only_transfer_arms_and_outputs(monkeypatch):
+    from scripts.next_hl import transfer_design as design, transfer_fit as fit
+
+    calls = []
+    monkeypatch.setattr(fit, "run", lambda replay=False: calls.append(("run", replay)))
+    monkeypatch.setattr(ag, "score", lambda: calls.append("score"))
+    monkeypatch.setattr(ag, "locked", lambda: calls.append("lock"))
+    monkeypatch.setattr(ag, "publish", lambda name, data: calls.append(name))
+    monkeypatch.setattr(design, "source", lambda name: name.encode())
+    monkeypatch.setattr(ag.deploy, "_audit", lambda phase, sources: calls.append((phase, tuple(sources))))
+    for stage in ("fit", "score", "replay", "deploy"):
+        ag.main(stage)
+    assert calls == [("run", False), "score", "lock", ("run", True), "transfer_replay",
+                     "lock", ("transfer", ag.NAMES), "deploy_transfer"]
+    with pytest.raises(ValueError, match="Unknown AG stage"):
+        ag.main("dev")
+    monkeypatch.setattr(design, "NAMES", ag.NAMES[::-1])
+    with pytest.raises(ValueError, match="arm order"):
+        ag.main("fit")
