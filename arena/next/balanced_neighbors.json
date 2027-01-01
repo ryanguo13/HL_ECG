@@ -1,0 +1,384 @@
+{
+  "models": [
+    "T",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "selection": "Fit only. All models p <= 0.5 on a true positive. Original anchors reuse the median T margin in each group and fold, checked against neighbors.json.",
+  "distance": "T-correct positives and negatives in the same group and outer fold. RMS over T columns divided by outer training population std, excluding constants.",
+  "sampling": "Uniform subsets without replacement, min(TP, TN) from each pool per fold. Exact combination counts. Strictly closer excludes equal RMS distances.",
+  "aggregation": "Each group-label miss has equal weight. Records can occur in multiple groups. Fold rows cover all shared misses. No individual matched rows are published.",
+  "overall": {
+    "original_anchors": {
+      "events": 20,
+      "full_closer_tn": 18,
+      "full_ties": 0,
+      "balanced_expected_closer_tn": 13.886992010874529,
+      "balanced_p_closer_tn": 0.6943496005437264,
+      "balanced_p_tie": 0.0,
+      "balanced_p_closer_tp": 0.3056503994562736
+    },
+    "all_shared_fn": {
+      "events": 1727,
+      "full_closer_tn": 1455,
+      "full_ties": 0,
+      "balanced_expected_closer_tn": 1181.6845083794103,
+      "balanced_p_closer_tn": 0.6842411745103708,
+      "balanced_p_tie": 0.0,
+      "balanced_p_closer_tp": 0.31575882548962925
+    }
+  },
+  "groups": {
+    "HYP_CD": {
+      "original_anchors": {
+        "events": 5,
+        "full_closer_tn": 5,
+        "full_ties": 0,
+        "balanced_expected_closer_tn": 3.943224196486165,
+        "balanced_p_closer_tn": 0.788644839297233,
+        "balanced_p_tie": 0.0,
+        "balanced_p_closer_tp": 0.211355160702767
+      },
+      "all_shared_fn": {
+        "events": 313,
+        "full_closer_tn": 296,
+        "full_ties": 0,
+        "balanced_expected_closer_tn": 229.4817140133046,
+        "balanced_p_closer_tn": 0.73316841537797,
+        "balanced_p_tie": 0.0,
+        "balanced_p_closer_tp": 0.26683158462203
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "t_tp": 41,
+          "t_tn": 613,
+          "draw_each": 41,
+          "events": 61,
+          "full_closer_tn": 56,
+          "full_ties": 0,
+          "balanced_expected_closer_tn": 38.89351837306109,
+          "balanced_p_closer_tn": 0.6375986618534605,
+          "balanced_p_tie": 0.0,
+          "balanced_p_closer_tp": 0.3624013381465395
+        },
+        {
+          "fold": 1,
+          "t_tp": 62,
+          "t_tn": 586,
+          "draw_each": 62,
+          "events": 76,
+          "full_closer_tn": 71,
+          "full_ties": 0,
+          "balanced_expected_closer_tn": 55.01803654764741,
+          "balanced_p_closer_tn": 0.7239215335216764,
+          "balanced_p_tie": 0.0,
+          "balanced_p_closer_tp": 0.2760784664783235
+        },
+        {
+          "fold": 2,
+          "t_tp": 53,
+          "t_tn": 667,
+          "draw_each": 53,
+          "events": 57,
+          "full_closer_tn": 56,
+          "full_ties": 0,
+          "balanced_expected_closer_tn": 46.88394952929262,
+          "balanced_p_closer_tn": 0.822525430338467,
+          "balanced_p_tie": 0.0,
+          "balanced_p_closer_tp": 0.1774745696615329
+        },
+        {
+          "fold": 3,
+          "t_tp": 53,
+          "t_tn": 633,
+          "draw_each": 53,
+          "events": 61,
+          "full_closer_tn": 58,
+          "full_ties": 0,
+          "balanced_expected_closer_tn": 42.04645909826265,
+          "balanced_p_closer_tn": 0.6892862147256172,
+          "balanced_p_tie": 0.0,
+          "balanced_p_closer_tp": 0.31071378527438276
+        },
+        {
+          "fold": 4,
+          "t_tp": 68,
+          "t_tn": 616,
+          "draw_each": 68,
+          "events": 58,
+          "full_closer_tn": 55,
+          "full_ties": 0,
+          "balanced_expected_closer_tn": 46.639750465040834,
+          "balanced_p_closer_tn": 0.8041336287076006,
+          "balanced_p_tie": 0.0,
+          "balanced_p_closer_tp": 0.19586637129239942
+        }
+      ]
+    },
+    "STTC_MI": {
+      "original_anchors": {
+        "events": 5,
+        "full_closer_tn": 5,
+        "full_ties": 0,
+        "balanced_expected_closer_tn": 3.8287990108873693,
+        "balanced_p_closer_tn": 0.7657598021774739,
+        "balanced_p_tie": 0.0,
+        "balanced_p_closer_tp": 0.2342401978225262
+      },
+      "all_shared_fn": {
+        "events": 258,
+        "full_closer_tn": 203,
+        "full_ties": 0,
+        "balanced_expected_closer_tn": 152.71828984571283,
+        "balanced_p_closer_tn": 0.591931355991135,
+        "balanced_p_tie": 0.0,
+        "balanced_p_closer_tp": 0.40806864400886506
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "t_tp": 121,
+          "t_tn": 584,
+          "draw_each": 121,
+          "events": 59,
+          "full_closer_tn": 46,
+          "full_ties": 0,
+          "balanced_expected_closer_tn": 32.43630679569001,
+          "balanced_p_closer_tn": 0.5497679117913561,
+          "balanced_p_tie": 0.0,
+          "balanced_p_closer_tp": 0.4502320882086439
+        },
+        {
+          "fold": 1,
+          "t_tp": 155,
+          "t_tn": 574,
+          "draw_each": 155,
+          "events": 52,
+          "full_closer_tn": 42,
+          "full_ties": 0,
+          "balanced_expected_closer_tn": 35.00138280594748,
+          "balanced_p_closer_tn": 0.67310351549899,
+          "balanced_p_tie": 0.0,
+          "balanced_p_closer_tp": 0.3268964845010101
+        },
+        {
+          "fold": 2,
+          "t_tp": 169,
+          "t_tn": 487,
+          "draw_each": 169,
+          "events": 56,
+          "full_closer_tn": 41,
+          "full_ties": 0,
+          "balanced_expected_closer_tn": 31.539594797631068,
+          "balanced_p_closer_tn": 0.5632070499576977,
+          "balanced_p_tie": 0.0,
+          "balanced_p_closer_tp": 0.43679295004230234
+        },
+        {
+          "fold": 3,
+          "t_tp": 145,
+          "t_tn": 538,
+          "draw_each": 145,
+          "events": 44,
+          "full_closer_tn": 31,
+          "full_ties": 0,
+          "balanced_expected_closer_tn": 20.517933742672696,
+          "balanced_p_closer_tn": 0.466316675969834,
+          "balanced_p_tie": 0.0,
+          "balanced_p_closer_tp": 0.533683324030166
+        },
+        {
+          "fold": 4,
+          "t_tp": 150,
+          "t_tn": 543,
+          "draw_each": 150,
+          "events": 47,
+          "full_closer_tn": 43,
+          "full_ties": 0,
+          "balanced_expected_closer_tn": 33.22307170377157,
+          "balanced_p_closer_tn": 0.7068738660376931,
+          "balanced_p_tie": 0.0,
+          "balanced_p_closer_tp": 0.2931261339623069
+        }
+      ]
+    },
+    "MI_only": {
+      "original_anchors": {
+        "events": 5,
+        "full_closer_tn": 4,
+        "full_ties": 0,
+        "balanced_expected_closer_tn": 2.858217553207215,
+        "balanced_p_closer_tn": 0.571643510641443,
+        "balanced_p_tie": 0.0,
+        "balanced_p_closer_tp": 0.428356489358557
+      },
+      "all_shared_fn": {
+        "events": 523,
+        "full_closer_tn": 388,
+        "full_ties": 0,
+        "balanced_expected_closer_tn": 290.13101263293015,
+        "balanced_p_closer_tn": 0.5547438100056026,
+        "balanced_p_tie": 0.0,
+        "balanced_p_closer_tp": 0.4452561899943974
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "t_tp": 312,
+          "t_tn": 889,
+          "draw_each": 312,
+          "events": 105,
+          "full_closer_tn": 81,
+          "full_ties": 0,
+          "balanced_expected_closer_tn": 65.73775486551763,
+          "balanced_p_closer_tn": 0.6260738558620726,
+          "balanced_p_tie": 0.0,
+          "balanced_p_closer_tp": 0.3739261441379274
+        },
+        {
+          "fold": 1,
+          "t_tp": 305,
+          "t_tn": 901,
+          "draw_each": 305,
+          "events": 111,
+          "full_closer_tn": 76,
+          "full_ties": 0,
+          "balanced_expected_closer_tn": 55.52701367051192,
+          "balanced_p_closer_tn": 0.5002433664010083,
+          "balanced_p_tie": 0.0,
+          "balanced_p_closer_tp": 0.4997566335989917
+        },
+        {
+          "fold": 2,
+          "t_tp": 248,
+          "t_tn": 978,
+          "draw_each": 248,
+          "events": 91,
+          "full_closer_tn": 77,
+          "full_ties": 0,
+          "balanced_expected_closer_tn": 58.248917571655106,
+          "balanced_p_closer_tn": 0.6400979952929132,
+          "balanced_p_tie": 0.0,
+          "balanced_p_closer_tp": 0.3599020047070867
+        },
+        {
+          "fold": 3,
+          "t_tp": 254,
+          "t_tn": 932,
+          "draw_each": 254,
+          "events": 105,
+          "full_closer_tn": 79,
+          "full_ties": 0,
+          "balanced_expected_closer_tn": 60.454928125639015,
+          "balanced_p_closer_tn": 0.5757612202441811,
+          "balanced_p_tie": 0.0,
+          "balanced_p_closer_tp": 0.4242387797558189
+        },
+        {
+          "fold": 4,
+          "t_tp": 280,
+          "t_tn": 940,
+          "draw_each": 280,
+          "events": 111,
+          "full_closer_tn": 75,
+          "full_ties": 0,
+          "balanced_expected_closer_tn": 50.16239839960647,
+          "balanced_p_closer_tn": 0.45191349909555373,
+          "balanced_p_tie": 0.0,
+          "balanced_p_closer_tp": 0.5480865009044462
+        }
+      ]
+    },
+    "CD_other": {
+      "original_anchors": {
+        "events": 5,
+        "full_closer_tn": 4,
+        "full_ties": 0,
+        "balanced_expected_closer_tn": 3.25675125029378,
+        "balanced_p_closer_tn": 0.651350250058756,
+        "balanced_p_tie": 0.0,
+        "balanced_p_closer_tp": 0.3486497499412441
+      },
+      "all_shared_fn": {
+        "events": 633,
+        "full_closer_tn": 568,
+        "full_ties": 0,
+        "balanced_expected_closer_tn": 509.3534918874627,
+        "balanced_p_closer_tn": 0.8046658639612365,
+        "balanced_p_tie": 0.0,
+        "balanced_p_closer_tp": 0.1953341360387635
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "t_tp": 290,
+          "t_tn": 1112,
+          "draw_each": 290,
+          "events": 119,
+          "full_closer_tn": 108,
+          "full_ties": 0,
+          "balanced_expected_closer_tn": 101.68308662194708,
+          "balanced_p_closer_tn": 0.8544797195121604,
+          "balanced_p_tie": 0.0,
+          "balanced_p_closer_tp": 0.1455202804878396
+        },
+        {
+          "fold": 1,
+          "t_tp": 292,
+          "t_tn": 1137,
+          "draw_each": 292,
+          "events": 131,
+          "full_closer_tn": 118,
+          "full_ties": 0,
+          "balanced_expected_closer_tn": 104.91479726803915,
+          "balanced_p_closer_tn": 0.8008763150231997,
+          "balanced_p_tie": 0.0,
+          "balanced_p_closer_tp": 0.19912368497680036
+        },
+        {
+          "fold": 2,
+          "t_tp": 304,
+          "t_tn": 1088,
+          "draw_each": 304,
+          "events": 123,
+          "full_closer_tn": 111,
+          "full_ties": 0,
+          "balanced_expected_closer_tn": 96.26456782514997,
+          "balanced_p_closer_tn": 0.7826387628060973,
+          "balanced_p_tie": 0.0,
+          "balanced_p_closer_tp": 0.21736123719390268
+        },
+        {
+          "fold": 3,
+          "t_tp": 284,
+          "t_tn": 1119,
+          "draw_each": 284,
+          "events": 139,
+          "full_closer_tn": 128,
+          "full_ties": 0,
+          "balanced_expected_closer_tn": 116.83434362445368,
+          "balanced_p_closer_tn": 0.8405348462190912,
+          "balanced_p_tie": 0.0,
+          "balanced_p_closer_tp": 0.1594651537809088
+        },
+        {
+          "fold": 4,
+          "t_tp": 296,
+          "t_tn": 1142,
+          "draw_each": 296,
+          "events": 121,
+          "full_closer_tn": 103,
+          "full_ties": 0,
+          "balanced_expected_closer_tn": 89.65669654787281,
+          "balanced_p_closer_tn": 0.7409644342799406,
+          "balanced_p_tie": 0.0,
+          "balanced_p_closer_tp": 0.25903556572005937
+        }
+      ]
+    }
+  }
+}

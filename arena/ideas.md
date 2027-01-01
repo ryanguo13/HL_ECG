@@ -1,5 +1,7 @@
 # Track A 首轮预注册
 
+后续登记单独保留时间顺序。见[分组患者验证](next/preregister.md)、[C 时序与空间八格](next/c_preregister.md)及 [G 同拍先后次序](next/order_preregister.md)。
+
 本记录写于首次真实策略跑分之前，评测底座版本为 `a4102e3`。以下场景是可检验的预测，尚未从错例中观察到。后续依据实际错例修订的条目须另记 Git 提交和决策依据。
 
 ## 共同口径
