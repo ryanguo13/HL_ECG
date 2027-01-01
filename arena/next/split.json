@@ -1,0 +1,81 @@
+{
+  "method": "GroupKFold(5, shuffle=False); inner = other four groups",
+  "classes": [
+    "NORM",
+    "MI",
+    "STTC",
+    "CD",
+    "HYP"
+  ],
+  "n": 17072,
+  "patients": 14817,
+  "labels_sha256": "6aa29f80d67ce9307bc33500aceadeb7124d35482331476f6ece27f62ef0e764",
+  "assignment_u8_sha256": "140885a83e52727aabd77905b7c73434b2c8410bae98622426a2b4df633373df",
+  "folds": [
+    {
+      "outer": 0,
+      "n": 3415,
+      "patients": 2964,
+      "positives": [
+        1541,
+        901,
+        784,
+        753,
+        375
+      ],
+      "labels_sha256": "bb3d1283ebc7303d611fb96801665886375976f5614c61110cce32f274f5fc37"
+    },
+    {
+      "outer": 1,
+      "n": 3415,
+      "patients": 2964,
+      "positives": [
+        1516,
+        895,
+        813,
+        771,
+        470
+      ],
+      "labels_sha256": "aceb4c1cf14ab5a3a27919f19dfee3152848e3244b202f7a8714f59fe68ba79c"
+    },
+    {
+      "outer": 2,
+      "n": 3414,
+      "patients": 2963,
+      "positives": [
+        1500,
+        848,
+        870,
+        828,
+        415
+      ],
+      "labels_sha256": "efc04cc9d6a4862fee230e811dbcd39fe7f6ad53c2b0052bf73bafb448014b4c"
+    },
+    {
+      "outer": 3,
+      "n": 3414,
+      "patients": 2963,
+      "positives": [
+        1527,
+        848,
+        861,
+        782,
+        424
+      ],
+      "labels_sha256": "4fa70b8b86dd1c820cef12dc699c2ce789c886c1fe23227ab8b2b3f6f4ba7995"
+    },
+    {
+      "outer": 4,
+      "n": 3414,
+      "patients": 2963,
+      "positives": [
+        1509,
+        883,
+        855,
+        769,
+        432
+      ],
+      "labels_sha256": "f2be0f99cab4da350c060b22887a773ba53d35eca354812e492de0cf1bd95f55"
+    }
+  ]
+}
