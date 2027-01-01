@@ -13,6 +13,20 @@ from scripts.next_hl import orientation_design as design
 from test_next_cross_design import _dictionary, _waves
 
 
+def test_worker_reads_waveform_before_entering_policy_guard(tmp_path, monkeypatch):
+    raw = tmp_path / "synthetic.npy"
+    np.save(raw, np.zeros((1, 12, 5000)))
+    ref = tmp_path / "mock.npz"
+    np.savez(ref, Irel=np.zeros((1, 639)))
+    monkeypatch.setattr(design, "I_DIR", tmp_path)
+    monkeypatch.setattr(design, "CACHE", tmp_path / "out")
+    monkeypatch.setattr(design.observe, "raw_data", lambda: np.load(raw, allow_pickle=False))
+    key, stamp = design._part(("mock", np.array([0]), design.observe.digest(ref)))
+    assert key == "mock" and stamp == design.observe.digest(design.CACHE / ref.name)
+    with np.load(design.CACHE / ref.name, allow_pickle=False) as saved:
+        assert not saved["valid"].any() and not saved["codes"].any()
+
+
 @pytest.mark.parametrize("n", [1, 2, 7])
 def test_direct_products_and_deletions(n):
     rng = np.random.default_rng(514)

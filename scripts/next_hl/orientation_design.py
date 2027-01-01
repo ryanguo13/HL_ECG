@@ -90,8 +90,10 @@ def _part(job):
         raise ValueError("Changed Irel observations")
     with np.load(ref, allow_pickle=False) as saved:
         old = saved["Irel"][:, 351:]
+    # File access belongs to the harness. The guarded policy only sees arrays.
+    waves = observe.raw_data()[ids]
     with threadpool_limits(1), _modules(_compile("inference.py", source("AE"))) as mod:
-        data, valid = encode(mod.inference, observe.raw_data()[ids], old)
+        data, valid = encode(mod.inference, waves, old)
     path = CACHE / (key + ".npz")
     observe.save(path, rows=ids, codes=data, valid=valid)
     return key, observe.digest(path)
