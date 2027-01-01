@@ -15,9 +15,11 @@ from .split import PRIVATE, ROOT
 
 WIDTH = {"A": 176, "A0": 88, "A1": 88, "B": 268, "B0": 192, "C": 93, "C0": 1,
          "C1": 77, "D": 19, "D0": 7, "D1": 16, "G": 165, "Gshift": 165, "Gcount": 101,
-         "Hphase": 285, "Hsort": 285, "Hloop": 351, "Habs": 351}
+         "Hphase": 285, "Hsort": 285, "Hloop": 351, "Habs": 351,
+         "Iwave": 495, "Isort": 495, "Irel": 639, "Iamp": 639}
 VARIANTS = {"A": ("A", "A0"), "B": ("B", "B0"), "C": ("C", "C0"), "D": ("D", "D0", "D1"),
-            "G": ("G", "Gshift", "Gcount"), "H": ("Hphase", "Hsort", "Hloop", "Habs")}
+            "G": ("G", "Gshift", "Gcount"), "H": ("Hphase", "Hsort", "Hloop", "Habs"),
+            "I": ("Iwave", "Isort", "Irel", "Iamp")}
 BLOCKS = PRIVATE / "blocks"
 
 
@@ -34,6 +36,15 @@ def fragment(letter):
 def block_source(letter):
     if letter == "X":
         return x_sources()[0]
+    if letter == "I":
+        repolarization = _once(fragment("I"), "def block_I(x):", "def _repolarization(x):")
+        return block_source("H") + ("\n" + repolarization + """
+
+
+def block_I(x):
+    h = block_H(x)[2]
+    return tuple(np.concatenate((h, z)) for z in _repolarization(x))
+""").encode()
     if letter == "H":
         trajectory = _once(fragment("H"), "def block_H(x):", "def _trajectory(x):")
         return block_source("C") + ("\n" + trajectory + """

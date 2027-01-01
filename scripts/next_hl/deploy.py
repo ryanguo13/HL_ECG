@@ -14,7 +14,8 @@ from .split import FOLDS, PUBLIC
 
 
 PHASES = {"first": FIRST, "second": SECOND["C"] + SECOND["D"],
-          "order": blocks.VARIANTS["G"], "trajectory": blocks.VARIANTS["H"]}
+          "order": blocks.VARIANTS["G"], "trajectory": blocks.VARIANTS["H"],
+          "repolarization": blocks.VARIANTS["I"]}
 SAMPLE = 32
 TOL = 2e-10
 HEAD = ("coef", "bias", "slope", "offset")
