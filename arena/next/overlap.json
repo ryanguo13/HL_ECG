@@ -1,0 +1,1671 @@
+{
+  "models": [
+    "T",
+    "Y",
+    "R",
+    "X",
+    "T_pruned",
+    "F3"
+  ],
+  "classes": [
+    "NORM",
+    "MI",
+    "STTC",
+    "CD",
+    "HYP"
+  ],
+  "fit_fixed_dictionary": [
+    "T",
+    "Y",
+    "R",
+    "T_pruned"
+  ],
+  "label_order_sha256": {
+    "fit": "6aa29f80d67ce9307bc33500aceadeb7124d35482331476f6ece27f62ef0e764",
+    "dev": "97bc65cce1ced8223066b89251d24e4cf6e7d62bb929f25db74c20777d396511"
+  },
+  "artifacts": {
+    "T": {
+      "fit_loo_scores_sha256": "9abad1684c5326052d04c50f682ef931d7e2fa29265e4cbc0129b81c55befece",
+      "dev_probability_sha256": "6051808044dc328638104e943c54d40e935748150f6431b8336f8d475de50fa7",
+      "dev_thresholds": [
+        0.47,
+        0.155,
+        0.32,
+        0.3,
+        0.185
+      ]
+    },
+    "Y": {
+      "fit_loo_scores_sha256": "173817cf358b7f76de28092315543e3c98d1be2b8193dd42bbd874c02dae3313",
+      "dev_probability_sha256": "64bf0ecee82a3aea27e4c2d9bc35027a7d71184d55ae1485bd6538d4c0c920d3",
+      "dev_thresholds": [
+        0.475,
+        0.22,
+        0.265,
+        0.2,
+        0.31
+      ]
+    },
+    "R": {
+      "fit_loo_scores_sha256": "713b211af04f58ab2ff1702d897be32a01e903c156388f1a284a5cae86feb204",
+      "dev_probability_sha256": "d3f6f666bef89d9ae2066ef2f5e4b14e57cf9d84599101fc70fe43b5a9e67272",
+      "dev_thresholds": [
+        0.525,
+        0.28,
+        0.26,
+        0.25,
+        0.245
+      ]
+    },
+    "X": {
+      "fit_loo_scores_sha256": "128a612d26658c27cdb513f1515200078d967e31ebd12ff604466d5a4c3e6204",
+      "dev_probability_sha256": "3b5cdc5caafcb6f43a64f0a0b5320d645414c3aa72dd3776c1dce65cd97d468f",
+      "dev_thresholds": [
+        0.54,
+        0.2,
+        0.225,
+        0.24,
+        0.185
+      ]
+    },
+    "T_pruned": {
+      "fit_loo_scores_sha256": "b7d71472683cab4a3c4b49a6dd9e256fb5ba83a192343f5717f6a59037b07bc9",
+      "dev_probability_sha256": "f38e65bfe8744bf5ea669f8daa3c82073adcee5160070e13d44631b3a103a15a",
+      "dev_thresholds": [
+        0.495,
+        0.155,
+        0.245,
+        0.335,
+        0.21
+      ]
+    },
+    "F3": {
+      "fit_loo_scores_sha256": "eb517c4cd055e651a8de468909288b07be8f9588794b14837b87d3aeb4b3b6d4",
+      "dev_probability_sha256": "a5d499ef9fb3b3db7ab3333a5a9db7c8d6530c3dc15d0d0fc45530b4fb105c4a",
+      "dev_thresholds": [
+        0.495,
+        0.235,
+        0.215,
+        0.34,
+        0.15
+      ]
+    }
+  },
+  "fit_loo": {
+    "n": 17072,
+    "by_class": {
+      "NORM": {
+        "n_pos": 7593,
+        "n_neg": 9479,
+        "pairs": 71974047,
+        "t_inversions": 3236756,
+        "t_ties": 0,
+        "t_loss": 3236756.0,
+        "t_auroc": 0.9550288453280944,
+        "all_inverted": 2121200,
+        "share_of_t_inversions": 0.6553475146103074,
+        "shared_loss": 2121200.0,
+        "share_of_t_loss": 0.6553475146103074,
+        "branches": {
+          "Y": {
+            "inversions": 3321579,
+            "ties": 0,
+            "auroc": 0.9538503232977854,
+            "t_minus_branch_auroc": 0.001178522030309064,
+            "repairs": 262213,
+            "cost": 347036,
+            "unique_repairs": 21364,
+            "unique_cost": 43881,
+            "repair_mass": 262213.0,
+            "cost_mass": 347036.0,
+            "unique_repair_mass": 21364.0,
+            "unique_cost_mass": 43881.0
+          },
+          "R": {
+            "inversions": 3254674,
+            "ties": 0,
+            "auroc": 0.9547798944805758,
+            "t_minus_branch_auroc": 0.0002489508475186896,
+            "repairs": 461946,
+            "cost": 479864,
+            "unique_repairs": 89384,
+            "unique_cost": 118126,
+            "repair_mass": 461946.0,
+            "cost_mass": 479864.0,
+            "unique_repair_mass": 89384.0,
+            "unique_cost_mass": 118126.0
+          },
+          "X": {
+            "inversions": 3624707,
+            "ties": 0,
+            "auroc": 0.9496386940698222,
+            "t_minus_branch_auroc": 0.005390151258272305,
+            "repairs": 775547,
+            "cost": 1163498,
+            "unique_repairs": 155610,
+            "unique_cost": 320392,
+            "repair_mass": 775547.0,
+            "cost_mass": 1163498.0,
+            "unique_repair_mass": 155610.0,
+            "unique_cost_mass": 320392.0
+          },
+          "T_pruned": {
+            "inversions": 3268660,
+            "ties": 0,
+            "auroc": 0.9545855744362964,
+            "t_minus_branch_auroc": 0.00044327089179798377,
+            "repairs": 170455,
+            "cost": 202359,
+            "unique_repairs": 12118,
+            "unique_cost": 20876,
+            "repair_mass": 170455.0,
+            "cost_mass": 202359.0,
+            "unique_repair_mass": 12118.0,
+            "unique_cost_mass": 20876.0
+          },
+          "F3": {
+            "inversions": 3801720,
+            "ties": 0,
+            "auroc": 0.947179293669564,
+            "t_minus_branch_auroc": 0.00784955165853047,
+            "repairs": 649608,
+            "cost": 1214572,
+            "unique_repairs": 125764,
+            "unique_cost": 417746,
+            "repair_mass": 649608.0,
+            "cost_mass": 1214572.0,
+            "unique_repair_mass": 125764.0,
+            "unique_cost_mass": 417746.0
+          }
+        }
+      },
+      "MI": {
+        "n_pos": 4375,
+        "n_neg": 12697,
+        "pairs": 55549375,
+        "t_inversions": 3311817,
+        "t_ties": 0,
+        "t_loss": 3311817.0,
+        "t_auroc": 0.940380661348575,
+        "all_inverted": 2220185,
+        "share_of_t_inversions": 0.670382753636448,
+        "shared_loss": 2220185.0,
+        "share_of_t_loss": 0.670382753636448,
+        "branches": {
+          "Y": {
+            "inversions": 3519564,
+            "ties": 0,
+            "auroc": 0.9366407992889209,
+            "t_minus_branch_auroc": 0.0037398620596541367,
+            "repairs": 411310,
+            "cost": 619057,
+            "unique_repairs": 27872,
+            "unique_cost": 54796,
+            "repair_mass": 411310.0,
+            "cost_mass": 619057.0,
+            "unique_repair_mass": 27872.0,
+            "unique_cost_mass": 54796.0
+          },
+          "R": {
+            "inversions": 3534860,
+            "ties": 0,
+            "auroc": 0.9363654406552729,
+            "t_minus_branch_auroc": 0.00401522069330213,
+            "repairs": 588930,
+            "cost": 811973,
+            "unique_repairs": 96827,
+            "unique_cost": 183409,
+            "repair_mass": 588930.0,
+            "cost_mass": 811973.0,
+            "unique_repair_mass": 96827.0,
+            "unique_cost_mass": 183409.0
+          },
+          "X": {
+            "inversions": 3666234,
+            "ties": 0,
+            "auroc": 0.9340004455495674,
+            "t_minus_branch_auroc": 0.006380215799007639,
+            "repairs": 729476,
+            "cost": 1083893,
+            "unique_repairs": 126115,
+            "unique_cost": 230498,
+            "repair_mass": 729476.0,
+            "cost_mass": 1083893.0,
+            "unique_repair_mass": 126115.0,
+            "unique_cost_mass": 230498.0
+          },
+          "T_pruned": {
+            "inversions": 3380043,
+            "ties": 0,
+            "auroc": 0.939152456710809,
+            "t_minus_branch_auroc": 0.0012282046377659515,
+            "repairs": 251987,
+            "cost": 320213,
+            "unique_repairs": 26738,
+            "unique_cost": 37052,
+            "repair_mass": 251987.0,
+            "cost_mass": 320213.0,
+            "unique_repair_mass": 26738.0,
+            "unique_cost_mass": 37052.0
+          },
+          "F3": {
+            "inversions": 3907256,
+            "ties": 0,
+            "auroc": 0.929661566849312,
+            "t_minus_branch_auroc": 0.010719094499263043,
+            "repairs": 571190,
+            "cost": 1166629,
+            "unique_repairs": 87577,
+            "unique_cost": 342003,
+            "repair_mass": 571190.0,
+            "cost_mass": 1166629.0,
+            "unique_repair_mass": 87577.0,
+            "unique_cost_mass": 342003.0
+          }
+        }
+      },
+      "STTC": {
+        "n_pos": 4183,
+        "n_neg": 12889,
+        "pairs": 53914687,
+        "t_inversions": 3758685,
+        "t_ties": 0,
+        "t_loss": 3758685.0,
+        "t_auroc": 0.9302845808972238,
+        "all_inverted": 2479893,
+        "share_of_t_inversions": 0.6597767570307168,
+        "shared_loss": 2479893.0,
+        "share_of_t_loss": 0.6597767570307168,
+        "branches": {
+          "Y": {
+            "inversions": 3789743,
+            "ties": 0,
+            "auroc": 0.929708522651722,
+            "t_minus_branch_auroc": 0.000576058245501824,
+            "repairs": 395318,
+            "cost": 426376,
+            "unique_repairs": 28310,
+            "unique_cost": 40695,
+            "repair_mass": 395318.0,
+            "cost_mass": 426376.0,
+            "unique_repair_mass": 28310.0,
+            "unique_cost_mass": 40695.0
+          },
+          "R": {
+            "inversions": 3760279,
+            "ties": 0,
+            "auroc": 0.930255015669478,
+            "t_minus_branch_auroc": 2.9565227745827404e-05,
+            "repairs": 637651,
+            "cost": 639245,
+            "unique_repairs": 119776,
+            "unique_cost": 151967,
+            "repair_mass": 637651.0,
+            "cost_mass": 639245.0,
+            "unique_repair_mass": 119776.0,
+            "unique_cost_mass": 151967.0
+          },
+          "X": {
+            "inversions": 3964751,
+            "ties": 0,
+            "auroc": 0.9264625054764762,
+            "t_minus_branch_auroc": 0.0038220754207475972,
+            "repairs": 869048,
+            "cost": 1075114,
+            "unique_repairs": 176192,
+            "unique_cost": 289696,
+            "repair_mass": 869048.0,
+            "cost_mass": 1075114.0,
+            "unique_repair_mass": 176192.0,
+            "unique_cost_mass": 289696.0
+          },
+          "T_pruned": {
+            "inversions": 3789132,
+            "ties": 0,
+            "auroc": 0.9297198553707638,
+            "t_minus_branch_auroc": 0.0005647255264599793,
+            "repairs": 266688,
+            "cost": 297135,
+            "unique_repairs": 16376,
+            "unique_cost": 27550,
+            "repair_mass": 266688.0,
+            "cost_mass": 297135.0,
+            "unique_repair_mass": 16376.0,
+            "unique_cost_mass": 27550.0
+          },
+          "F3": {
+            "inversions": 4194466,
+            "ties": 0,
+            "auroc": 0.9222017926209977,
+            "t_minus_branch_auroc": 0.008082788276226105,
+            "repairs": 661809,
+            "cost": 1097590,
+            "unique_repairs": 117225,
+            "unique_cost": 378271,
+            "repair_mass": 661809.0,
+            "cost_mass": 1097590.0,
+            "unique_repair_mass": 117225.0,
+            "unique_cost_mass": 378271.0
+          }
+        }
+      },
+      "CD": {
+        "n_pos": 3903,
+        "n_neg": 13169,
+        "pairs": 51398607,
+        "t_inversions": 3456078,
+        "t_ties": 0,
+        "t_loss": 3456078.0,
+        "t_auroc": 0.9327593061033735,
+        "all_inverted": 2023467,
+        "share_of_t_inversions": 0.5854807096367617,
+        "shared_loss": 2023467.0,
+        "share_of_t_loss": 0.5854807096367617,
+        "branches": {
+          "Y": {
+            "inversions": 3593884,
+            "ties": 0,
+            "auroc": 0.9300781828581464,
+            "t_minus_branch_auroc": 0.002681123245227249,
+            "repairs": 459753,
+            "cost": 597559,
+            "unique_repairs": 19288,
+            "unique_cost": 46890,
+            "repair_mass": 459753.0,
+            "cost_mass": 597559.0,
+            "unique_repair_mass": 19288.0,
+            "unique_cost_mass": 46890.0
+          },
+          "R": {
+            "inversions": 3294794,
+            "ties": 0,
+            "auroc": 0.9358972121559637,
+            "t_minus_branch_auroc": -0.003137906052590102,
+            "repairs": 933108,
+            "cost": 771824,
+            "unique_repairs": 145870,
+            "unique_cost": 167934,
+            "repair_mass": 933108.0,
+            "cost_mass": 771824.0,
+            "unique_repair_mass": 145870.0,
+            "unique_cost_mass": 167934.0
+          },
+          "X": {
+            "inversions": 3434167,
+            "ties": 0,
+            "auroc": 0.9331856017031745,
+            "t_minus_branch_auroc": -0.00042629559980098295,
+            "repairs": 1025254,
+            "cost": 1003343,
+            "unique_repairs": 160161,
+            "unique_cost": 223255,
+            "repair_mass": 1025254.0,
+            "cost_mass": 1003343.0,
+            "unique_repair_mass": 160161.0,
+            "unique_cost_mass": 223255.0
+          },
+          "T_pruned": {
+            "inversions": 3557977,
+            "ties": 0,
+            "auroc": 0.9307767815575235,
+            "t_minus_branch_auroc": 0.001982524545850046,
+            "repairs": 348746,
+            "cost": 450645,
+            "unique_repairs": 16287,
+            "unique_cost": 36074,
+            "repair_mass": 348746.0,
+            "cost_mass": 450645.0,
+            "unique_repair_mass": 16287.0,
+            "unique_cost_mass": 36074.0
+          },
+          "F3": {
+            "inversions": 4043331,
+            "ties": 0,
+            "auroc": 0.9213338408179039,
+            "t_minus_branch_auroc": 0.011425465285469701,
+            "repairs": 618056,
+            "cost": 1205309,
+            "unique_repairs": 96671,
+            "unique_cost": 486254,
+            "repair_mass": 618056.0,
+            "cost_mass": 1205309.0,
+            "unique_repair_mass": 96671.0,
+            "unique_cost_mass": 486254.0
+          }
+        }
+      },
+      "HYP": {
+        "n_pos": 2116,
+        "n_neg": 14956,
+        "pairs": 31646896,
+        "t_inversions": 2609366,
+        "t_ties": 0,
+        "t_loss": 2609366.0,
+        "t_auroc": 0.9175474902815113,
+        "all_inverted": 1482158,
+        "share_of_t_inversions": 0.5680146058467842,
+        "shared_loss": 1482158.0,
+        "share_of_t_loss": 0.5680146058467842,
+        "branches": {
+          "Y": {
+            "inversions": 2624106,
+            "ties": 0,
+            "auroc": 0.9170817258033773,
+            "t_minus_branch_auroc": 0.0004657644781339693,
+            "repairs": 362576,
+            "cost": 377316,
+            "unique_repairs": 23428,
+            "unique_cost": 42320,
+            "repair_mass": 362576.0,
+            "cost_mass": 377316.0,
+            "unique_repair_mass": 23428.0,
+            "unique_cost_mass": 42320.0
+          },
+          "R": {
+            "inversions": 2566569,
+            "ties": 0,
+            "auroc": 0.9188998188005547,
+            "t_minus_branch_auroc": -0.0013523285190433843,
+            "repairs": 619824,
+            "cost": 577027,
+            "unique_repairs": 110150,
+            "unique_cost": 169316,
+            "repair_mass": 619824.0,
+            "cost_mass": 577027.0,
+            "unique_repair_mass": 110150.0,
+            "unique_cost_mass": 169316.0
+          },
+          "X": {
+            "inversions": 2621741,
+            "ties": 0,
+            "auroc": 0.9171564566711377,
+            "t_minus_branch_auroc": 0.0003910336103736682,
+            "repairs": 795682,
+            "cost": 808057,
+            "unique_repairs": 153948,
+            "unique_cost": 231659,
+            "repair_mass": 795682.0,
+            "cost_mass": 808057.0,
+            "unique_repair_mass": 153948.0,
+            "unique_cost_mass": 231659.0
+          },
+          "T_pruned": {
+            "inversions": 2590244,
+            "ties": 0,
+            "auroc": 0.9181517201560621,
+            "t_minus_branch_auroc": -0.0006042298745507301,
+            "repairs": 239449,
+            "cost": 220327,
+            "unique_repairs": 14297,
+            "unique_cost": 27716,
+            "repair_mass": 239449.0,
+            "cost_mass": 220327.0,
+            "unique_repair_mass": 14297.0,
+            "unique_cost_mass": 27716.0
+          },
+          "F3": {
+            "inversions": 2877902,
+            "ties": 0,
+            "auroc": 0.9090621083344161,
+            "t_minus_branch_auroc": 0.008485381947095222,
+            "repairs": 565420,
+            "cost": 833956,
+            "unique_repairs": 76449,
+            "unique_cost": 281985,
+            "repair_mass": 565420.0,
+            "cost_mass": 833956.0,
+            "unique_repair_mass": 76449.0,
+            "unique_cost_mass": 281985.0
+          }
+        }
+      }
+    },
+    "t_macro_auroc": 0.9352001767917557,
+    "t_minus_branch_macro_auroc": {
+      "Y": 0.0017282660117652483,
+      "R": -3.929956061336803e-05,
+      "X": 0.0031114360977200456,
+      "T_pruned": 0.000722899145464646,
+      "F3": 0.009312456333316909
+    }
+  },
+  "dev": {
+    "n": 2146,
+    "by_class": {
+      "NORM": {
+        "n_pos": 955,
+        "n_neg": 1191,
+        "pairs": 1137405,
+        "t_inversions": 64498,
+        "t_ties": 0,
+        "t_loss": 64498.0,
+        "t_auroc": 0.9432937256298328,
+        "all_inverted": 44136,
+        "share_of_t_inversions": 0.6843002883810351,
+        "shared_loss": 44136.0,
+        "share_of_t_loss": 0.6843002883810351,
+        "branches": {
+          "Y": {
+            "inversions": 65386,
+            "ties": 0,
+            "auroc": 0.9425130010858049,
+            "t_minus_branch_auroc": 0.0007807245440278528,
+            "repairs": 4995,
+            "cost": 5883,
+            "unique_repairs": 439,
+            "unique_cost": 812,
+            "repair_mass": 4995.0,
+            "cost_mass": 5883.0,
+            "unique_repair_mass": 439.0,
+            "unique_cost_mass": 812.0
+          },
+          "R": {
+            "inversions": 65371,
+            "ties": 0,
+            "auroc": 0.9425261890004001,
+            "t_minus_branch_auroc": 0.0007675366294327878,
+            "repairs": 8091,
+            "cost": 8964,
+            "unique_repairs": 1683,
+            "unique_cost": 2115,
+            "repair_mass": 8091.0,
+            "cost_mass": 8964.0,
+            "unique_repair_mass": 1683.0,
+            "unique_cost_mass": 2115.0
+          },
+          "X": {
+            "inversions": 72644,
+            "ties": 0,
+            "auroc": 0.9361318088104061,
+            "t_minus_branch_auroc": 0.0071619168194266775,
+            "repairs": 13517,
+            "cost": 21663,
+            "unique_repairs": 2564,
+            "unique_cost": 5708,
+            "repair_mass": 13517.0,
+            "cost_mass": 21663.0,
+            "unique_repair_mass": 2564.0,
+            "unique_cost_mass": 5708.0
+          },
+          "T_pruned": {
+            "inversions": 64904,
+            "ties": 0,
+            "auroc": 0.9429367727414597,
+            "t_minus_branch_auroc": 0.0003569528883730949,
+            "repairs": 3159,
+            "cost": 3565,
+            "unique_repairs": 190,
+            "unique_cost": 324,
+            "repair_mass": 3159.0,
+            "cost_mass": 3565.0,
+            "unique_repair_mass": 190.0,
+            "unique_cost_mass": 324.0
+          },
+          "F3": {
+            "inversions": 74170,
+            "ties": 0,
+            "auroc": 0.9347901582989349,
+            "t_minus_branch_auroc": 0.008503567330897965,
+            "repairs": 12217,
+            "cost": 21889,
+            "unique_repairs": 2721,
+            "unique_cost": 7230,
+            "repair_mass": 12217.0,
+            "cost_mass": 21889.0,
+            "unique_repair_mass": 2721.0,
+            "unique_cost_mass": 7230.0
+          }
+        }
+      },
+      "MI": {
+        "n_pos": 540,
+        "n_neg": 1606,
+        "pairs": 867240,
+        "t_inversions": 59975,
+        "t_ties": 0,
+        "t_loss": 59975.0,
+        "t_auroc": 0.9308438263917715,
+        "all_inverted": 39807,
+        "share_of_t_inversions": 0.6637265527303043,
+        "shared_loss": 39807.0,
+        "share_of_t_loss": 0.6637265527303043,
+        "branches": {
+          "Y": {
+            "inversions": 63618,
+            "ties": 0,
+            "auroc": 0.9266431437664314,
+            "t_minus_branch_auroc": 0.00420068262534016,
+            "repairs": 7367,
+            "cost": 11010,
+            "unique_repairs": 396,
+            "unique_cost": 1164,
+            "repair_mass": 7367.0,
+            "cost_mass": 11010.0,
+            "unique_repair_mass": 396.0,
+            "unique_cost_mass": 1164.0
+          },
+          "R": {
+            "inversions": 62779,
+            "ties": 0,
+            "auroc": 0.9276105806927725,
+            "t_minus_branch_auroc": 0.003233245698999124,
+            "repairs": 10927,
+            "cost": 13731,
+            "unique_repairs": 1918,
+            "unique_cost": 2837,
+            "repair_mass": 10927.0,
+            "cost_mass": 13731.0,
+            "unique_repair_mass": 1918.0,
+            "unique_cost_mass": 2837.0
+          },
+          "X": {
+            "inversions": 64309,
+            "ties": 0,
+            "auroc": 0.9258463631751304,
+            "t_minus_branch_auroc": 0.004997463216641299,
+            "repairs": 13444,
+            "cost": 17778,
+            "unique_repairs": 2060,
+            "unique_cost": 3720,
+            "repair_mass": 13444.0,
+            "cost_mass": 17778.0,
+            "unique_repair_mass": 2060.0,
+            "unique_cost_mass": 3720.0
+          },
+          "T_pruned": {
+            "inversions": 60692,
+            "ties": 0,
+            "auroc": 0.930017065633504,
+            "t_minus_branch_auroc": 0.0008267607582676076,
+            "repairs": 4580,
+            "cost": 5297,
+            "unique_repairs": 371,
+            "unique_cost": 644,
+            "repair_mass": 4580.0,
+            "cost_mass": 5297.0,
+            "unique_repair_mass": 371.0,
+            "unique_cost_mass": 644.0
+          },
+          "F3": {
+            "inversions": 66558,
+            "ties": 0,
+            "auroc": 0.9232530787325308,
+            "t_minus_branch_auroc": 0.00759074765924081,
+            "repairs": 11455,
+            "cost": 18038,
+            "unique_repairs": 1736,
+            "unique_cost": 5131,
+            "repair_mass": 11455.0,
+            "cost_mass": 18038.0,
+            "unique_repair_mass": 1736.0,
+            "unique_cost_mass": 5131.0
+          }
+        }
+      },
+      "STTC": {
+        "n_pos": 528,
+        "n_neg": 1618,
+        "pairs": 854304,
+        "t_inversions": 59934,
+        "t_ties": 0,
+        "t_loss": 59934.0,
+        "t_auroc": 0.9298446454657827,
+        "all_inverted": 39991,
+        "share_of_t_inversions": 0.6672506423732772,
+        "shared_loss": 39991.0,
+        "share_of_t_loss": 0.6672506423732772,
+        "branches": {
+          "Y": {
+            "inversions": 59520,
+            "ties": 0,
+            "auroc": 0.9303292504775817,
+            "t_minus_branch_auroc": -0.00048460501179907857,
+            "repairs": 6954,
+            "cost": 6540,
+            "unique_repairs": 490,
+            "unique_cost": 597,
+            "repair_mass": 6954.0,
+            "cost_mass": 6540.0,
+            "unique_repair_mass": 490.0,
+            "unique_cost_mass": 597.0
+          },
+          "R": {
+            "inversions": 62263,
+            "ties": 0,
+            "auroc": 0.9271184496385362,
+            "t_minus_branch_auroc": 0.0027261958272465072,
+            "repairs": 9779,
+            "cost": 12108,
+            "unique_repairs": 1587,
+            "unique_cost": 3064,
+            "repair_mass": 9779.0,
+            "cost_mass": 12108.0,
+            "unique_repair_mass": 1587.0,
+            "unique_cost_mass": 3064.0
+          },
+          "X": {
+            "inversions": 64645,
+            "ties": 0,
+            "auroc": 0.9243302150054313,
+            "t_minus_branch_auroc": 0.005514430460351351,
+            "repairs": 13657,
+            "cost": 18368,
+            "unique_repairs": 2918,
+            "unique_cost": 4950,
+            "repair_mass": 13657.0,
+            "cost_mass": 18368.0,
+            "unique_repair_mass": 2918.0,
+            "unique_cost_mass": 4950.0
+          },
+          "T_pruned": {
+            "inversions": 59353,
+            "ties": 0,
+            "auroc": 0.9305247312432109,
+            "t_minus_branch_auroc": -0.0006800857774281754,
+            "repairs": 5045,
+            "cost": 4464,
+            "unique_repairs": 322,
+            "unique_cost": 482,
+            "repair_mass": 5045.0,
+            "cost_mass": 4464.0,
+            "unique_repair_mass": 322.0,
+            "unique_cost_mass": 482.0
+          },
+          "F3": {
+            "inversions": 67441,
+            "ties": 0,
+            "auroc": 0.9210573753605273,
+            "t_minus_branch_auroc": 0.008787270105255271,
+            "repairs": 10365,
+            "cost": 17872,
+            "unique_repairs": 1552,
+            "unique_cost": 6018,
+            "repair_mass": 10365.0,
+            "cost_mass": 17872.0,
+            "unique_repair_mass": 1552.0,
+            "unique_cost_mass": 6018.0
+          }
+        }
+      },
+      "CD": {
+        "n_pos": 495,
+        "n_neg": 1651,
+        "pairs": 817245,
+        "t_inversions": 62209,
+        "t_ties": 0,
+        "t_loss": 62209.0,
+        "t_auroc": 0.923879619942612,
+        "all_inverted": 37034,
+        "share_of_t_inversions": 0.5953157903197287,
+        "shared_loss": 37034.0,
+        "share_of_t_loss": 0.5953157903197287,
+        "branches": {
+          "Y": {
+            "inversions": 62591,
+            "ties": 0,
+            "auroc": 0.9234121958531407,
+            "t_minus_branch_auroc": 0.0004674240894713336,
+            "repairs": 9341,
+            "cost": 9723,
+            "unique_repairs": 533,
+            "unique_cost": 917,
+            "repair_mass": 9341.0,
+            "cost_mass": 9723.0,
+            "unique_repair_mass": 533.0,
+            "unique_cost_mass": 917.0
+          },
+          "R": {
+            "inversions": 60855,
+            "ties": 0,
+            "auroc": 0.9255364058513664,
+            "t_minus_branch_auroc": -0.0016567859087544127,
+            "repairs": 14399,
+            "cost": 13045,
+            "unique_repairs": 1991,
+            "unique_cost": 3379,
+            "repair_mass": 14399.0,
+            "cost_mass": 13045.0,
+            "unique_repair_mass": 1991.0,
+            "unique_cost_mass": 3379.0
+          },
+          "X": {
+            "inversions": 58804,
+            "ties": 0,
+            "auroc": 0.9280460571799154,
+            "t_minus_branch_auroc": -0.0041664372373033795,
+            "repairs": 18293,
+            "cost": 14888,
+            "unique_repairs": 3020,
+            "unique_cost": 3162,
+            "repair_mass": 18293.0,
+            "cost_mass": 14888.0,
+            "unique_repair_mass": 3020.0,
+            "unique_cost_mass": 3162.0
+          },
+          "T_pruned": {
+            "inversions": 62592,
+            "ties": 0,
+            "auroc": 0.9234109722298699,
+            "t_minus_branch_auroc": 0.0004686477127422009,
+            "repairs": 7019,
+            "cost": 7402,
+            "unique_repairs": 313,
+            "unique_cost": 814,
+            "repair_mass": 7019.0,
+            "cost_mass": 7402.0,
+            "unique_repair_mass": 313.0,
+            "unique_cost_mass": 814.0
+          },
+          "F3": {
+            "inversions": 69085,
+            "ties": 0,
+            "auroc": 0.9154659863321281,
+            "t_minus_branch_auroc": 0.008413633610484004,
+            "repairs": 12314,
+            "cost": 19190,
+            "unique_repairs": 1805,
+            "unique_cost": 8437,
+            "repair_mass": 12314.0,
+            "cost_mass": 19190.0,
+            "unique_repair_mass": 1805.0,
+            "unique_cost_mass": 8437.0
+          }
+        }
+      },
+      "HYP": {
+        "n_pos": 268,
+        "n_neg": 1878,
+        "pairs": 503304,
+        "t_inversions": 46586,
+        "t_ties": 0,
+        "t_loss": 46586.0,
+        "t_auroc": 0.907439638866371,
+        "all_inverted": 26816,
+        "share_of_t_inversions": 0.5756235778989396,
+        "shared_loss": 26816.0,
+        "share_of_t_loss": 0.5756235778989396,
+        "branches": {
+          "Y": {
+            "inversions": 47298,
+            "ties": 0,
+            "auroc": 0.906024986886653,
+            "t_minus_branch_auroc": 0.0014146519797180233,
+            "repairs": 6592,
+            "cost": 7304,
+            "unique_repairs": 266,
+            "unique_cost": 683,
+            "repair_mass": 6592.0,
+            "cost_mass": 7304.0,
+            "unique_repair_mass": 266.0,
+            "unique_cost_mass": 683.0
+          },
+          "R": {
+            "inversions": 46296,
+            "ties": 0,
+            "auroc": 0.9080158313862,
+            "t_minus_branch_auroc": -0.0005761925198289701,
+            "repairs": 10600,
+            "cost": 10310,
+            "unique_repairs": 1551,
+            "unique_cost": 2753,
+            "repair_mass": 10600.0,
+            "cost_mass": 10310.0,
+            "unique_repair_mass": 1551.0,
+            "unique_cost_mass": 2753.0
+          },
+          "X": {
+            "inversions": 45897,
+            "ties": 0,
+            "auroc": 0.9088085928186543,
+            "t_minus_branch_auroc": -0.001368953952283312,
+            "repairs": 14788,
+            "cost": 14099,
+            "unique_repairs": 2950,
+            "unique_cost": 3080,
+            "repair_mass": 14788.0,
+            "cost_mass": 14099.0,
+            "unique_repair_mass": 2950.0,
+            "unique_cost_mass": 3080.0
+          },
+          "T_pruned": {
+            "inversions": 47703,
+            "ties": 0,
+            "auroc": 0.9052203042296505,
+            "t_minus_branch_auroc": 0.0022193346367205507,
+            "repairs": 3760,
+            "cost": 4877,
+            "unique_repairs": 101,
+            "unique_cost": 563,
+            "repair_mass": 3760.0,
+            "cost_mass": 4877.0,
+            "unique_repair_mass": 101.0,
+            "unique_cost_mass": 563.0
+          },
+          "F3": {
+            "inversions": 50079,
+            "ties": 0,
+            "auroc": 0.900499499308569,
+            "t_minus_branch_auroc": 0.006940139557802044,
+            "repairs": 10974,
+            "cost": 14467,
+            "unique_repairs": 1231,
+            "unique_cost": 4400,
+            "repair_mass": 10974.0,
+            "cost_mass": 14467.0,
+            "unique_repair_mass": 1231.0,
+            "unique_cost_mass": 4400.0
+          }
+        }
+      }
+    },
+    "t_macro_auroc": 0.9270602912592739,
+    "t_minus_branch_macro_auroc": {
+      "Y": 0.0012757756453516582,
+      "R": 0.0008987999454190071,
+      "X": 0.002427683861366527,
+      "T_pruned": 0.0006383220437350557,
+      "F3": 0.00804707165273602
+    },
+    "fixed_05": {
+      "NORM": {
+        "fp": {
+          "eligible": 1191,
+          "t": 197,
+          "all": 167,
+          "share_of_t": 0.8477157360406091,
+          "branches": {
+            "Y": {
+              "repairs": 7,
+              "cost": 6
+            },
+            "R": {
+              "repairs": 9,
+              "cost": 11
+            },
+            "X": {
+              "repairs": 19,
+              "cost": 32
+            },
+            "T_pruned": {
+              "repairs": 7,
+              "cost": 3
+            },
+            "F3": {
+              "repairs": 17,
+              "cost": 31
+            }
+          }
+        },
+        "fn": {
+          "eligible": 955,
+          "t": 87,
+          "all": 67,
+          "share_of_t": 0.7701149425287356,
+          "branches": {
+            "Y": {
+              "repairs": 4,
+              "cost": 11
+            },
+            "R": {
+              "repairs": 7,
+              "cost": 15
+            },
+            "X": {
+              "repairs": 17,
+              "cost": 20
+            },
+            "T_pruned": {
+              "repairs": 2,
+              "cost": 4
+            },
+            "F3": {
+              "repairs": 14,
+              "cost": 18
+            }
+          }
+        }
+      },
+      "MI": {
+        "fp": {
+          "eligible": 1606,
+          "t": 90,
+          "all": 65,
+          "share_of_t": 0.7222222222222222,
+          "branches": {
+            "Y": {
+              "repairs": 9,
+              "cost": 15
+            },
+            "R": {
+              "repairs": 17,
+              "cost": 23
+            },
+            "X": {
+              "repairs": 20,
+              "cost": 27
+            },
+            "T_pruned": {
+              "repairs": 5,
+              "cost": 10
+            },
+            "F3": {
+              "repairs": 10,
+              "cost": 21
+            }
+          }
+        },
+        "fn": {
+          "eligible": 540,
+          "t": 183,
+          "all": 151,
+          "share_of_t": 0.825136612021858,
+          "branches": {
+            "Y": {
+              "repairs": 11,
+              "cost": 11
+            },
+            "R": {
+              "repairs": 15,
+              "cost": 13
+            },
+            "X": {
+              "repairs": 19,
+              "cost": 19
+            },
+            "T_pruned": {
+              "repairs": 8,
+              "cost": 4
+            },
+            "F3": {
+              "repairs": 24,
+              "cost": 21
+            }
+          }
+        }
+      },
+      "STTC": {
+        "fp": {
+          "eligible": 1618,
+          "t": 108,
+          "all": 70,
+          "share_of_t": 0.6481481481481481,
+          "branches": {
+            "Y": {
+              "repairs": 9,
+              "cost": 4
+            },
+            "R": {
+              "repairs": 16,
+              "cost": 5
+            },
+            "X": {
+              "repairs": 30,
+              "cost": 14
+            },
+            "T_pruned": {
+              "repairs": 7,
+              "cost": 3
+            },
+            "F3": {
+              "repairs": 21,
+              "cost": 12
+            }
+          }
+        },
+        "fn": {
+          "eligible": 528,
+          "t": 154,
+          "all": 122,
+          "share_of_t": 0.7922077922077922,
+          "branches": {
+            "Y": {
+              "repairs": 6,
+              "cost": 13
+            },
+            "R": {
+              "repairs": 14,
+              "cost": 27
+            },
+            "X": {
+              "repairs": 18,
+              "cost": 51
+            },
+            "T_pruned": {
+              "repairs": 5,
+              "cost": 6
+            },
+            "F3": {
+              "repairs": 11,
+              "cost": 49
+            }
+          }
+        }
+      },
+      "CD": {
+        "fp": {
+          "eligible": 1651,
+          "t": 63,
+          "all": 34,
+          "share_of_t": 0.5396825396825397,
+          "branches": {
+            "Y": {
+              "repairs": 13,
+              "cost": 6
+            },
+            "R": {
+              "repairs": 14,
+              "cost": 11
+            },
+            "X": {
+              "repairs": 19,
+              "cost": 13
+            },
+            "T_pruned": {
+              "repairs": 8,
+              "cost": 8
+            },
+            "F3": {
+              "repairs": 19,
+              "cost": 8
+            }
+          }
+        },
+        "fn": {
+          "eligible": 495,
+          "t": 148,
+          "all": 130,
+          "share_of_t": 0.8783783783783784,
+          "branches": {
+            "Y": {
+              "repairs": 5,
+              "cost": 16
+            },
+            "R": {
+              "repairs": 14,
+              "cost": 29
+            },
+            "X": {
+              "repairs": 15,
+              "cost": 36
+            },
+            "T_pruned": {
+              "repairs": 4,
+              "cost": 11
+            },
+            "F3": {
+              "repairs": 8,
+              "cost": 27
+            }
+          }
+        }
+      },
+      "HYP": {
+        "fp": {
+          "eligible": 1878,
+          "t": 46,
+          "all": 31,
+          "share_of_t": 0.6739130434782609,
+          "branches": {
+            "Y": {
+              "repairs": 4,
+              "cost": 5
+            },
+            "R": {
+              "repairs": 6,
+              "cost": 13
+            },
+            "X": {
+              "repairs": 13,
+              "cost": 12
+            },
+            "T_pruned": {
+              "repairs": 5,
+              "cost": 6
+            },
+            "F3": {
+              "repairs": 11,
+              "cost": 10
+            }
+          }
+        },
+        "fn": {
+          "eligible": 268,
+          "t": 132,
+          "all": 113,
+          "share_of_t": 0.8560606060606061,
+          "branches": {
+            "Y": {
+              "repairs": 6,
+              "cost": 6
+            },
+            "R": {
+              "repairs": 8,
+              "cost": 11
+            },
+            "X": {
+              "repairs": 11,
+              "cost": 21
+            },
+            "T_pruned": {
+              "repairs": 3,
+              "cost": 5
+            },
+            "F3": {
+              "repairs": 8,
+              "cost": 26
+            }
+          }
+        }
+      },
+      "all_labels": {
+        "fp": {
+          "eligible": 7944,
+          "t": 504,
+          "all": 367,
+          "share_of_t": 0.7281746031746031,
+          "branches": {
+            "Y": {
+              "repairs": 42,
+              "cost": 36
+            },
+            "R": {
+              "repairs": 62,
+              "cost": 63
+            },
+            "X": {
+              "repairs": 101,
+              "cost": 98
+            },
+            "T_pruned": {
+              "repairs": 32,
+              "cost": 30
+            },
+            "F3": {
+              "repairs": 78,
+              "cost": 82
+            }
+          }
+        },
+        "fn": {
+          "eligible": 2786,
+          "t": 704,
+          "all": 583,
+          "share_of_t": 0.828125,
+          "branches": {
+            "Y": {
+              "repairs": 32,
+              "cost": 57
+            },
+            "R": {
+              "repairs": 58,
+              "cost": 95
+            },
+            "X": {
+              "repairs": 80,
+              "cost": 147
+            },
+            "T_pruned": {
+              "repairs": 22,
+              "cost": 30
+            },
+            "F3": {
+              "repairs": 65,
+              "cost": 141
+            }
+          }
+        }
+      }
+    },
+    "tuned": {
+      "NORM": {
+        "fp": {
+          "eligible": 1191,
+          "t": 202,
+          "all": 164,
+          "share_of_t": 0.8118811881188119,
+          "branches": {
+            "Y": {
+              "repairs": 7,
+              "cost": 7
+            },
+            "R": {
+              "repairs": 19,
+              "cost": 8
+            },
+            "X": {
+              "repairs": 26,
+              "cost": 19
+            },
+            "T_pruned": {
+              "repairs": 11,
+              "cost": 4
+            },
+            "F3": {
+              "repairs": 19,
+              "cost": 28
+            }
+          }
+        },
+        "fn": {
+          "eligible": 955,
+          "t": 80,
+          "all": 64,
+          "share_of_t": 0.8,
+          "branches": {
+            "Y": {
+              "repairs": 4,
+              "cost": 11
+            },
+            "R": {
+              "repairs": 3,
+              "cost": 22
+            },
+            "X": {
+              "repairs": 13,
+              "cost": 31
+            },
+            "T_pruned": {
+              "repairs": 3,
+              "cost": 9
+            },
+            "F3": {
+              "repairs": 13,
+              "cost": 21
+            }
+          }
+        }
+      },
+      "MI": {
+        "fp": {
+          "eligible": 1606,
+          "t": 196,
+          "all": 125,
+          "share_of_t": 0.6377551020408163,
+          "branches": {
+            "Y": {
+              "repairs": 27,
+              "cost": 9
+            },
+            "R": {
+              "repairs": 55,
+              "cost": 9
+            },
+            "X": {
+              "repairs": 37,
+              "cost": 32
+            },
+            "T_pruned": {
+              "repairs": 8,
+              "cost": 12
+            },
+            "F3": {
+              "repairs": 41,
+              "cost": 20
+            }
+          }
+        },
+        "fn": {
+          "eligible": 540,
+          "t": 93,
+          "all": 82,
+          "share_of_t": 0.8817204301075269,
+          "branches": {
+            "Y": {
+              "repairs": 4,
+              "cost": 25
+            },
+            "R": {
+              "repairs": 5,
+              "cost": 41
+            },
+            "X": {
+              "repairs": 8,
+              "cost": 22
+            },
+            "T_pruned": {
+              "repairs": 5,
+              "cost": 1
+            },
+            "F3": {
+              "repairs": 6,
+              "cost": 32
+            }
+          }
+        }
+      },
+      "STTC": {
+        "fp": {
+          "eligible": 1618,
+          "t": 144,
+          "all": 118,
+          "share_of_t": 0.8194444444444444,
+          "branches": {
+            "Y": {
+              "repairs": 8,
+              "cost": 18
+            },
+            "R": {
+              "repairs": 10,
+              "cost": 32
+            },
+            "X": {
+              "repairs": 15,
+              "cost": 58
+            },
+            "T_pruned": {
+              "repairs": 0,
+              "cost": 30
+            },
+            "F3": {
+              "repairs": 10,
+              "cost": 61
+            }
+          }
+        },
+        "fn": {
+          "eligible": 528,
+          "t": 102,
+          "all": 67,
+          "share_of_t": 0.6568627450980392,
+          "branches": {
+            "Y": {
+              "repairs": 10,
+              "cost": 2
+            },
+            "R": {
+              "repairs": 14,
+              "cost": 9
+            },
+            "X": {
+              "repairs": 24,
+              "cost": 15
+            },
+            "T_pruned": {
+              "repairs": 14,
+              "cost": 0
+            },
+            "F3": {
+              "repairs": 24,
+              "cost": 8
+            }
+          }
+        }
+      },
+      "CD": {
+        "fp": {
+          "eligible": 1651,
+          "t": 90,
+          "all": 57,
+          "share_of_t": 0.6333333333333333,
+          "branches": {
+            "Y": {
+              "repairs": 5,
+              "cost": 28
+            },
+            "R": {
+              "repairs": 15,
+              "cost": 23
+            },
+            "X": {
+              "repairs": 16,
+              "cost": 26
+            },
+            "T_pruned": {
+              "repairs": 12,
+              "cost": 7
+            },
+            "F3": {
+              "repairs": 26,
+              "cost": 12
+            }
+          }
+        },
+        "fn": {
+          "eligible": 495,
+          "t": 128,
+          "all": 98,
+          "share_of_t": 0.765625,
+          "branches": {
+            "Y": {
+              "repairs": 16,
+              "cost": 0
+            },
+            "R": {
+              "repairs": 15,
+              "cost": 10
+            },
+            "X": {
+              "repairs": 22,
+              "cost": 15
+            },
+            "T_pruned": {
+              "repairs": 5,
+              "cost": 9
+            },
+            "F3": {
+              "repairs": 7,
+              "cost": 20
+            }
+          }
+        }
+      },
+      "HYP": {
+        "fp": {
+          "eligible": 1878,
+          "t": 99,
+          "all": 48,
+          "share_of_t": 0.48484848484848486,
+          "branches": {
+            "Y": {
+              "repairs": 42,
+              "cost": 1
+            },
+            "R": {
+              "repairs": 30,
+              "cost": 12
+            },
+            "X": {
+              "repairs": 36,
+              "cost": 29
+            },
+            "T_pruned": {
+              "repairs": 12,
+              "cost": 6
+            },
+            "F3": {
+              "repairs": 25,
+              "cost": 44
+            }
+          }
+        },
+        "fn": {
+          "eligible": 268,
+          "t": 92,
+          "all": 73,
+          "share_of_t": 0.7934782608695652,
+          "branches": {
+            "Y": {
+              "repairs": 2,
+              "cost": 21
+            },
+            "R": {
+              "repairs": 8,
+              "cost": 15
+            },
+            "X": {
+              "repairs": 16,
+              "cost": 17
+            },
+            "T_pruned": {
+              "repairs": 2,
+              "cost": 4
+            },
+            "F3": {
+              "repairs": 12,
+              "cost": 10
+            }
+          }
+        }
+      },
+      "all_labels": {
+        "fp": {
+          "eligible": 7944,
+          "t": 731,
+          "all": 512,
+          "share_of_t": 0.7004103967168263,
+          "branches": {
+            "Y": {
+              "repairs": 89,
+              "cost": 63
+            },
+            "R": {
+              "repairs": 129,
+              "cost": 84
+            },
+            "X": {
+              "repairs": 130,
+              "cost": 164
+            },
+            "T_pruned": {
+              "repairs": 43,
+              "cost": 59
+            },
+            "F3": {
+              "repairs": 121,
+              "cost": 165
+            }
+          }
+        },
+        "fn": {
+          "eligible": 2786,
+          "t": 495,
+          "all": 384,
+          "share_of_t": 0.7757575757575758,
+          "branches": {
+            "Y": {
+              "repairs": 36,
+              "cost": 59
+            },
+            "R": {
+              "repairs": 45,
+              "cost": 97
+            },
+            "X": {
+              "repairs": 83,
+              "cost": 100
+            },
+            "T_pruned": {
+              "repairs": 29,
+              "cost": 23
+            },
+            "F3": {
+              "repairs": 62,
+              "cost": 91
+            }
+          }
+        }
+      }
+    }
+  }
+}

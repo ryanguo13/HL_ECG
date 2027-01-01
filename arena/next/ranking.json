@@ -1,0 +1,1587 @@
+{
+  "policy": "T",
+  "fit": "conditional LOO raw scores",
+  "dev": "Fold 9 probabilities",
+  "checks": {
+    "fit": {
+      "label_sha256": "6aa29f80d67ce9307bc33500aceadeb7124d35482331476f6ece27f62ef0e764",
+      "scores_f64_sha256": "9abad1684c5326052d04c50f682ef931d7e2fa29265e4cbc0129b81c55befece"
+    },
+    "dev": {
+      "label_sha256": "97bc65cce1ced8223066b89251d24e4cf6e7d62bb929f25db74c20777d396511",
+      "scores_f64_sha256": "6051808044dc328638104e943c54d40e935748150f6431b8336f8d475de50fa7"
+    }
+  },
+  "definitions": {
+    "p_n": "Positive and negative counts. Each cell is a Cartesian product.",
+    "rate": "(inversions + ties/2) / cell pairs",
+    "auc_loss": "(inversions + ties/2) / all class pairs",
+    "loss_share": "(inversions + ties/2) / all class (inversions + ties/2)",
+    "views": "Strata and tails separately sum to the total. Never add across views.",
+    "strata": "Positive only, comorbid without NORM, or with NORM vs negative by NORM flag. For NORM, single or mixed positive vs one or multiple negative diagnoses.",
+    "tails": "Low positive and high negative deciles, ceil counts, including boundary ties.",
+    "exact": "Selected exact label sets only. At least 20 on each side and above class rate in both splits. Top four by descending minimum split loss share."
+  },
+  "classes": {
+    "NORM": {
+      "fit": {
+        "total": {
+          "p": 7593,
+          "n": 9479,
+          "pairs": 71974047,
+          "inversions": 3236756,
+          "ties": 0,
+          "rate": 0.04497115467190556,
+          "auc_loss": 0.04497115467190556,
+          "loss_share": 1.0
+        },
+        "strata": {
+          "only vs one": {
+            "p": 7240,
+            "n": 5708,
+            "pairs": 41325920,
+            "inversions": 2564718,
+            "ties": 0,
+            "rate": 0.062060759929845485,
+            "auc_loss": 0.03563392787958693,
+            "loss_share": 0.7923729808487263
+          },
+          "only vs multiple": {
+            "p": 7240,
+            "n": 3771,
+            "pairs": 27302040,
+            "inversions": 339061,
+            "ties": 0,
+            "rate": 0.01241888884493613,
+            "auc_loss": 0.004710878631015427,
+            "loss_share": 0.10475333945468858
+          },
+          "mixed vs one": {
+            "p": 353,
+            "n": 5708,
+            "pairs": 2014924,
+            "inversions": 286871,
+            "ties": 0,
+            "rate": 0.142373111839454,
+            "auc_loss": 0.00398575614346099,
+            "loss_share": 0.08862917068818287
+          },
+          "mixed vs multiple": {
+            "p": 353,
+            "n": 3771,
+            "pairs": 1331163,
+            "inversions": 46106,
+            "ties": 0,
+            "rate": 0.0346358785513119,
+            "auc_loss": 0.0006405920178422092,
+            "loss_share": 0.01424450900840224
+          }
+        },
+        "tails": {
+          "low vs high": {
+            "p": 760,
+            "n": 948,
+            "pairs": 720480,
+            "inversions": 720480,
+            "ties": 0,
+            "rate": 1.0,
+            "auc_loss": 0.010010274953692683,
+            "loss_share": 0.2225932384152528
+          },
+          "low vs rest": {
+            "p": 760,
+            "n": 8531,
+            "pairs": 6483560,
+            "inversions": 1004838,
+            "ties": 0,
+            "rate": 0.1549824479144174,
+            "auc_loss": 0.013961115733842228,
+            "loss_share": 0.3104460144663361
+          },
+          "rest vs high": {
+            "p": 6833,
+            "n": 948,
+            "pairs": 6477684,
+            "inversions": 1477705,
+            "ties": 0,
+            "rate": 0.22812242770718671,
+            "auc_loss": 0.020531081154850164,
+            "loss_share": 0.4565388926443637
+          },
+          "rest vs rest": {
+            "p": 6833,
+            "n": 8531,
+            "pairs": 58292323,
+            "inversions": 33733,
+            "ties": 0,
+            "rate": 0.0005786868366868825,
+            "auc_loss": 0.0004686828295204798,
+            "loss_share": 0.010421854474047473
+          }
+        }
+      },
+      "dev": {
+        "total": {
+          "p": 955,
+          "n": 1191,
+          "pairs": 1137405,
+          "inversions": 64498,
+          "ties": 0,
+          "rate": 0.056706274370167176,
+          "auc_loss": 0.056706274370167176,
+          "loss_share": 1.0
+        },
+        "strata": {
+          "only vs one": {
+            "p": 914,
+            "n": 723,
+            "pairs": 660822,
+            "inversions": 51507,
+            "ties": 0,
+            "rate": 0.07794383358907542,
+            "auc_loss": 0.04528466113653448,
+            "loss_share": 0.7985829017954045
+          },
+          "only vs multiple": {
+            "p": 914,
+            "n": 468,
+            "pairs": 427752,
+            "inversions": 6594,
+            "ties": 0,
+            "rate": 0.015415474387027998,
+            "auc_loss": 0.00579740725599061,
+            "loss_share": 0.10223572823963534
+          },
+          "mixed vs one": {
+            "p": 41,
+            "n": 723,
+            "pairs": 29643,
+            "inversions": 5543,
+            "ties": 0,
+            "rate": 0.18699186991869918,
+            "auc_loss": 0.004873374040029717,
+            "loss_share": 0.08594064932245961
+          },
+          "mixed vs multiple": {
+            "p": 41,
+            "n": 468,
+            "pairs": 19188,
+            "inversions": 854,
+            "ties": 0,
+            "rate": 0.04450698353137378,
+            "auc_loss": 0.0007508319376123721,
+            "loss_share": 0.013240720642500543
+          }
+        },
+        "tails": {
+          "low vs high": {
+            "p": 96,
+            "n": 120,
+            "pairs": 11520,
+            "inversions": 11520,
+            "ties": 0,
+            "rate": 1.0,
+            "auc_loss": 0.010128318409009983,
+            "loss_share": 0.17861018946323917
+          },
+          "low vs rest": {
+            "p": 96,
+            "n": 1071,
+            "pairs": 102816,
+            "inversions": 18648,
+            "ties": 0,
+            "rate": 0.18137254901960784,
+            "auc_loss": 0.01639521542458491,
+            "loss_share": 0.2891252441936184
+          },
+          "rest vs high": {
+            "p": 859,
+            "n": 120,
+            "pairs": 103080,
+            "inversions": 31620,
+            "ties": 0,
+            "rate": 0.30675203725261935,
+            "auc_loss": 0.027800123966397194,
+            "loss_share": 0.49024775962045336
+          },
+          "rest vs rest": {
+            "p": 859,
+            "n": 1071,
+            "pairs": 919989,
+            "inversions": 2710,
+            "ties": 0,
+            "rate": 0.0029456873940884075,
+            "auc_loss": 0.0023826165701750913,
+            "loss_share": 0.04201680672268908
+          }
+        }
+      },
+      "exact": {
+        "NORM vs MI": {
+          "fit": {
+            "p": 7240,
+            "n": 2041,
+            "pairs": 14776840,
+            "inversions": 890606,
+            "ties": 0,
+            "rate": 0.06027039610633938,
+            "auc_loss": 0.012373988084899546,
+            "loss_share": 0.27515388864653373
+          },
+          "dev": {
+            "p": 914,
+            "n": 233,
+            "pairs": 212962,
+            "inversions": 17527,
+            "ties": 0,
+            "rate": 0.08230106779613264,
+            "auc_loss": 0.01540963860718038,
+            "loss_share": 0.2717448603057459
+          }
+        },
+        "NORM vs CD": {
+          "fit": {
+            "p": 7240,
+            "n": 1351,
+            "pairs": 9781240,
+            "inversions": 635772,
+            "ties": 0,
+            "rate": 0.06499912076587426,
+            "auc_loss": 0.008833350721545504,
+            "loss_share": 0.19642259101396584
+          },
+          "dev": {
+            "p": 914,
+            "n": 171,
+            "pairs": 156294,
+            "inversions": 10599,
+            "ties": 0,
+            "rate": 0.06781450343583247,
+            "auc_loss": 0.009318580452872987,
+            "loss_share": 0.16433067692021458
+          }
+        },
+        "NORM vs HYP": {
+          "fit": {
+            "p": 7240,
+            "n": 413,
+            "pairs": 2990120,
+            "inversions": 411374,
+            "ties": 0,
+            "rate": 0.1375777560766792,
+            "auc_loss": 0.00571558800910556,
+            "loss_share": 0.12709453539284393
+          },
+          "dev": {
+            "p": 914,
+            "n": 64,
+            "pairs": 58496,
+            "inversions": 13508,
+            "ties": 0,
+            "rate": 0.23092177242888404,
+            "auc_loss": 0.011876156690009276,
+            "loss_share": 0.20943285063102732
+          }
+        },
+        "NORM+CD vs MI": {
+          "fit": {
+            "p": 327,
+            "n": 2041,
+            "pairs": 667407,
+            "inversions": 84031,
+            "ties": 0,
+            "rate": 0.1259066806311591,
+            "auc_loss": 0.0011675180638376498,
+            "loss_share": 0.02596148736574521
+          },
+          "dev": {
+            "p": 35,
+            "n": 233,
+            "pairs": 8155,
+            "inversions": 1325,
+            "ties": 0,
+            "rate": 0.16247700797057021,
+            "auc_loss": 0.0011649324558974156,
+            "loss_share": 0.02054327265961735
+          }
+        }
+      }
+    },
+    "MI": {
+      "fit": {
+        "total": {
+          "p": 4375,
+          "n": 12697,
+          "pairs": 55549375,
+          "inversions": 3311817,
+          "ties": 0,
+          "rate": 0.05961933865142497,
+          "auc_loss": 0.05961933865142497,
+          "loss_share": 1.0
+        },
+        "strata": {
+          "only vs has_NORM": {
+            "p": 2041,
+            "n": 7592,
+            "pairs": 15495272,
+            "inversions": 569204,
+            "ties": 0,
+            "rate": 0.03673404377799886,
+            "auc_loss": 0.010246811957830308,
+            "loss_share": 0.17187060758489978
+          },
+          "only vs no_NORM": {
+            "p": 2041,
+            "n": 5105,
+            "pairs": 10419305,
+            "inversions": 1073149,
+            "ties": 0,
+            "rate": 0.10299621711812831,
+            "auc_loss": 0.019318831219973222,
+            "loss_share": 0.3240363220552343
+          },
+          "comorbid vs has_NORM": {
+            "p": 2333,
+            "n": 7592,
+            "pairs": 17712136,
+            "inversions": 571363,
+            "ties": 0,
+            "rate": 0.032258277601301164,
+            "auc_loss": 0.01028567828170884,
+            "loss_share": 0.17252251558585513
+          },
+          "comorbid vs no_NORM": {
+            "p": 2333,
+            "n": 5105,
+            "pairs": 11909965,
+            "inversions": 1097677,
+            "ties": 0,
+            "rate": 0.0921645865458043,
+            "auc_loss": 0.019760384342758133,
+            "loss_share": 0.3314425283764169
+          },
+          "with_NORM vs has_NORM": {
+            "p": 1,
+            "n": 7592,
+            "pairs": 7592,
+            "inversions": 88,
+            "ties": 0,
+            "rate": 0.011591148577449948,
+            "auc_loss": 1.5841762396066563e-06,
+            "loss_share": 2.657151648173797e-05
+          },
+          "with_NORM vs no_NORM": {
+            "p": 1,
+            "n": 5105,
+            "pairs": 5105,
+            "inversions": 336,
+            "ties": 0,
+            "rate": 0.06581782566111655,
+            "auc_loss": 6.048672914861778e-06,
+            "loss_share": 0.00010145488111209043
+          }
+        },
+        "tails": {
+          "low vs high": {
+            "p": 438,
+            "n": 1270,
+            "pairs": 556260,
+            "inversions": 556260,
+            "ties": 0,
+            "rate": 1.0,
+            "auc_loss": 0.010013794034586347,
+            "loss_share": 0.16796217906967686
+          },
+          "low vs rest": {
+            "p": 438,
+            "n": 11427,
+            "pairs": 5005026,
+            "inversions": 1311076,
+            "ties": 0,
+            "rate": 0.26195188596422875,
+            "auc_loss": 0.02360199372180155,
+            "loss_share": 0.39587815389558056
+          },
+          "rest vs high": {
+            "p": 3937,
+            "n": 1270,
+            "pairs": 4999990,
+            "inversions": 1321955,
+            "ties": 0,
+            "rate": 0.26439152878305755,
+            "auc_loss": 0.023797837509422923,
+            "loss_share": 0.3991630576206354
+          },
+          "rest vs rest": {
+            "p": 3937,
+            "n": 11427,
+            "pairs": 44988099,
+            "inversions": 122526,
+            "ties": 0,
+            "rate": 0.002723520280330138,
+            "auc_loss": 0.0022057133856141498,
+            "loss_share": 0.03699660941410712
+          }
+        }
+      },
+      "dev": {
+        "total": {
+          "p": 540,
+          "n": 1606,
+          "pairs": 867240,
+          "inversions": 59975,
+          "ties": 0,
+          "rate": 0.0691561736082284,
+          "auc_loss": 0.0691561736082284,
+          "loss_share": 1.0
+        },
+        "strata": {
+          "only vs has_NORM": {
+            "p": 233,
+            "n": 955,
+            "pairs": 222515,
+            "inversions": 12490,
+            "ties": 0,
+            "rate": 0.0561310473451228,
+            "auc_loss": 0.014402010977353443,
+            "loss_share": 0.2082534389328887
+          },
+          "only vs no_NORM": {
+            "p": 233,
+            "n": 651,
+            "pairs": 151683,
+            "inversions": 22634,
+            "ties": 0,
+            "rate": 0.14921909508646322,
+            "auc_loss": 0.02609888842765555,
+            "loss_share": 0.3773905794080867
+          },
+          "comorbid vs has_NORM": {
+            "p": 307,
+            "n": 955,
+            "pairs": 293185,
+            "inversions": 7402,
+            "ties": 0,
+            "rate": 0.02524685778603953,
+            "auc_loss": 0.008535122918684563,
+            "loss_share": 0.12341809087119633
+          },
+          "comorbid vs no_NORM": {
+            "p": 307,
+            "n": 651,
+            "pairs": 199857,
+            "inversions": 17449,
+            "ties": 0,
+            "rate": 0.08730742480873825,
+            "auc_loss": 0.020120151284534846,
+            "loss_share": 0.2909378907878283
+          }
+        },
+        "tails": {
+          "low vs high": {
+            "p": 54,
+            "n": 161,
+            "pairs": 8694,
+            "inversions": 8694,
+            "ties": 0,
+            "rate": 1.0,
+            "auc_loss": 0.010024906600249066,
+            "loss_share": 0.14496040016673614
+          },
+          "low vs rest": {
+            "p": 54,
+            "n": 1445,
+            "pairs": 78030,
+            "inversions": 21455,
+            "ties": 0,
+            "rate": 0.27495834935281305,
+            "auc_loss": 0.0247394031640607,
+            "loss_share": 0.35773238849520633
+          },
+          "rest vs high": {
+            "p": 486,
+            "n": 161,
+            "pairs": 78246,
+            "inversions": 25086,
+            "ties": 0,
+            "rate": 0.32060424814048,
+            "auc_loss": 0.028926248789262487,
+            "loss_share": 0.418274280950396
+          },
+          "rest vs rest": {
+            "p": 486,
+            "n": 1445,
+            "pairs": 702270,
+            "inversions": 4740,
+            "ties": 0,
+            "rate": 0.006749540774915631,
+            "auc_loss": 0.00546561505465615,
+            "loss_share": 0.07903293038766153
+          }
+        }
+      },
+      "exact": {
+        "MI vs STTC": {
+          "fit": {
+            "p": 2041,
+            "n": 1903,
+            "pairs": 3884023,
+            "inversions": 358357,
+            "ties": 0,
+            "rate": 0.0922643866938996,
+            "auc_loss": 0.0064511436897354835,
+            "loss_share": 0.10820555604370652
+          },
+          "dev": {
+            "p": 233,
+            "n": 255,
+            "pairs": 59415,
+            "inversions": 8431,
+            "ties": 0,
+            "rate": 0.1419001935538164,
+            "auc_loss": 0.00972164568054979,
+            "loss_share": 0.14057523968320135
+          }
+        },
+        "MI vs CD": {
+          "fit": {
+            "p": 2041,
+            "n": 1351,
+            "pairs": 2757391,
+            "inversions": 293376,
+            "ties": 0,
+            "rate": 0.10639622744833795,
+            "auc_loss": 0.005281355550805027,
+            "loss_share": 0.08858460476529953
+          },
+          "dev": {
+            "p": 233,
+            "n": 171,
+            "pairs": 39843,
+            "inversions": 6771,
+            "ties": 0,
+            "rate": 0.1699420224380694,
+            "auc_loss": 0.007807527328075273,
+            "loss_share": 0.11289704043351396
+          }
+        },
+        "MI+CD vs STTC": {
+          "fit": {
+            "p": 1035,
+            "n": 1903,
+            "pairs": 1969605,
+            "inversions": 170637,
+            "ties": 0,
+            "rate": 0.08663513750218953,
+            "auc_loss": 0.0030718077386109204,
+            "loss_share": 0.051523680203344566
+          },
+          "dev": {
+            "p": 129,
+            "n": 255,
+            "pairs": 32895,
+            "inversions": 2831,
+            "ties": 0,
+            "rate": 0.08606171150630795,
+            "auc_loss": 0.0032643789493104563,
+            "loss_share": 0.04720300125052105
+          }
+        },
+        "MI+CD vs CD": {
+          "fit": {
+            "p": 1035,
+            "n": 1351,
+            "pairs": 1398285,
+            "inversions": 141869,
+            "ties": 0,
+            "rate": 0.10145928762734349,
+            "auc_loss": 0.0025539261242813263,
+            "loss_share": 0.04283720990622368
+          },
+          "dev": {
+            "p": 129,
+            "n": 171,
+            "pairs": 22059,
+            "inversions": 2528,
+            "ties": 0,
+            "rate": 0.11460174985266784,
+            "auc_loss": 0.0029149946958166137,
+            "loss_share": 0.042150896206752816
+          }
+        }
+      }
+    },
+    "STTC": {
+      "fit": {
+        "total": {
+          "p": 4183,
+          "n": 12889,
+          "pairs": 53914687,
+          "inversions": 3758685,
+          "ties": 0,
+          "rate": 0.0697154191027762,
+          "auc_loss": 0.0697154191027762,
+          "loss_share": 1.0
+        },
+        "strata": {
+          "only vs has_NORM": {
+            "p": 1903,
+            "n": 7569,
+            "pairs": 14403807,
+            "inversions": 563383,
+            "ties": 0,
+            "rate": 0.03911347881848181,
+            "auc_loss": 0.010449527417269436,
+            "loss_share": 0.1498883253052597
+          },
+          "only vs no_NORM": {
+            "p": 1903,
+            "n": 5320,
+            "pairs": 10123960,
+            "inversions": 1256482,
+            "ties": 0,
+            "rate": 0.12410973571606368,
+            "auc_loss": 0.023305004070597685,
+            "loss_share": 0.33428765645431846
+          },
+          "comorbid vs has_NORM": {
+            "p": 2256,
+            "n": 7569,
+            "pairs": 17075664,
+            "inversions": 614515,
+            "ties": 0,
+            "rate": 0.03598776598087196,
+            "auc_loss": 0.011397914635023291,
+            "loss_share": 0.16349201915031453
+          },
+          "comorbid vs no_NORM": {
+            "p": 2256,
+            "n": 5320,
+            "pairs": 12001920,
+            "inversions": 1266940,
+            "ties": 0,
+            "rate": 0.10556144350237295,
+            "auc_loss": 0.023498977189647784,
+            "loss_share": 0.3370700125176757
+          },
+          "with_NORM vs has_NORM": {
+            "p": 24,
+            "n": 7569,
+            "pairs": 181656,
+            "inversions": 23274,
+            "ties": 0,
+            "rate": 0.12812128418549346,
+            "auc_loss": 0.00043168200160375594,
+            "loss_share": 0.0061920591909138435
+          },
+          "with_NORM vs no_NORM": {
+            "p": 24,
+            "n": 5320,
+            "pairs": 127680,
+            "inversions": 34091,
+            "ties": 0,
+            "rate": 0.2670034461152882,
+            "auc_loss": 0.0006323137886342547,
+            "loss_share": 0.009069927381517738
+          }
+        },
+        "tails": {
+          "low vs high": {
+            "p": 419,
+            "n": 1289,
+            "pairs": 540091,
+            "inversions": 540091,
+            "ties": 0,
+            "rate": 1.0,
+            "auc_loss": 0.010017511554875576,
+            "loss_share": 0.14369147720545883
+          },
+          "low vs rest": {
+            "p": 419,
+            "n": 11600,
+            "pairs": 4860400,
+            "inversions": 1384461,
+            "ties": 0,
+            "rate": 0.2848450744794667,
+            "auc_loss": 0.025678735740411514,
+            "loss_share": 0.36833653259052035
+          },
+          "rest vs high": {
+            "p": 3764,
+            "n": 1289,
+            "pairs": 4851796,
+            "inversions": 1648810,
+            "ties": 0,
+            "rate": 0.3398349806958083,
+            "auc_loss": 0.030581833851692396,
+            "loss_share": 0.4386667145557555
+          },
+          "rest vs rest": {
+            "p": 3764,
+            "n": 11600,
+            "pairs": 43662400,
+            "inversions": 185323,
+            "ties": 0,
+            "rate": 0.004244452893107113,
+            "auc_loss": 0.00343733795579672,
+            "loss_share": 0.049305275648265284
+          }
+        }
+      },
+      "dev": {
+        "total": {
+          "p": 528,
+          "n": 1618,
+          "pairs": 854304,
+          "inversions": 59934,
+          "ties": 0,
+          "rate": 0.07015535453421733,
+          "auc_loss": 0.07015535453421733,
+          "loss_share": 1.0
+        },
+        "strata": {
+          "only vs has_NORM": {
+            "p": 255,
+            "n": 950,
+            "pairs": 242250,
+            "inversions": 7943,
+            "ties": 0,
+            "rate": 0.03278844169246646,
+            "auc_loss": 0.009297627074203094,
+            "loss_share": 0.1325291153602296
+          },
+          "only vs no_NORM": {
+            "p": 255,
+            "n": 668,
+            "pairs": 170340,
+            "inversions": 19117,
+            "ties": 0,
+            "rate": 0.11222848420805448,
+            "auc_loss": 0.02237728021875117,
+            "loss_share": 0.31896753095071245
+          },
+          "comorbid vs has_NORM": {
+            "p": 268,
+            "n": 950,
+            "pairs": 254600,
+            "inversions": 10806,
+            "ties": 0,
+            "rate": 0.04244304791830322,
+            "auc_loss": 0.012648893134060007,
+            "loss_share": 0.18029832816097707
+          },
+          "comorbid vs no_NORM": {
+            "p": 268,
+            "n": 668,
+            "pairs": 179024,
+            "inversions": 21102,
+            "ties": 0,
+            "rate": 0.11787246402716954,
+            "auc_loss": 0.024700809079671874,
+            "loss_share": 0.3520872960256282
+          },
+          "with_NORM vs has_NORM": {
+            "p": 5,
+            "n": 950,
+            "pairs": 4750,
+            "inversions": 291,
+            "ties": 0,
+            "rate": 0.06126315789473684,
+            "auc_loss": 0.00034062816046746824,
+            "loss_share": 0.004855340874962459
+          },
+          "with_NORM vs no_NORM": {
+            "p": 5,
+            "n": 668,
+            "pairs": 3340,
+            "inversions": 675,
+            "ties": 0,
+            "rate": 0.20209580838323354,
+            "auc_loss": 0.000790116867063715,
+            "loss_share": 0.011262388627490239
+          }
+        },
+        "tails": {
+          "low vs high": {
+            "p": 53,
+            "n": 162,
+            "pairs": 8586,
+            "inversions": 8586,
+            "ties": 0,
+            "rate": 1.0,
+            "auc_loss": 0.010050286549050455,
+            "loss_share": 0.14325758334167585
+          },
+          "low vs rest": {
+            "p": 53,
+            "n": 1456,
+            "pairs": 77168,
+            "inversions": 21885,
+            "ties": 0,
+            "rate": 0.2836020111963508,
+            "auc_loss": 0.025617344645465782,
+            "loss_share": 0.36515166683351685
+          },
+          "rest vs high": {
+            "p": 475,
+            "n": 162,
+            "pairs": 76950,
+            "inversions": 26616,
+            "ties": 0,
+            "rate": 0.3458869395711501,
+            "auc_loss": 0.031155185975952356,
+            "loss_share": 0.4440884973470818
+          },
+          "rest vs rest": {
+            "p": 475,
+            "n": 1456,
+            "pairs": 691600,
+            "inversions": 2847,
+            "ties": 0,
+            "rate": 0.004116541353383458,
+            "auc_loss": 0.003332537363748736,
+            "loss_share": 0.0475022524777255
+          }
+        }
+      },
+      "exact": {
+        "STTC vs MI": {
+          "fit": {
+            "p": 1903,
+            "n": 2041,
+            "pairs": 3884023,
+            "inversions": 587980,
+            "ties": 0,
+            "rate": 0.15138427347108913,
+            "auc_loss": 0.010905748186945794,
+            "loss_share": 0.15643236929936932
+          },
+          "dev": {
+            "p": 255,
+            "n": 233,
+            "pairs": 59415,
+            "inversions": 8722,
+            "ties": 0,
+            "rate": 0.14679794664646975,
+            "auc_loss": 0.010209480465969959,
+            "loss_share": 0.14552674608736277
+          }
+        },
+        "STTC vs MI+CD": {
+          "fit": {
+            "p": 1903,
+            "n": 1035,
+            "pairs": 1969605,
+            "inversions": 256909,
+            "ties": 0,
+            "rate": 0.13043681347275216,
+            "auc_loss": 0.004765102318038126,
+            "loss_share": 0.06835076629193454
+          },
+          "dev": {
+            "p": 255,
+            "n": 129,
+            "pairs": 32895,
+            "inversions": 3729,
+            "ties": 0,
+            "rate": 0.11336069311445508,
+            "auc_loss": 0.00436495673671199,
+            "loss_share": 0.06221844028431275
+          }
+        },
+        "MI+STTC vs MI": {
+          "fit": {
+            "p": 473,
+            "n": 2041,
+            "pairs": 965393,
+            "inversions": 152098,
+            "ties": 0,
+            "rate": 0.15755034478186603,
+            "auc_loss": 0.0028210865807307755,
+            "loss_share": 0.04046574799431184
+          },
+          "dev": {
+            "p": 64,
+            "n": 233,
+            "pairs": 14912,
+            "inversions": 3157,
+            "ties": 0,
+            "rate": 0.21170869098712447,
+            "auc_loss": 0.0036954058508446644,
+            "loss_share": 0.05267460873627657
+          }
+        },
+        "MI+STTC+CD vs NORM": {
+          "fit": {
+            "p": 176,
+            "n": 7240,
+            "pairs": 1274240,
+            "inversions": 127179,
+            "ties": 0,
+            "rate": 0.0998077285283777,
+            "auc_loss": 0.0023588934124758993,
+            "loss_share": 0.033836035741223326
+          },
+          "dev": {
+            "p": 25,
+            "n": 914,
+            "pairs": 22850,
+            "inversions": 2175,
+            "ties": 0,
+            "rate": 0.09518599562363239,
+            "auc_loss": 0.002545932127205304,
+            "loss_share": 0.03628991891080188
+          }
+        }
+      }
+    },
+    "CD": {
+      "fit": {
+        "total": {
+          "p": 3903,
+          "n": 13169,
+          "pairs": 51398607,
+          "inversions": 3456078,
+          "ties": 0,
+          "rate": 0.06724069389662642,
+          "auc_loss": 0.06724069389662642,
+          "loss_share": 1.0
+        },
+        "strata": {
+          "only vs has_NORM": {
+            "p": 1351,
+            "n": 7261,
+            "pairs": 9809611,
+            "inversions": 318498,
+            "ties": 0,
+            "rate": 0.03246795413192225,
+            "auc_loss": 0.006196627079796151,
+            "loss_share": 0.09215590620350582
+          },
+          "only vs no_NORM": {
+            "p": 1351,
+            "n": 5908,
+            "pairs": 7981708,
+            "inversions": 482698,
+            "ties": 0,
+            "rate": 0.0604755272931558,
+            "auc_loss": 0.009391266187427997,
+            "loss_share": 0.13966640799194927
+          },
+          "comorbid vs has_NORM": {
+            "p": 2220,
+            "n": 7261,
+            "pairs": 16119420,
+            "inversions": 780709,
+            "ties": 0,
+            "rate": 0.04843282202461379,
+            "auc_loss": 0.015189302698417489,
+            "loss_share": 0.22589449659411623
+          },
+          "comorbid vs no_NORM": {
+            "p": 2220,
+            "n": 5908,
+            "pairs": 13115760,
+            "inversions": 1174859,
+            "ties": 0,
+            "rate": 0.08957612826096238,
+            "auc_loss": 0.022857798461347407,
+            "loss_share": 0.3399399550588847
+          },
+          "with_NORM vs has_NORM": {
+            "p": 332,
+            "n": 7261,
+            "pairs": 2410652,
+            "inversions": 297683,
+            "ties": 0,
+            "rate": 0.12348650904402626,
+            "auc_loss": 0.0057916550150863035,
+            "loss_share": 0.08613318333671867
+          },
+          "with_NORM vs no_NORM": {
+            "p": 332,
+            "n": 5908,
+            "pairs": 1961456,
+            "inversions": 401631,
+            "ties": 0,
+            "rate": 0.20476166684340613,
+            "auc_loss": 0.007814044454551073,
+            "loss_share": 0.11621005081482536
+          }
+        },
+        "tails": {
+          "low vs high": {
+            "p": 391,
+            "n": 1317,
+            "pairs": 514947,
+            "inversions": 514947,
+            "ties": 0,
+            "rate": 1.0,
+            "auc_loss": 0.010018695642860516,
+            "loss_share": 0.14899750526463812
+          },
+          "low vs rest": {
+            "p": 391,
+            "n": 11852,
+            "pairs": 4634132,
+            "inversions": 1755409,
+            "ties": 0,
+            "rate": 0.3787999564967075,
+            "auc_loss": 0.034152851652185824,
+            "loss_share": 0.5079193814491455
+          },
+          "rest vs high": {
+            "p": 3512,
+            "n": 1317,
+            "pairs": 4625304,
+            "inversions": 999376,
+            "ties": 0,
+            "rate": 0.216067095265522,
+            "auc_loss": 0.019443639785801978,
+            "loss_share": 0.2891647700080843
+          },
+          "rest vs rest": {
+            "p": 3512,
+            "n": 11852,
+            "pairs": 41624224,
+            "inversions": 186346,
+            "ties": 0,
+            "rate": 0.0044768642413609925,
+            "auc_loss": 0.0036255068157781006,
+            "loss_share": 0.05391834327813203
+          }
+        }
+      },
+      "dev": {
+        "total": {
+          "p": 495,
+          "n": 1651,
+          "pairs": 817245,
+          "inversions": 62209,
+          "ties": 0,
+          "rate": 0.07612038005738793,
+          "auc_loss": 0.07612038005738793,
+          "loss_share": 1.0
+        },
+        "strata": {
+          "only vs has_NORM": {
+            "p": 171,
+            "n": 919,
+            "pairs": 157149,
+            "inversions": 7812,
+            "ties": 0,
+            "rate": 0.0497107840329878,
+            "auc_loss": 0.009558944992015858,
+            "loss_share": 0.12557668504557218
+          },
+          "only vs no_NORM": {
+            "p": 171,
+            "n": 732,
+            "pairs": 125172,
+            "inversions": 10649,
+            "ties": 0,
+            "rate": 0.0850749368868437,
+            "auc_loss": 0.013030364211466574,
+            "loss_share": 0.1711810188236429
+          },
+          "comorbid vs has_NORM": {
+            "p": 288,
+            "n": 919,
+            "pairs": 264672,
+            "inversions": 13921,
+            "ties": 0,
+            "rate": 0.05259717688308548,
+            "auc_loss": 0.017034059553744593,
+            "loss_share": 0.22377790994872124
+          },
+          "comorbid vs no_NORM": {
+            "p": 288,
+            "n": 732,
+            "pairs": 210816,
+            "inversions": 21869,
+            "ties": 0,
+            "rate": 0.10373501062537947,
+            "auc_loss": 0.026759417310598412,
+            "loss_share": 0.3515407738430131
+          },
+          "with_NORM vs has_NORM": {
+            "p": 36,
+            "n": 919,
+            "pairs": 33084,
+            "inversions": 3188,
+            "ties": 0,
+            "rate": 0.09636077862410833,
+            "auc_loss": 0.0039009109875251607,
+            "loss_share": 0.05124660418910447
+          },
+          "with_NORM vs no_NORM": {
+            "p": 36,
+            "n": 732,
+            "pairs": 26352,
+            "inversions": 4770,
+            "ties": 0,
+            "rate": 0.18101092896174864,
+            "auc_loss": 0.005836683002037333,
+            "loss_share": 0.07667700814994614
+          }
+        },
+        "tails": {
+          "low vs high": {
+            "p": 50,
+            "n": 166,
+            "pairs": 8300,
+            "inversions": 8300,
+            "ties": 0,
+            "rate": 1.0,
+            "auc_loss": 0.010156073148199132,
+            "loss_share": 0.13342120914980146
+          },
+          "low vs rest": {
+            "p": 50,
+            "n": 1485,
+            "pairs": 74250,
+            "inversions": 31351,
+            "ties": 0,
+            "rate": 0.42223569023569024,
+            "auc_loss": 0.038361813164962774,
+            "loss_share": 0.5039624491633043
+          },
+          "rest vs high": {
+            "p": 445,
+            "n": 166,
+            "pairs": 73870,
+            "inversions": 17431,
+            "ties": 0,
+            "rate": 0.2359685934750237,
+            "auc_loss": 0.021328977234489045,
+            "loss_share": 0.280200614059059
+          },
+          "rest vs rest": {
+            "p": 445,
+            "n": 1485,
+            "pairs": 660825,
+            "inversions": 5127,
+            "ties": 0,
+            "rate": 0.007758483713539893,
+            "auc_loss": 0.0062735165097369825,
+            "loss_share": 0.0824157276278352
+          }
+        }
+      },
+      "exact": {
+        "STTC+CD vs NORM": {
+          "fit": {
+            "p": 386,
+            "n": 7240,
+            "pairs": 2794640,
+            "inversions": 208473,
+            "ties": 0,
+            "rate": 0.0745974436778977,
+            "auc_loss": 0.004056004864100694,
+            "loss_share": 0.060320687206712346
+          },
+          "dev": {
+            "p": 47,
+            "n": 914,
+            "pairs": 42958,
+            "inversions": 3743,
+            "ties": 0,
+            "rate": 0.08713161692816239,
+            "auc_loss": 0.004580021902856548,
+            "loss_share": 0.0601681428732177
+          }
+        },
+        "NORM+CD vs NORM": {
+          "fit": {
+            "p": 327,
+            "n": 7240,
+            "pairs": 2367480,
+            "inversions": 295821,
+            "ties": 0,
+            "rate": 0.12495184753408688,
+            "auc_loss": 0.005755428352367604,
+            "loss_share": 0.08559442234810673
+          },
+          "dev": {
+            "p": 35,
+            "n": 914,
+            "pairs": 31990,
+            "inversions": 3152,
+            "ties": 0,
+            "rate": 0.09853079087214754,
+            "auc_loss": 0.0038568605497739357,
+            "loss_share": 0.0506679097879728
+          }
+        },
+        "MI+CD vs MI": {
+          "fit": {
+            "p": 1035,
+            "n": 2041,
+            "pairs": 2112435,
+            "inversions": 176231,
+            "ties": 0,
+            "rate": 0.0834255255191284,
+            "auc_loss": 0.003428711599129525,
+            "loss_share": 0.0509916153512739
+          },
+          "dev": {
+            "p": 129,
+            "n": 233,
+            "pairs": 30057,
+            "inversions": 2758,
+            "ties": 0,
+            "rate": 0.09175899124995841,
+            "auc_loss": 0.0033747529810521934,
+            "loss_share": 0.0443344210644762
+          }
+        },
+        "STTC+CD vs MI": {
+          "fit": {
+            "p": 386,
+            "n": 2041,
+            "pairs": 787826,
+            "inversions": 114398,
+            "ties": 0,
+            "rate": 0.1452071904202197,
+            "auc_loss": 0.0022257023424778807,
+            "loss_share": 0.03310052608766353
+          },
+          "dev": {
+            "p": 47,
+            "n": 233,
+            "pairs": 10951,
+            "inversions": 2235,
+            "ties": 0,
+            "rate": 0.20409095059811888,
+            "auc_loss": 0.0027347980103885616,
+            "loss_share": 0.03592727740359112
+          }
+        }
+      }
+    },
+    "HYP": {
+      "fit": {
+        "total": {
+          "p": 2116,
+          "n": 14956,
+          "pairs": 31646896,
+          "inversions": 2609366,
+          "ties": 0,
+          "rate": 0.08245250971848866,
+          "auc_loss": 0.08245250971848866,
+          "loss_share": 1.0
+        },
+        "strata": {
+          "only vs has_NORM": {
+            "p": 413,
+            "n": 7591,
+            "pairs": 3135083,
+            "inversions": 200028,
+            "ties": 0,
+            "rate": 0.06380309548423439,
+            "auc_loss": 0.006320619880066595,
+            "loss_share": 0.07665770152596454
+          },
+          "only vs no_NORM": {
+            "p": 413,
+            "n": 7365,
+            "pairs": 3041745,
+            "inversions": 421670,
+            "ties": 0,
+            "rate": 0.13862766273964452,
+            "auc_loss": 0.01332421353424361,
+            "loss_share": 0.161598641202499
+          },
+          "comorbid vs has_NORM": {
+            "p": 1701,
+            "n": 7591,
+            "pairs": 12912291,
+            "inversions": 658269,
+            "ties": 0,
+            "rate": 0.05098003135152391,
+            "auc_loss": 0.020800428579156705,
+            "loss_share": 0.2522716246015316
+          },
+          "comorbid vs no_NORM": {
+            "p": 1701,
+            "n": 7365,
+            "pairs": 12527865,
+            "inversions": 1325119,
+            "ties": 0,
+            "rate": 0.10577372920286099,
+            "auc_loss": 0.04187200539351474,
+            "loss_share": 0.5078317874916742
+          },
+          "with_NORM vs has_NORM": {
+            "p": 2,
+            "n": 7591,
+            "pairs": 15182,
+            "inversions": 1099,
+            "ties": 0,
+            "rate": 0.07238835463048347,
+            "auc_loss": 3.4726944468740316e-05,
+            "loss_share": 0.0004211751053704233
+          },
+          "with_NORM vs no_NORM": {
+            "p": 2,
+            "n": 7365,
+            "pairs": 14730,
+            "inversions": 3181,
+            "ties": 0,
+            "rate": 0.21595383570943652,
+            "auc_loss": 0.00010051538703827384,
+            "loss_share": 0.0012190700729602516
+          }
+        },
+        "tails": {
+          "low vs high": {
+            "p": 212,
+            "n": 1496,
+            "pairs": 317152,
+            "inversions": 317152,
+            "ties": 0,
+            "rate": 1.0,
+            "auc_loss": 0.01002158315937209,
+            "loss_share": 0.12154370065372201
+          },
+          "low vs rest": {
+            "p": 212,
+            "n": 13460,
+            "pairs": 2853520,
+            "inversions": 1201520,
+            "ties": 0,
+            "rate": 0.4210659115758782,
+            "auc_loss": 0.037966440689791506,
+            "loss_share": 0.4604643426794095
+          },
+          "rest vs high": {
+            "p": 1904,
+            "n": 1496,
+            "pairs": 2848384,
+            "inversions": 881539,
+            "ties": 0,
+            "rate": 0.30948741461825374,
+            "auc_loss": 0.027855464877187323,
+            "loss_share": 0.33783647062159927
+          },
+          "rest vs rest": {
+            "p": 1904,
+            "n": 13460,
+            "pairs": 25627840,
+            "inversions": 209155,
+            "ties": 0,
+            "rate": 0.00816124183700226,
+            "auc_loss": 0.006609020992137744,
+            "loss_share": 0.08015548604526923
+          }
+        }
+      },
+      "dev": {
+        "total": {
+          "p": 268,
+          "n": 1878,
+          "pairs": 503304,
+          "inversions": 46586,
+          "ties": 0,
+          "rate": 0.09256036113362898,
+          "auc_loss": 0.09256036113362898,
+          "loss_share": 1.0
+        },
+        "strata": {
+          "only vs has_NORM": {
+            "p": 64,
+            "n": 954,
+            "pairs": 61056,
+            "inversions": 4576,
+            "ties": 0,
+            "rate": 0.0749475890985325,
+            "auc_loss": 0.009091920588749544,
+            "loss_share": 0.09822693513072597
+          },
+          "only vs no_NORM": {
+            "p": 64,
+            "n": 924,
+            "pairs": 59136,
+            "inversions": 9418,
+            "ties": 0,
+            "rate": 0.15926001082251082,
+            "auc_loss": 0.018712348799135314,
+            "loss_share": 0.20216374017945304
+          },
+          "comorbid vs has_NORM": {
+            "p": 203,
+            "n": 954,
+            "pairs": 193662,
+            "inversions": 10147,
+            "ties": 0,
+            "rate": 0.05239541056066756,
+            "auc_loss": 0.020160777581739862,
+            "loss_share": 0.21781221826299746
+          },
+          "comorbid vs no_NORM": {
+            "p": 203,
+            "n": 924,
+            "pairs": 187572,
+            "inversions": 21037,
+            "ties": 0,
+            "rate": 0.11215426609515279,
+            "auc_loss": 0.041797800136696706,
+            "loss_share": 0.4515734340789078
+          },
+          "with_NORM vs has_NORM": {
+            "p": 1,
+            "n": 954,
+            "pairs": 954,
+            "inversions": 664,
+            "ties": 0,
+            "rate": 0.6960167714884696,
+            "auc_loss": 0.0013192821833325386,
+            "loss_share": 0.014253209118619327
+          },
+          "with_NORM vs no_NORM": {
+            "p": 1,
+            "n": 924,
+            "pairs": 924,
+            "inversions": 744,
+            "ties": 0,
+            "rate": 0.8051948051948052,
+            "auc_loss": 0.0014782318439750131,
+            "loss_share": 0.015970463229296353
+          }
+        },
+        "tails": {
+          "low vs high": {
+            "p": 27,
+            "n": 188,
+            "pairs": 5076,
+            "inversions": 5076,
+            "ties": 0,
+            "rate": 1.0,
+            "auc_loss": 0.01008535596776501,
+            "loss_share": 0.10895977332245739
+          },
+          "low vs rest": {
+            "p": 27,
+            "n": 1690,
+            "pairs": 45630,
+            "inversions": 21844,
+            "ties": 0,
+            "rate": 0.4787201402586018,
+            "auc_loss": 0.04340120483842767,
+            "loss_share": 0.46889623492036236
+          },
+          "rest vs high": {
+            "p": 241,
+            "n": 188,
+            "pairs": 45308,
+            "inversions": 15807,
+            "ties": 0,
+            "rate": 0.3488787852034961,
+            "auc_loss": 0.03140646607219494,
+            "loss_share": 0.33930794659339714
+          },
+          "rest vs rest": {
+            "p": 241,
+            "n": 1690,
+            "pairs": 407290,
+            "inversions": 3859,
+            "ties": 0,
+            "rate": 0.009474821380343244,
+            "auc_loss": 0.007667334255241365,
+            "loss_share": 0.08283604516378311
+          }
+        }
+      },
+      "exact": {
+        "CD+HYP vs NORM": {
+          "fit": {
+            "p": 235,
+            "n": 7240,
+            "pairs": 1701400,
+            "inversions": 209400,
+            "ties": 0,
+            "rate": 0.12307511461149641,
+            "auc_loss": 0.006616762667656253,
+            "loss_share": 0.08024937858468302
+          },
+          "dev": {
+            "p": 38,
+            "n": 914,
+            "pairs": 34732,
+            "inversions": 4284,
+            "ties": 0,
+            "rate": 0.12334446619831856,
+            "auc_loss": 0.008511754327404511,
+            "loss_share": 0.09195895762675482
+          }
+        },
+        "HYP vs STTC": {
+          "fit": {
+            "p": 413,
+            "n": 1903,
+            "pairs": 785939,
+            "inversions": 109254,
+            "ties": 0,
+            "rate": 0.1390107883690719,
+            "auc_loss": 0.0034522817024456366,
+            "loss_share": 0.04186994082087373
+          },
+          "dev": {
+            "p": 64,
+            "n": 255,
+            "pairs": 16320,
+            "inversions": 2769,
+            "ties": 0,
+            "rate": 0.16966911764705883,
+            "auc_loss": 0.00550164512898765,
+            "loss_share": 0.05943845790580861
+          }
+        },
+        "CD+HYP vs STTC": {
+          "fit": {
+            "p": 235,
+            "n": 1903,
+            "pairs": 447205,
+            "inversions": 104454,
+            "ties": 0,
+            "rate": 0.23357073377981016,
+            "auc_loss": 0.0033006080596340317,
+            "loss_share": 0.040030413518072974
+          },
+          "dev": {
+            "p": 38,
+            "n": 255,
+            "pairs": 9690,
+            "inversions": 2603,
+            "ties": 0,
+            "rate": 0.26862745098039215,
+            "auc_loss": 0.005171824583154515,
+            "loss_share": 0.05587515562615378
+          }
+        },
+        "MI+HYP vs NORM": {
+          "fit": {
+            "p": 146,
+            "n": 7240,
+            "pairs": 1057040,
+            "inversions": 90126,
+            "ties": 0,
+            "rate": 0.08526262014682509,
+            "auc_loss": 0.002847862235841392,
+            "loss_share": 0.034539424519212714
+          },
+          "dev": {
+            "p": 20,
+            "n": 914,
+            "pairs": 18280,
+            "inversions": 2684,
+            "ties": 0,
+            "rate": 0.14682713347921225,
+            "auc_loss": 0.00533276111455502,
+            "loss_share": 0.05761387541321427
+          }
+        }
+      }
+    }
+  }
+}

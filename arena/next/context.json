@@ -1,0 +1,1096 @@
+{
+  "fit_conditional_loo": {
+    "NORM": {
+      "all": {
+        "n_pos": 7593,
+        "n_neg": 9479,
+        "auroc": 0.9550288453280944,
+        "fixed_05": {
+          "fn": 769,
+          "fp": 1210
+        },
+        "positive_le_01": 172,
+        "negative_ge_09": 361
+      },
+      "MI": {
+        "absent": {
+          "n_pos": 7592,
+          "n_neg": 5105,
+          "auroc": 0.9471133333814965,
+          "fixed_05": {
+            "fn": 768,
+            "fp": 759
+          },
+          "positive_le_01": 172,
+          "negative_ge_09": 230
+        },
+        "present": {
+          "n_pos": 1,
+          "n_neg": 4374,
+          "auroc": 0.8237311385459534,
+          "fixed_05": {
+            "fn": 1,
+            "fp": 451
+          },
+          "positive_le_01": 0,
+          "negative_ge_09": 131
+        }
+      },
+      "STTC": {
+        "absent": {
+          "n_pos": 7569,
+          "n_neg": 5320,
+          "auroc": 0.9419371605788154,
+          "fixed_05": {
+            "fn": 755,
+            "fp": 907
+          },
+          "positive_le_01": 168,
+          "negative_ge_09": 302
+        },
+        "present": {
+          "n_pos": 24,
+          "n_neg": 4159,
+          "auroc": 0.8482407630039273,
+          "fixed_05": {
+            "fn": 14,
+            "fp": 303
+          },
+          "positive_le_01": 4,
+          "negative_ge_09": 59
+        }
+      },
+      "CD": {
+        "absent": {
+          "n_pos": 7261,
+          "n_neg": 5908,
+          "auroc": 0.9520741392346886,
+          "fixed_05": {
+            "fn": 685,
+            "fp": 860
+          },
+          "positive_le_01": 153,
+          "negative_ge_09": 246
+        },
+        "present": {
+          "n_pos": 332,
+          "n_neg": 3571,
+          "auroc": 0.9262668146683626,
+          "fixed_05": {
+            "fn": 84,
+            "fp": 350
+          },
+          "positive_le_01": 19,
+          "negative_ge_09": 115
+        }
+      },
+      "HYP": {
+        "absent": {
+          "n_pos": 7591,
+          "n_neg": 7365,
+          "auroc": 0.9533583513473947,
+          "fixed_05": {
+            "fn": 767,
+            "fp": 981
+          },
+          "positive_le_01": 172,
+          "negative_ge_09": 281
+        },
+        "present": {
+          "n_pos": 2,
+          "n_neg": 2114,
+          "auroc": 0.8327814569536424,
+          "fixed_05": {
+            "fn": 2,
+            "fp": 229
+          },
+          "positive_le_01": 0,
+          "negative_ge_09": 80
+        }
+      }
+    },
+    "MI": {
+      "all": {
+        "n_pos": 4375,
+        "n_neg": 12697,
+        "auroc": 0.940380661348575,
+        "fixed_05": {
+          "fn": 1304,
+          "fp": 608
+        },
+        "positive_le_01": 498,
+        "negative_ge_09": 168
+      },
+      "NORM": {
+        "absent": {
+          "n_pos": 4374,
+          "n_neg": 5105,
+          "auroc": 0.9027811477939045,
+          "fixed_05": {
+            "fn": 1304,
+            "fp": 466
+          },
+          "positive_le_01": 498,
+          "negative_ge_09": 137
+        },
+        "present": {
+          "n_pos": 1,
+          "n_neg": 7592,
+          "auroc": 0.9884088514225501,
+          "fixed_05": {
+            "fn": 0,
+            "fp": 142
+          },
+          "positive_le_01": 0,
+          "negative_ge_09": 31
+        }
+      },
+      "STTC": {
+        "absent": {
+          "n_pos": 3322,
+          "n_neg": 9567,
+          "auroc": 0.9520800952149192,
+          "fixed_05": {
+            "fn": 1015,
+            "fp": 302
+          },
+          "positive_le_01": 408,
+          "negative_ge_09": 82
+        },
+        "present": {
+          "n_pos": 1053,
+          "n_neg": 3130,
+          "auroc": 0.9112846605924348,
+          "fixed_05": {
+            "fn": 289,
+            "fp": 306
+          },
+          "positive_le_01": 90,
+          "negative_ge_09": 86
+        }
+      },
+      "CD": {
+        "absent": {
+          "n_pos": 2942,
+          "n_neg": 10227,
+          "auroc": 0.9502970868557703,
+          "fixed_05": {
+            "fn": 915,
+            "fp": 351
+          },
+          "positive_le_01": 338,
+          "negative_ge_09": 85
+        },
+        "present": {
+          "n_pos": 1433,
+          "n_neg": 2470,
+          "auroc": 0.9001517159154798,
+          "fixed_05": {
+            "fn": 389,
+            "fp": 257
+          },
+          "positive_le_01": 160,
+          "negative_ge_09": 83
+        }
+      },
+      "HYP": {
+        "absent": {
+          "n_pos": 3725,
+          "n_neg": 11231,
+          "auroc": 0.9440551828322733,
+          "fixed_05": {
+            "fn": 1132,
+            "fp": 464
+          },
+          "positive_le_01": 436,
+          "negative_ge_09": 120
+        },
+        "present": {
+          "n_pos": 650,
+          "n_neg": 1466,
+          "auroc": 0.9124441179557141,
+          "fixed_05": {
+            "fn": 172,
+            "fp": 144
+          },
+          "positive_le_01": 62,
+          "negative_ge_09": 48
+        }
+      }
+    },
+    "STTC": {
+      "all": {
+        "n_pos": 4183,
+        "n_neg": 12889,
+        "auroc": 0.9302845808972238,
+        "fixed_05": {
+          "fn": 1222,
+          "fp": 851
+        },
+        "positive_le_01": 421,
+        "negative_ge_09": 256
+      },
+      "NORM": {
+        "absent": {
+          "n_pos": 4159,
+          "n_neg": 5320,
+          "auroc": 0.8859515644123532,
+          "fixed_05": {
+            "fn": 1205,
+            "fp": 712
+          },
+          "positive_le_01": 414,
+          "negative_ge_09": 228
+        },
+        "present": {
+          "n_pos": 24,
+          "n_neg": 7569,
+          "auroc": 0.8718787158145065,
+          "fixed_05": {
+            "fn": 17,
+            "fp": 139
+          },
+          "positive_le_01": 7,
+          "negative_ge_09": 28
+        }
+      },
+      "MI": {
+        "absent": {
+          "n_pos": 3130,
+          "n_neg": 9567,
+          "auroc": 0.9552842555496448,
+          "fixed_05": {
+            "fn": 903,
+            "fp": 273
+          },
+          "positive_le_01": 326,
+          "negative_ge_09": 66
+        },
+        "present": {
+          "n_pos": 1053,
+          "n_neg": 3322,
+          "auroc": 0.8552934678762494,
+          "fixed_05": {
+            "fn": 319,
+            "fp": 578
+          },
+          "positive_le_01": 95,
+          "negative_ge_09": 190
+        }
+      },
+      "CD": {
+        "absent": {
+          "n_pos": 3328,
+          "n_neg": 9841,
+          "auroc": 0.9404658468690642,
+          "fixed_05": {
+            "fn": 930,
+            "fp": 602
+          },
+          "positive_le_01": 301,
+          "negative_ge_09": 187
+        },
+        "present": {
+          "n_pos": 855,
+          "n_neg": 3048,
+          "auroc": 0.8903996101364521,
+          "fixed_05": {
+            "fn": 292,
+            "fp": 249
+          },
+          "positive_le_01": 120,
+          "negative_ge_09": 69
+        }
+      },
+      "HYP": {
+        "absent": {
+          "n_pos": 2962,
+          "n_neg": 11994,
+          "auroc": 0.9221530639278674,
+          "fixed_05": {
+            "fn": 1051,
+            "fp": 725
+          },
+          "positive_le_01": 367,
+          "negative_ge_09": 196
+        },
+        "present": {
+          "n_pos": 1221,
+          "n_neg": 895,
+          "auroc": 0.9220988382999556,
+          "fixed_05": {
+            "fn": 171,
+            "fp": 126
+          },
+          "positive_le_01": 54,
+          "negative_ge_09": 60
+        }
+      }
+    },
+    "CD": {
+      "all": {
+        "n_pos": 3903,
+        "n_neg": 13169,
+        "auroc": 0.9327593061033735,
+        "fixed_05": {
+          "fn": 1279,
+          "fp": 400
+        },
+        "positive_le_01": 738,
+        "negative_ge_09": 124
+      },
+      "NORM": {
+        "absent": {
+          "n_pos": 3571,
+          "n_neg": 5908,
+          "auroc": 0.9214333682127164,
+          "fixed_05": {
+            "fn": 1047,
+            "fp": 315
+          },
+          "positive_le_01": 597,
+          "negative_ge_09": 107
+        },
+        "present": {
+          "n_pos": 332,
+          "n_neg": 7261,
+          "auroc": 0.8765134909559739,
+          "fixed_05": {
+            "fn": 232,
+            "fp": 85
+          },
+          "positive_le_01": 141,
+          "negative_ge_09": 17
+        }
+      },
+      "MI": {
+        "absent": {
+          "n_pos": 2470,
+          "n_neg": 10227,
+          "auroc": 0.9382809812400217,
+          "fixed_05": {
+            "fn": 848,
+            "fp": 177
+          },
+          "positive_le_01": 499,
+          "negative_ge_09": 40
+        },
+        "present": {
+          "n_pos": 1433,
+          "n_neg": 2942,
+          "auroc": 0.9063482741231617,
+          "fixed_05": {
+            "fn": 431,
+            "fp": 223
+          },
+          "positive_le_01": 239,
+          "negative_ge_09": 84
+        }
+      },
+      "STTC": {
+        "absent": {
+          "n_pos": 3048,
+          "n_neg": 9841,
+          "auroc": 0.9443895804178833,
+          "fixed_05": {
+            "fn": 913,
+            "fp": 237
+          },
+          "positive_le_01": 517,
+          "negative_ge_09": 74
+        },
+        "present": {
+          "n_pos": 855,
+          "n_neg": 3328,
+          "auroc": 0.887605783288349,
+          "fixed_05": {
+            "fn": 366,
+            "fp": 163
+          },
+          "positive_le_01": 221,
+          "negative_ge_09": 50
+        }
+      },
+      "HYP": {
+        "absent": {
+          "n_pos": 3279,
+          "n_neg": 11677,
+          "auroc": 0.9356071317097445,
+          "fixed_05": {
+            "fn": 1090,
+            "fp": 317
+          },
+          "positive_le_01": 629,
+          "negative_ge_09": 99
+        },
+        "present": {
+          "n_pos": 624,
+          "n_neg": 1492,
+          "auroc": 0.9120222382621846,
+          "fixed_05": {
+            "fn": 189,
+            "fp": 83
+          },
+          "positive_le_01": 109,
+          "negative_ge_09": 25
+        }
+      }
+    },
+    "HYP": {
+      "all": {
+        "n_pos": 2116,
+        "n_neg": 14956,
+        "auroc": 0.9175474902815114,
+        "fixed_05": {
+          "fn": 917,
+          "fp": 423
+        },
+        "positive_le_01": 536,
+        "negative_ge_09": 131
+      },
+      "NORM": {
+        "absent": {
+          "n_pos": 2114,
+          "n_neg": 7365,
+          "auroc": 0.8878077870929328,
+          "fixed_05": {
+            "fn": 915,
+            "fp": 334
+          },
+          "positive_le_01": 535,
+          "negative_ge_09": 112
+        },
+        "present": {
+          "n_pos": 2,
+          "n_neg": 7591,
+          "auroc": 0.9276116453695165,
+          "fixed_05": {
+            "fn": 2,
+            "fp": 89
+          },
+          "positive_le_01": 1,
+          "negative_ge_09": 19
+        }
+      },
+      "MI": {
+        "absent": {
+          "n_pos": 1466,
+          "n_neg": 11231,
+          "auroc": 0.9243248230177556,
+          "fixed_05": {
+            "fn": 637,
+            "fp": 262
+          },
+          "positive_le_01": 379,
+          "negative_ge_09": 74
+        },
+        "present": {
+          "n_pos": 650,
+          "n_neg": 3725,
+          "auroc": 0.8978321115126484,
+          "fixed_05": {
+            "fn": 280,
+            "fp": 161
+          },
+          "positive_le_01": 157,
+          "negative_ge_09": 57
+        }
+      },
+      "STTC": {
+        "absent": {
+          "n_pos": 895,
+          "n_neg": 11994,
+          "auroc": 0.8824584545531612,
+          "fixed_05": {
+            "fn": 564,
+            "fp": 239
+          },
+          "positive_le_01": 360,
+          "negative_ge_09": 73
+        },
+        "present": {
+          "n_pos": 1221,
+          "n_neg": 2962,
+          "auroc": 0.9262443033543644,
+          "fixed_05": {
+            "fn": 353,
+            "fp": 184
+          },
+          "positive_le_01": 176,
+          "negative_ge_09": 58
+        }
+      },
+      "CD": {
+        "absent": {
+          "n_pos": 1492,
+          "n_neg": 11677,
+          "auroc": 0.9432842821788715,
+          "fixed_05": {
+            "fn": 573,
+            "fp": 269
+          },
+          "positive_le_01": 319,
+          "negative_ge_09": 79
+        },
+        "present": {
+          "n_pos": 624,
+          "n_neg": 3279,
+          "auroc": 0.8297132685856381,
+          "fixed_05": {
+            "fn": 344,
+            "fp": 154
+          },
+          "positive_le_01": 217,
+          "negative_ge_09": 52
+        }
+      }
+    }
+  },
+  "dev": {
+    "NORM": {
+      "all": {
+        "n_pos": 955,
+        "n_neg": 1191,
+        "auroc": 0.9432937256298328,
+        "fixed_05": {
+          "fn": 87,
+          "fp": 197
+        },
+        "positive_le_01": 20,
+        "negative_ge_09": 72
+      },
+      "MI": {
+        "absent": {
+          "n_pos": 955,
+          "n_neg": 651,
+          "auroc": 0.9313967235264315,
+          "fixed_05": {
+            "fn": 87,
+            "fp": 129
+          },
+          "positive_le_01": 20,
+          "negative_ge_09": 47
+        },
+        "present": {
+          "n_pos": 0,
+          "n_neg": 540,
+          "auroc": null,
+          "fixed_05": {
+            "fn": 0,
+            "fp": 68
+          },
+          "positive_le_01": 0,
+          "negative_ge_09": 25
+        }
+      },
+      "STTC": {
+        "absent": {
+          "n_pos": 950,
+          "n_neg": 668,
+          "auroc": 0.9210163882760793,
+          "fixed_05": {
+            "fn": 84,
+            "fp": 154
+          },
+          "positive_le_01": 18,
+          "negative_ge_09": 68
+        },
+        "present": {
+          "n_pos": 5,
+          "n_neg": 523,
+          "auroc": 0.7395793499043977,
+          "fixed_05": {
+            "fn": 3,
+            "fp": 43
+          },
+          "positive_le_01": 2,
+          "negative_ge_09": 4
+        }
+      },
+      "CD": {
+        "absent": {
+          "n_pos": 919,
+          "n_neg": 732,
+          "auroc": 0.9363869613561903,
+          "fixed_05": {
+            "fn": 79,
+            "fp": 144
+          },
+          "positive_le_01": 19,
+          "negative_ge_09": 49
+        },
+        "present": {
+          "n_pos": 36,
+          "n_neg": 459,
+          "auroc": 0.9194504962478819,
+          "fixed_05": {
+            "fn": 8,
+            "fp": 53
+          },
+          "positive_le_01": 1,
+          "negative_ge_09": 23
+        }
+      },
+      "HYP": {
+        "absent": {
+          "n_pos": 954,
+          "n_neg": 924,
+          "auroc": 0.9486123589897175,
+          "fixed_05": {
+            "fn": 87,
+            "fp": 144
+          },
+          "positive_le_01": 20,
+          "negative_ge_09": 45
+        },
+        "present": {
+          "n_pos": 1,
+          "n_neg": 267,
+          "auroc": 0.947565543071161,
+          "fixed_05": {
+            "fn": 0,
+            "fp": 53
+          },
+          "positive_le_01": 0,
+          "negative_ge_09": 27
+        }
+      }
+    },
+    "MI": {
+      "all": {
+        "n_pos": 540,
+        "n_neg": 1606,
+        "auroc": 0.9308438263917715,
+        "fixed_05": {
+          "fn": 183,
+          "fp": 90
+        },
+        "positive_le_01": 78,
+        "negative_ge_09": 19
+      },
+      "NORM": {
+        "absent": {
+          "n_pos": 540,
+          "n_neg": 651,
+          "auroc": 0.8859788359788359,
+          "fixed_05": {
+            "fn": 183,
+            "fp": 69
+          },
+          "positive_le_01": 78,
+          "negative_ge_09": 19
+        },
+        "present": {
+          "n_pos": 0,
+          "n_neg": 955,
+          "auroc": null,
+          "fixed_05": {
+            "fn": 0,
+            "fp": 21
+          },
+          "positive_le_01": 0,
+          "negative_ge_09": 0
+        }
+      },
+      "STTC": {
+        "absent": {
+          "n_pos": 395,
+          "n_neg": 1223,
+          "auroc": 0.9373816202117639,
+          "fixed_05": {
+            "fn": 146,
+            "fp": 53
+          },
+          "positive_le_01": 71,
+          "negative_ge_09": 11
+        },
+        "present": {
+          "n_pos": 145,
+          "n_neg": 383,
+          "auroc": 0.9287116233006213,
+          "fixed_05": {
+            "fn": 37,
+            "fp": 37
+          },
+          "positive_le_01": 7,
+          "negative_ge_09": 8
+        }
+      },
+      "CD": {
+        "absent": {
+          "n_pos": 355,
+          "n_neg": 1296,
+          "auroc": 0.936471917927317,
+          "fixed_05": {
+            "fn": 130,
+            "fp": 50
+          },
+          "positive_le_01": 58,
+          "negative_ge_09": 7
+        },
+        "present": {
+          "n_pos": 185,
+          "n_neg": 310,
+          "auroc": 0.8993199651264168,
+          "fixed_05": {
+            "fn": 53,
+            "fp": 40
+          },
+          "positive_le_01": 20,
+          "negative_ge_09": 12
+        }
+      },
+      "HYP": {
+        "absent": {
+          "n_pos": 451,
+          "n_neg": 1427,
+          "auroc": 0.9314611926777993,
+          "fixed_05": {
+            "fn": 154,
+            "fp": 75
+          },
+          "positive_le_01": 71,
+          "negative_ge_09": 16
+        },
+        "present": {
+          "n_pos": 89,
+          "n_neg": 179,
+          "auroc": 0.9204067541271734,
+          "fixed_05": {
+            "fn": 29,
+            "fp": 15
+          },
+          "positive_le_01": 7,
+          "negative_ge_09": 3
+        }
+      }
+    },
+    "STTC": {
+      "all": {
+        "n_pos": 528,
+        "n_neg": 1618,
+        "auroc": 0.9298446454657826,
+        "fixed_05": {
+          "fn": 154,
+          "fp": 108
+        },
+        "positive_le_01": 56,
+        "negative_ge_09": 30
+      },
+      "NORM": {
+        "absent": {
+          "n_pos": 523,
+          "n_neg": 668,
+          "auroc": 0.8848793808177144,
+          "fixed_05": {
+            "fn": 151,
+            "fp": 84
+          },
+          "positive_le_01": 55,
+          "negative_ge_09": 25
+        },
+        "present": {
+          "n_pos": 5,
+          "n_neg": 950,
+          "auroc": 0.9387368421052631,
+          "fixed_05": {
+            "fn": 3,
+            "fp": 24
+          },
+          "positive_le_01": 1,
+          "negative_ge_09": 5
+        }
+      },
+      "MI": {
+        "absent": {
+          "n_pos": 383,
+          "n_neg": 1223,
+          "auroc": 0.959458507415528,
+          "fixed_05": {
+            "fn": 106,
+            "fp": 42
+          },
+          "positive_le_01": 34,
+          "negative_ge_09": 13
+        },
+        "present": {
+          "n_pos": 145,
+          "n_neg": 395,
+          "auroc": 0.8328415539065911,
+          "fixed_05": {
+            "fn": 48,
+            "fp": 66
+          },
+          "positive_le_01": 22,
+          "negative_ge_09": 17
+        }
+      },
+      "CD": {
+        "absent": {
+          "n_pos": 419,
+          "n_neg": 1232,
+          "auroc": 0.9385092830796888,
+          "fixed_05": {
+            "fn": 114,
+            "fp": 82
+          },
+          "positive_le_01": 40,
+          "negative_ge_09": 23
+        },
+        "present": {
+          "n_pos": 109,
+          "n_neg": 386,
+          "auroc": 0.8919285069163855,
+          "fixed_05": {
+            "fn": 40,
+            "fp": 26
+          },
+          "positive_le_01": 16,
+          "negative_ge_09": 7
+        }
+      },
+      "HYP": {
+        "absent": {
+          "n_pos": 396,
+          "n_neg": 1482,
+          "auroc": 0.9227412451096664,
+          "fixed_05": {
+            "fn": 136,
+            "fp": 90
+          },
+          "positive_le_01": 50,
+          "negative_ge_09": 22
+        },
+        "present": {
+          "n_pos": 132,
+          "n_neg": 136,
+          "auroc": 0.9346590909090909,
+          "fixed_05": {
+            "fn": 18,
+            "fp": 18
+          },
+          "positive_le_01": 6,
+          "negative_ge_09": 8
+        }
+      }
+    },
+    "CD": {
+      "all": {
+        "n_pos": 495,
+        "n_neg": 1651,
+        "auroc": 0.923879619942612,
+        "fixed_05": {
+          "fn": 148,
+          "fp": 63
+        },
+        "positive_le_01": 95,
+        "negative_ge_09": 17
+      },
+      "NORM": {
+        "absent": {
+          "n_pos": 459,
+          "n_neg": 732,
+          "auroc": 0.9032167815517219,
+          "fixed_05": {
+            "fn": 126,
+            "fp": 48
+          },
+          "positive_le_01": 83,
+          "negative_ge_09": 17
+        },
+        "present": {
+          "n_pos": 36,
+          "n_neg": 919,
+          "auroc": 0.9036392213758916,
+          "fixed_05": {
+            "fn": 22,
+            "fp": 15
+          },
+          "positive_le_01": 12,
+          "negative_ge_09": 0
+        }
+      },
+      "MI": {
+        "absent": {
+          "n_pos": 310,
+          "n_neg": 1296,
+          "auroc": 0.9261250497809637,
+          "fixed_05": {
+            "fn": 99,
+            "fp": 26
+          },
+          "positive_le_01": 67,
+          "negative_ge_09": 3
+        },
+        "present": {
+          "n_pos": 185,
+          "n_neg": 355,
+          "auroc": 0.8990026646364674,
+          "fixed_05": {
+            "fn": 49,
+            "fp": 37
+          },
+          "positive_le_01": 28,
+          "negative_ge_09": 14
+        }
+      },
+      "STTC": {
+        "absent": {
+          "n_pos": 386,
+          "n_neg": 1232,
+          "auroc": 0.9350502153287127,
+          "fixed_05": {
+            "fn": 104,
+            "fp": 39
+          },
+          "positive_le_01": 64,
+          "negative_ge_09": 11
+        },
+        "present": {
+          "n_pos": 109,
+          "n_neg": 419,
+          "auroc": 0.8769897746929124,
+          "fixed_05": {
+            "fn": 44,
+            "fp": 24
+          },
+          "positive_le_01": 31,
+          "negative_ge_09": 6
+        }
+      },
+      "HYP": {
+        "absent": {
+          "n_pos": 408,
+          "n_neg": 1470,
+          "auroc": 0.9272809123649458,
+          "fixed_05": {
+            "fn": 122,
+            "fp": 55
+          },
+          "positive_le_01": 77,
+          "negative_ge_09": 15
+        },
+        "present": {
+          "n_pos": 87,
+          "n_neg": 181,
+          "auroc": 0.9008065028259351,
+          "fixed_05": {
+            "fn": 26,
+            "fp": 8
+          },
+          "positive_le_01": 18,
+          "negative_ge_09": 2
+        }
+      }
+    },
+    "HYP": {
+      "all": {
+        "n_pos": 268,
+        "n_neg": 1878,
+        "auroc": 0.907439638866371,
+        "fixed_05": {
+          "fn": 132,
+          "fp": 46
+        },
+        "positive_le_01": 80,
+        "negative_ge_09": 18
+      },
+      "NORM": {
+        "absent": {
+          "n_pos": 267,
+          "n_neg": 924,
+          "auroc": 0.8765544692510985,
+          "fixed_05": {
+            "fn": 131,
+            "fp": 42
+          },
+          "positive_le_01": 79,
+          "negative_ge_09": 16
+        },
+        "present": {
+          "n_pos": 1,
+          "n_neg": 954,
+          "auroc": 0.30398322851153037,
+          "fixed_05": {
+            "fn": 1,
+            "fp": 4
+          },
+          "positive_le_01": 1,
+          "negative_ge_09": 2
+        }
+      },
+      "MI": {
+        "absent": {
+          "n_pos": 179,
+          "n_neg": 1427,
+          "auroc": 0.9076587598313454,
+          "fixed_05": {
+            "fn": 95,
+            "fp": 30
+          },
+          "positive_le_01": 59,
+          "negative_ge_09": 11
+        },
+        "present": {
+          "n_pos": 89,
+          "n_neg": 451,
+          "auroc": 0.9066743067839258,
+          "fixed_05": {
+            "fn": 37,
+            "fp": 16
+          },
+          "positive_le_01": 21,
+          "negative_ge_09": 7
+        }
+      },
+      "STTC": {
+        "absent": {
+          "n_pos": 136,
+          "n_neg": 1482,
+          "auroc": 0.866366992140986,
+          "fixed_05": {
+            "fn": 94,
+            "fp": 21
+          },
+          "positive_le_01": 62,
+          "negative_ge_09": 10
+        },
+        "present": {
+          "n_pos": 132,
+          "n_neg": 396,
+          "auroc": 0.9440426997245179,
+          "fixed_05": {
+            "fn": 38,
+            "fp": 25
+          },
+          "positive_le_01": 18,
+          "negative_ge_09": 8
+        }
+      },
+      "CD": {
+        "absent": {
+          "n_pos": 181,
+          "n_neg": 1470,
+          "auroc": 0.9283835080993723,
+          "fixed_05": {
+            "fn": 80,
+            "fp": 28
+          },
+          "positive_le_01": 48,
+          "negative_ge_09": 11
+        },
+        "present": {
+          "n_pos": 87,
+          "n_neg": 408,
+          "auroc": 0.8309950416948388,
+          "fixed_05": {
+            "fn": 52,
+            "fp": 18
+          },
+          "positive_le_01": 32,
+          "negative_ge_09": 7
+        }
+      }
+    }
+  }
+}

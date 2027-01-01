@@ -23,6 +23,8 @@
 
 ## 开发阶段
 
+[下一阶段纯 HL 方案](arena/next/plan.md)基于完整 T 的 fit 条件留一和 Fold 9 错例，给出[逆序对分解](arena/next/ranking.md)、[近邻与分数贡献](arena/next/cases.md)及[六支策略的共同错误](arena/next/overlap.md)。候选尚未训练，后续开发不再使用 Fold 10。
+
 从完整 F3 出发，[第一轮](arena/round1/research.md)晋级 Y，[第二轮](arena/round2/research.md)晋级完整 T。T 在 Fold 9 的 Macro-AUROC 为 0.92706029。三个档位均为单策略，按实际源码、参数和阈值合计字节。下表的 Y、T 和 T_pruned 留一分数均以固定 fit 词典为条件。
 
 [评测说明](harness/README.md) · [种子复现](policies/seed_v0/README.md) · [候选复现](policies/candidates/README.md) · [两轮复现](policies/candidates/tournament.md) · [部署前沿](arena/pareto.md)
