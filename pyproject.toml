@@ -19,6 +19,7 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
+transfer = ["wfdb>=4"]
 
 [tool.setuptools.packages.find]
 include = ["harness*", "policies*"]
