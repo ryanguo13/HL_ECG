@@ -72,18 +72,18 @@ def audit():
     if tuple(design.NAMES) != NAMES or ticks.shape != fold.shape:
         raise ValueError("Different arm set or fit index")
     reports = []
-    with observe.package() as package:
-        for i in FOLDS:
-            ids = np.flatnonzero(fold == i)
-            valid = ids[ticks[ids] > 0]
-            rows = valid[np.linspace(0, len(valid) - 1, SAMPLE, dtype=int)]
-            if len(np.unique(rows)) != SAMPLE:
-                raise ValueError("Insufficient supported rows")
-            codes = design.load((i,), fold)
-            for k in NAMES:
-                if np.any(codes[k][ticks == 0]):
-                    raise ValueError("Unexpected code on unsupported strip: " + k)
-            errors = dict.fromkeys(NAMES, 0.)
+    for i in FOLDS:
+        ids = np.flatnonzero(fold == i)
+        valid = ids[ticks[ids] > 0]
+        rows = valid[np.linspace(0, len(valid) - 1, SAMPLE, dtype=int)]
+        if len(np.unique(rows)) != SAMPLE:
+            raise ValueError("Insufficient supported rows")
+        codes = design.load((i,), fold)
+        for k in NAMES:
+            if np.any(codes[k][ticks == 0]):
+                raise ValueError("Unexpected code on unsupported strip: " + k)
+        errors = dict.fromkeys(NAMES, 0.)
+        with observe.package() as package:
             for j in rows:
                 expected = _wave(package.inference, raw[j], dictionaries[str(i)], ticks[j], overlap[j])
                 for k in NAMES:
@@ -91,9 +91,9 @@ def audit():
                     if not diff <= TOL:
                         raise ValueError("Direct observation replay failed for " + k)
                     errors[k] = max(errors[k], float(diff))
-            reports.append(dict(outer=i, **_support(ticks[ids], overlap[ids]), max_abs_error=errors))
-            del codes
-            print("P direct replay", i, max(errors.values()), flush=True)
+        reports.append(dict(outer=i, **_support(ticks[ids], overlap[ids]), max_abs_error=errors))
+        del codes
+        print("P direct replay", i, max(errors.values()), flush=True)
     return dict(split="fit", sample_per_supported_fold=SAMPLE, tolerance=TOL, unsupported_exact_zero=True,
                 folds=reports, pooled=total, max_abs_error={k: max(r["max_abs_error"][k] for r in reports)
                                                           for k in NAMES})
