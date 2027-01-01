@@ -58,7 +58,7 @@ def test_six_arm_weak_orders_strict_thresholds_and_ac_repair_intersections():
             high_fixed = (loss[-1] > .5) & (loss[3] <= .5)
             low_fixed = (loss[-1] > 0) & (loss[3] == 0)
             expected = ((high_fixed & mask).sum() + (low_fixed & low).sum()) / 2
-            assert row["off_to_ak"]["fixed"][name][side] == expected
+            assert row["off_to_al"]["fixed"][name][side] == expected
 
 
 def test_equal_fold_weight_and_missing_or_invalid_support():

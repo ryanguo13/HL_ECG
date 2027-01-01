@@ -25,7 +25,7 @@ if (tuple(SLOTS[k] for k in counts.BASES) != BASES or SLOTS["ADoff"] != "ALoff"
     raise ValueError("Incompatible AL bitmap slots")
 KEYS = {**SLOTS, **{k + "_fn": v + "_fn" for k, v in SLOTS.items()},
         "both_fn_with_AD": "both_fn_with_AL", "both_tp_with_AD": "both_tp_with_AL",
-        "retained_over_AD": "retained_over_AL", "off_to_ad": "off_to_ak"}
+        "retained_over_AD": "retained_over_AL", "off_to_ad": "off_to_al"}
 
 
 def _named(value):
@@ -209,7 +209,7 @@ def audit(folds):
                      patterns="Error bits in model order. Two half-layers per pair at loss > 0 and > 0.5. "
                               "FN and FP use calibrated probability strictly above 0.5.",
                      vs="New versus reference. Retained_over_X intersects both repairs relative to X.",
-                     off_to_ak="Correct and wrong mass of every arm on each ALoff to AL transition.",
+                     off_to_al="Correct and wrong mass of every arm on each ALoff to AL transition.",
                      tracked="HYP positives without STTC missed or recovered from J to K. "
                              "Same-record intersections with P, AL and AC."))
     check_public(cases, folds)
