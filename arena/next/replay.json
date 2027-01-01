@@ -1,0 +1,14 @@
+{
+  "arms": 22,
+  "held_out_records": 17072,
+  "outer_heads": 110,
+  "prediction_hashes_match": true,
+  "selection_and_calibration_match": true,
+  "max_abs_error": {
+    "ridge": 8.393674644224802e-12,
+    "pair": 1.394748167871454e-15,
+    "mean": 1.8596235662471372e-15,
+    "scores": 1.7763568394002505e-15,
+    "probability": 3.3306690738754696e-15
+  }
+}

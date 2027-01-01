@@ -1,0 +1,210 @@
+{
+  "models": [
+    "T",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "arms": {
+    "HYP_CD": "A",
+    "STTC_MI": "B",
+    "MI_only": "C",
+    "CD_other": "D"
+  },
+  "outer_folds": 5,
+  "selection": "Shared p <= 0.5 false negative nearest the median T margin in each group and fold.",
+  "neighbors": "T-correct positives and negatives in that group and fold. RMS over T columns scaled by outer training population std, excluding constants. Ties use fit order.",
+  "gaps": "Raw FN minus matched TP. refit_old + added = arm_gap with the arm's own coefficients. Positive added favors the FN relative to the TP. Medians need at least two matches.",
+  "groups": {
+    "HYP_CD": {
+      "totals": {
+        "shared_fn": 313,
+        "t_tp": 277,
+        "t_tn": 3115,
+        "selected": 5,
+        "matched_tp": 5,
+        "matched_tn": 5,
+        "matched_both": 5
+      },
+      "median": {
+        "t_gap": -0.4143233752150083,
+        "refit_old": -0.4178163585026374,
+        "added": 0.0094466622226866,
+        "arm_gap": -0.3977336677083134,
+        "old_minus_t": -6.649199925523597e-05,
+        "arm_minus_t": 0.004920754505999492,
+        "tp_rms": 1.2704628685424533,
+        "tn_rms": 0.7021788069706233
+      },
+      "directions": {
+        "refit_old": {
+          "positive": 0,
+          "negative": 5,
+          "zero": 0
+        },
+        "added": {
+          "positive": 3,
+          "negative": 2,
+          "zero": 0
+        },
+        "old_minus_t": {
+          "positive": 2,
+          "negative": 3,
+          "zero": 0
+        },
+        "arm_minus_t": {
+          "positive": 3,
+          "negative": 2,
+          "zero": 0
+        },
+        "closer_tp": 0,
+        "closer_tn": 5,
+        "equally_close": 0,
+        "added_opposes_refit_old": 3
+      }
+    },
+    "STTC_MI": {
+      "totals": {
+        "shared_fn": 258,
+        "t_tp": 740,
+        "t_tn": 2726,
+        "selected": 5,
+        "matched_tp": 5,
+        "matched_tn": 5,
+        "matched_both": 5
+      },
+      "median": {
+        "t_gap": -0.3298137341094973,
+        "refit_old": -0.30432296576737083,
+        "added": -0.08086351498065229,
+        "arm_gap": -0.3130726061959151,
+        "old_minus_t": 0.02549076834212649,
+        "arm_minus_t": -0.030849144661787564,
+        "tp_rms": 1.1772317795200047,
+        "tn_rms": 0.9458388040359149
+      },
+      "directions": {
+        "refit_old": {
+          "positive": 0,
+          "negative": 5,
+          "zero": 0
+        },
+        "added": {
+          "positive": 0,
+          "negative": 5,
+          "zero": 0
+        },
+        "old_minus_t": {
+          "positive": 4,
+          "negative": 1,
+          "zero": 0
+        },
+        "arm_minus_t": {
+          "positive": 1,
+          "negative": 4,
+          "zero": 0
+        },
+        "closer_tp": 0,
+        "closer_tn": 5,
+        "equally_close": 0,
+        "added_opposes_refit_old": 0
+      }
+    },
+    "MI_only": {
+      "totals": {
+        "shared_fn": 523,
+        "t_tp": 1399,
+        "t_tn": 4640,
+        "selected": 5,
+        "matched_tp": 5,
+        "matched_tn": 5,
+        "matched_both": 5
+      },
+      "median": {
+        "t_gap": -0.42503364668049143,
+        "refit_old": -0.37876557520251053,
+        "added": -0.030731525827154632,
+        "arm_gap": -0.40949710102966563,
+        "old_minus_t": 0.02140071410958405,
+        "arm_minus_t": 0.0008467226568331654,
+        "tp_rms": 0.9787258750496898,
+        "tn_rms": 0.8842102879046667
+      },
+      "directions": {
+        "refit_old": {
+          "positive": 0,
+          "negative": 5,
+          "zero": 0
+        },
+        "added": {
+          "positive": 1,
+          "negative": 4,
+          "zero": 0
+        },
+        "old_minus_t": {
+          "positive": 5,
+          "negative": 0,
+          "zero": 0
+        },
+        "arm_minus_t": {
+          "positive": 3,
+          "negative": 2,
+          "zero": 0
+        },
+        "closer_tp": 1,
+        "closer_tn": 4,
+        "equally_close": 0,
+        "added_opposes_refit_old": 1
+      }
+    },
+    "CD_other": {
+      "totals": {
+        "shared_fn": 633,
+        "t_tp": 1466,
+        "t_tn": 5598,
+        "selected": 5,
+        "matched_tp": 5,
+        "matched_tn": 5,
+        "matched_both": 5
+      },
+      "median": {
+        "t_gap": -0.2996238751515097,
+        "refit_old": -0.3010314820028619,
+        "added": 0.005089780912061514,
+        "arm_gap": -0.29925152468084026,
+        "old_minus_t": -0.0014076068513522166,
+        "arm_minus_t": 0.0016037297797579786,
+        "tp_rms": 1.0555538747209188,
+        "tn_rms": 0.7988407840751511
+      },
+      "directions": {
+        "refit_old": {
+          "positive": 0,
+          "negative": 5,
+          "zero": 0
+        },
+        "added": {
+          "positive": 4,
+          "negative": 1,
+          "zero": 0
+        },
+        "old_minus_t": {
+          "positive": 2,
+          "negative": 3,
+          "zero": 0
+        },
+        "arm_minus_t": {
+          "positive": 4,
+          "negative": 1,
+          "zero": 0
+        },
+        "closer_tp": 1,
+        "closer_tn": 4,
+        "equally_close": 0,
+        "added_opposes_refit_old": 4
+      }
+    }
+  }
+}
