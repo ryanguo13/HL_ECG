@@ -157,3 +157,38 @@ def test_public_actual_changes_against_joint_ranks():
                         flips = row["comparisons"]["AM-"+arm]["flips"]
                         np.testing.assert_array_equal(both, [flips[k]["n"] for k in ("repair", "new")])
             assert row["deletion"]["AMbase"]["fixed"] == row["comparisons"]["AM-AMbase"]["fixed_added"]
+
+
+def test_report_tables():
+    data = _read("am_margins")
+    lines = (PUBLIC / "am_margins.md").read_text(encoding="utf-8").splitlines()
+
+    def check(*values):
+        assert "| "+" | ".join(values).replace("-", "−")+" |" in lines
+
+    for g, label in zip(audit.GROUPS, ("伴 MI 的 STTC", "无 STTC 的 HYP", "235 条"), strict=True):
+        rows = data["groups"][g]
+        check(label, *(f"{sum(r[k] for r in rows):,}" for k in ("positive", "negative")),
+              " / ".join(str(r["pairs"]) for r in rows), f"{sum(r['pairs'] for r in rows):,}")
+        values = [sum(r["deletion"][k][mode] for r in rows)
+                  for mode in ("fixed", "refit") for k in audit.DELETIONS]
+        check(label, *(f"{v:+,.0f}" for v in values))
+        for name in ("AMabs", "AMturn"):
+            changes = [r["comparisons"][name+"-AM"] for r in rows]
+            switches = list(np.sum([c["fixed_input"] for c in changes], axis=0))
+            switches.append(np.sum([c["fixed_flat"][2] for c in changes], axis=0))
+            check(label, name, *(f"{a:+,.0f} / {b:+,.0f}" for a, b in switches),
+                  f"{sum(c['net'] for c in changes):+,.0f}")
+        records = [r["comparisons"]["AMabs-AM"] for r in rows]
+        for key, direction in (("repair", "修复"), ("new", "新错")):
+            flips = [r["flips"][key] for r in records]
+            check(label, direction, f"{sum(r['n'] for r in flips):,.0f}",
+                  *(f"{a:,.0f}" for a in np.sum([r["agreement"] for r in flips], axis=0)))
+        terms = np.mean([np.array(c["contributions"])*1e6/r["pairs"]
+                         for r, c in zip(rows, records, strict=True)], axis=0)
+        check(label, *(f"{v:+,.2f}" for v in (*terms, terms.sum())))
+    sharing = [r["sharing"]["AMabs-AM"] for r in data["partitions"]]
+    for j, target in enumerate(("STTC", "HYP")):
+        terms = np.mean([[r["shared"][j], *r["by_old"][j]] for r in sharing], axis=0)
+        check("AMabs-AM", target, *(f"{a:.2%}" for a in terms),
+              *(f"{np.mean([r[k][j] for r in sharing]):.6f}" for k in ("rms", "residual_rms")))
