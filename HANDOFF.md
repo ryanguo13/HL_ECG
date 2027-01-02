@@ -4,8 +4,8 @@
 
 | 字段 | 当前值 |
 | :--- | :--- |
-| **当前活跃代数（Active Gen）** | `Gen-27` 继续纯 HL 冲击 Tier 3。**AL 保持分组 fit 胜者，五折 Macro-AUROC 0.93527971**。AP 为 0.93536509，较 AL +0.00008538，五折提高，42 项中 7 项未过。禁止改选 APabs、APsort、APr、APq、AOshift、AOsort、ANq、ANturn、AMabs 等任何对照。保留对 AC、AL 全部门槛与无 STTC 的 HYP 保护。P、V 及 AA 至 AP 禁入 dev。K 的 Fold 9 已结束，唯一终测已消耗，原 T 和封存不变。 |
-| **最新实验复核提交** | `f1b7dec262628cffea8c4731be5700be6fd0dac3`，已推送并核实远端 main。独立交接提交只更新本文件。 |
+| **当前活跃代数（Active Gen）** | `Gen-28` 继续纯 HL 冲击 Tier 3。**AL 保持分组 fit 胜者，五折 Macro-AUROC 0.93527971**。AQ 为 0.93533528，较 AL +0.00005557，四折提高，42 项中 4 项未过。禁止改选 AQflat、AQshift、AQr、AQq、APabs、APsort、APr、AOshift、AOsort、ANq、ANturn、AMabs 等任何对照。保留对 AC、AL 的全部要求与无 STTC 的 HYP 保护。P、V 及 AA 至 AQ 禁入 dev。K 的 Fold 9 已验收结束，唯一终测已消耗，原 T 和封存不变。 |
+| **最新实验复核提交** | `d8797b1e76a23d21813e0504702fbbc4a920634c`，已推送并核实远端 main。独立交接提交只更新本文件。 |
 | **主工作区路径** | `C:\Users\jguo121\Documents\NKW\HL_ECG` |
 | **GitHub 同步（所有接棒代强制执行）** | `origin` = [ryanguo13/HL_ECG](https://github.com/ryanguo13/HL_ECG)，首次推送至 `c1fe6b7`。每次阶段性本地提交后及交接启动前必须立即执行 `git push origin main`，包括独立的 `HANDOFF.md` 提交。核对远端 SHA 与本地 HEAD 一致。严格遵守 `.gitignore`，严禁推送大缓存、原始数据与未封存的 Fold 10 数据。 |
 | **Orca 工作区选择器** | `identity:wt2:local:f09379bf-6c79-4114-8161-73647a596904` |
@@ -15,6 +15,9 @@
 | **Python 解释器** | `C:\Users\jguo121\Documents\MyCAD\.venv\Scripts\python.exe` |
 
 ## 2. 已完成基线与最新提交
+
+- **Gen-27 执行记录。** 起于 `5a25415`，只用分组 fit。完成 AP [端点、切点与 43/11 队列](arena/next/ap_threshold.md) `a087b42`、[波形及近分匹配](arena/next/ap_wave.md)和[原分、分母及重解](arena/next/ap_margins.md)实测 `1af07e7`、[同对及匹配](arena/next/ap_pairs.md) `7c904dc`。先单独提交推送并核实 [AQ 注册](arena/next/passage_preregister.md) `e6a80f7`，才开始提取训练。AP 同对测试和波形报告 `05c9a66`，AP 分差报告与 AQ 提取、单条推理、分区求解 `9170be5`，逐格角度复核、判据、配对、历史和登记代码 `a08ed51`，[独立复算](arena/next/passage_verify.json) `6b8bd18`，[分数](arena/next/grouped_passage.json)、[配对](arena/next/passage_pairs.json)、[联合位图](arena/next/passage_cases.json)和[两端支持](arena/next/passage_history.json) `ea64151`，[重放](arena/next/passage_replay.json)、[部署](arena/next/deploy_passage.json)和[登记](arena/next/passage_lineage.csv) `b6f76ef`，[裁决及十二表核查](arena/next/passage_research.md) `d8797b1`。各阶段立即推送并核对远端。
+- **Gen-27 验收。** 70 片，17,054 条有拍，17,033 条至少五拍，195,667 拍参与预测，无退化。显式删拍、逐带分配独立复算 160 条至少五拍、18 条缺拍、21 条短拍、26 条 AC 缺窗，共 225 条，最大误差 <1.96×10⁻¹³。净行程误差 <1.78×10⁻¹⁵，逐格能量差 <2.09×10⁻¹⁷。首次求解因复用 AP 的排序断言中止，更正为 AQ 逐格能量、末行及角度核查后重跑，未改公式、判据或已提取的分片。15 训练分区、七臂六格、35 外折头。全格训练和留出 AQbase 对 AL、AQoff 对 AC 原分最大误差 <4.62×10⁻¹⁴、<6.08×10⁻¹⁴，正规方程残差 <1.09×10⁻¹¹。AQ 最大 221,251 B，单线程 CPU 的 P95 折均 16.24 ms，正反序逐位一致。交接前使用指定解释器 `python -B -W error -m pytest -q --tb=short` 加文件名匹配 `^test_next_(ap_|passage|ao_|allocation|innovation|transport|warp|scatter|transfer|cross|masked_ridge|metrics)` 的测试，1,424 项全部通过。五位 gpt-6.3-astra xhigh 原生子代理全部结束，当前工具没有独立 close_agent，已核实零在途任务。未启动 Orca worker。主监控首次报 70.04% 后仅验证与交接。未接触 dev 记录、终测记录或归档、关键点与外部预测，底座、原 T 和封存未改。
 
 - **Gen-26 执行记录。** 起于 `e34aa6e`。仅用分组 fit，完成 AO [预测和残差的能量、幅度和时间偏差](arena/next/ao_wave.md) `dde2c87`、[幅度匹配与近邻](arena/next/ao_near.md) `8dd7ccc`、[阈值与端点](arena/next/ao_threshold.md) `d24d08f`、[同对及匹配](arena/next/ao_pairs.md) `a031029`、[原分与重解](arena/next/ao_margins.md) `7952791` 和九表核查 `745f915`。先单独提交推送并核实 [AP 注册](arena/next/allocation_preregister.md) `91076a1`，再开始提取和训练。单条推理与提取 `9a52e0f`、分区求解与方程 `92850e0`、判据与配对 `f39bfde`、[显式删拍和能量边际复算](arena/next/allocation_verify.json)及历史和登记代码 `c091136`、[分数](arena/next/grouped_allocation.json)、[配对](arena/next/allocation_pairs.json)与[联合位图](arena/next/allocation_cases.json) `0d8dc2a`、[历史和两端支持](arena/next/allocation_history.json)、[重放](arena/next/allocation_replay.json)、[部署](arena/next/deploy_allocation.json)和[登记](arena/next/allocation_lineage.csv) `419756d`、[裁决与十二表核对](arena/next/allocation_research.md) `f1b7dec`。每次阶段提交立即推送并核对远端。
 - **Gen-26 验收。** 70 分片，17,054 条有拍，17,033 条至少五拍，195,667 拍参与预测，无退化。显式删拍复算 160 条至少五拍，另 18 条缺拍、21 条短拍、26 条 AC 缺窗，合计 225 条，最大绝对误差 <1.96×10⁻¹³。全量边际误差 <6.22×10⁻¹⁵。15 个训练分区、七臂六格、35 外折头。全格训练和留出 APbase 对 AL、APoff 对 AC 最大原分差 <4.62×10⁻¹⁴、<6.08×10⁻¹⁴，正规方程残差 <1.09×10⁻¹¹。AP 最大 220,416 字节，CPU 单线程 P95 折均 16.22 ms，正反序逐位一致。指定解释器 `python -B -W error -m pytest -q --tb=short` 加文件名匹配 `^test_next_(allocation(?!_report)|ao_|an_|innovation|transport|warp|scatter|transfer|cross|masked_ridge|metrics)` 共 1,196 项通过，allocation_report 另 6 项通过。交接复验五项 ao_ 及 allocation_verify、allocation_release、allocation_history、allocation_report 共 148 项通过。七位 gpt-6.3-astra xhigh 原生子代理都已结束，当前无独立 close_agent，列表确认零在途。未启动 Orca worker。主监控首次报 70.08% 后只收尾交接。未读 dev 或终测记录、终测归档、外部预测或关键点，原 T、底座和封存不变。
@@ -441,7 +444,29 @@ T 的历史条件留一 / dev 为 **0.93520018 / 0.92706029**，K 历史限定 d
 | APsort | 0.93537523 | 0.93140891 | 0.91801978 | 14.33159% | 11.84273% | D 的时间行逐胸导排序，禁止改选 |
 | APq / APr | 0.93528185 / 0.93536675 | 0.93102376 / 0.93138557 | 0.91793804 / 0.91800075 | 14.42543% / 14.32043% | 11.85346% / 11.85672% | 在 AL 上只加 Q 或 R，不得改选 |
 
-## 4. Gen-27 立即执行队列
+### 3.23 Gen-27 仅用 fit 的 AQ 分组研究
+
+原 T 历史条件留一 / dev 保持 **0.93520018 / 0.92706029**，K 历史限定单次 dev 为 **0.92775715**。AC 至 AQ 均没有新增条件留一或 dev。仅用同一 17,072 条分组 fit 记录、14,817 名患者，折内原分 AUROC 五折等权平均。反复使用的 fit 数据不能确认独立 Tier 3。
+
+| 方案 | 宏平均 | STTC AUROC | HYP AUROC | 伴 MI 的 STTC 逆序率 | 无 STTC 的 HYP 逆序率 | 裁决 |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| AC、AQoff | 0.93517527 | 0.93093088 | 0.91749806 | 14.45723% | 11.88085% | 全删复现 |
+| **AL、AQbase** | **0.93527971** | **0.93103904** | **0.91791207** | **14.41555%** | **11.86212%** | 保留 AL，去掉两段重解复现 |
+| AQ | 0.93533528 | 0.93126388 | 0.91796510 | 14.36219% | 11.85185% | AUPRC 0.84302704，对 AL 宏增益和整段对照未过 |
+| AQflat | 0.93533709 | 0.93127795 | 0.91796005 | 14.35524% | 11.85434% | 用整段净比例代替每步比例，禁止改选 |
+| AQshift | 0.93530232 | 0.93123766 | 0.91782650 | 14.35195% | 11.87424% | 同步错移半段，禁止改选 |
+| AQq / AQr | 0.93527858 / 0.93533224 | 0.93101742 / 0.93127371 | 0.91792804 / 0.91794007 | 14.41800% / 14.35763% | 11.85391% / 11.86030% | 只加 Q 或 R，禁止改选 |
+
+## 4. Gen-28 立即执行队列
+
+1. 依次完整分段读 AGENTS.md、HANDOFF.md、PLAN.md、skills/explore-ecg-policy/SKILL.md。核实独立交接父提交、Git 远端、上下文脚本、封存清单 SHA 和领取凭据。用户要求继续所有进度，纯 HL 冲击 Tier 3。积极派发 gpt-6.3-astra xhigh 原生子代理。**仅分组 fit**。P、V 和 AA 至 AQ 禁入 dev，K 的 Fold 9 已结束，不重跑、不恢复、不动检查点、不依结果调参。禁止读取 Fold 10 记录或归档、重开重测、利用终测反馈、外部预测或关键点。核对[分组规程](arena/next/preregister.md)、[复现](arena/next/reproduce.md)、[AC](arena/next/cross_preregister.md)、[AL](arena/next/warp_preregister.md)、[AP 裁决](arena/next/allocation_research.md)、上列 AP 四项复盘、[AQ 注册](arena/next/passage_preregister.md)及[裁决](arena/next/passage_research.md)。按模块查 K、V、I 约束，预留实验上下文。
+2. **是否丢失了 AO 的同一批修复。** 固定两端至少五拍，235 条阳性中有 227 条参与排序。AO、AP、AQ 对 AL 分别 +536、−56、−180，AQ 各折 +216、−68、+54、−171、−211。按 AL、AO、AP、AQ 联合位图查第 3 和 4 折共有的损失与各自独有翻转，再对照第 0 折、其余三组、AC、同相及各次实测删减。AQ 删 Q 令 235 全池从 −164 变到 +49，核查双支持与少拍，分单标 NORM、其他阴性和 AJ 固定极低池，核对分母、两端极值、严格 0.5 与原分。J 换 K 的 43 条新增漏报中 AQ 找回 15 条，含 AL 全部 14 条，另 11 条两者同保留 10 条。查与 AO、AP 的交集及排序代价。匹配同折同阳性同标签阴性与起始分差的共同对错，同分半错，勿将配对当独立样本。
+3. **分开总量、角度与时间。** AQ 比 AQflat 低 1.802 个百万分点。对 AQshift 高 32.965，但仅两折胜，第 0 折高 232.77。无 STTC 的 HYP 对 AL 两对照都同翻净 −25，只有 AQflat 同翻 +261。伴 MI 的 STTC 只胜 AL，不及两对照。查第 0 折优势来自哪些端点。每步两通道平方和等于 U²，角度改变的幅度却不同。分 Q/R、往返与净移动、时间行与末行，核查整段净比例、同带多次经过、边界裁剪、低幅噪声和配准抖动，查奇偶分半重复性。固定两头换输入与实际删减重解分开，拆旧 T、F、Z、AL、H、r、qr 的抵消。不要跨词典对齐分量号。
+4. **下一结构尚未注册。** 三轮都从预测胸导的中位差分 P 和压缩 U 出发。若 235 组相对其余三组的反转确属 AO 残差被丢失，先用旧波形核对 AO 残差分解。固定同段预测强度、总起落、噪声与拍数，比较各导联稳定的增益偏差、相对时间误差与扣除二者后仍可跨拍重现的局部电压偏离。核查中位前后差异及多导联是否共同偏离，区分真实可重复形态与独立拍噪声。若没有这种证据，可从同折近分共同错误另选全新结构。先查 F3、F4、S、G、H、I、AF 至 AQ 的边界。禁止只删列、换窗口、位移、尺度、宽度、正则或开放输出，不改选 AQflat、AQshift、AQr、APabs、APsort、APr、AOshift、AOsort、ANq、ANturn、AMabs 等任何对照，不拼旧预测或按真实标签门控。
+5. **独立提交注册、推送核实远端后才提取和训练。** 五外层、十内层按各训练子集词典及统计量重解。T、K、P、AC、AL 同折参照。对 T 宏均差 ≥+0.0010、至少四折提高、各类均差 ≥−0.0020，整体 MI、STTC 和两困难组均改善。对 AC、AL 分别宏均差 ≥+0.00010、至少三折提高，整体 MI 不低于各参照且高于 K、P，仅 MI、单标 NORM 逆序率不升，整体及伴 MI 的 STTC 严格改善，整体 HYP 不降、无 STTC 的 HYP 逆序率不升。另锁定可证伪的机制判据。单条波形、一个五输出矩阵。成败均复核同对、删减重解、回退、两端支持、数值和部署。仅记 fit 探索，不能宣称独立 Tier 3。阶段提交立即推送核实远端，按 70%–80% 协议接力。
+6. 既有工件只读 `results/cache/next_hl/` 的分组 fit。用 `passage.locked()`、`passage_fit._inputs()`，仿 `passage_fit._partition` 构造 stamp 后调 `_load`，无须重训。参考 scripts/next_hl/ap_pairs.py、ap_threshold.py、ap_margins.py、ap_wave.py、ap_wave_pairs.py。列序 T 1895、F 408、Z 408、AC 960、AQ 各臂 672/336/528/480/0、Irel 639。完整 AQ 先 AL 336，再加 Q 192、R 144，每行前六往返后六净移动。末行是压缩的预测均方根与整段净比例的组合。Z 禁 MI、AC 仅 MI、AL、AQ 和 Irel 后 288 列仅 STTC、HYP。少于五拍新增量为零，AL 原回退不变，AC 缺窗独立。旧脚本和工件绑定摘要，勿改。公开复核用 tests/test_next_passage_release.py、passage_history、passage_report、passage_verify。
+
+### Gen-27 已执行的历史队列
 
 1. 依次完整分段读 AGENTS.md、HANDOFF.md、PLAN.md、skills/explore-ecg-policy/SKILL.md。核对独立交接父提交、远端、监控脚本、封存清单 SHA 和领取凭据。继续用户要求的纯 HL 冲击 Tier 3，积极派发 gpt-6.3-astra xhigh 原生子代理。**仅分组 fit**。P、V 和 AA 至 AP 禁入 dev，K 的 Fold 9 已验收，不重跑、不恢复、不动检查点、不依结果调参。禁止重开、重测、读取 Fold 10 记录或归档、使用终测反馈、外部预测或关键点。核对[分组规程](arena/next/preregister.md)、[复现](arena/next/reproduce.md)、[AC](arena/next/cross_preregister.md)、[AL](arena/next/warp_preregister.md)、[AO 裁决](arena/next/innovation_research.md)、第 2 节五项 AO 复盘和 [AP 注册](arena/next/allocation_preregister.md)与[裁决](arena/next/allocation_research.md)。按模块查 K、V、I 约束。给正式实验预留上下文。
 2. **复盘双端有支持时 235 条的反转。** AP 对 AL 在无 STTC 的 HYP 净 +311，其中无 MI、伴 CD 的 235 条净 +85。8 条少拍正端贡献 +161，正端有支持、负端少拍 −20，双端至少五拍 −56。后者第 0–4 折 +144、+85、−5、−137、−143，AO 同口径合计 +536。重点在第 3、4 折查 AO 修复而 AP 失去、AO 引入而 AP 挽回及真正新翻的同对。分单标 NORM、其他阴性、AJ 固定极低池、原第 2 折短拍阳性，核查双支持逐折分母与两端最有利、最不利端点。其余三组双支持对 AL +198，删 R 后 +104，235 删 R 后 −149。按阳性 MI、CD 分解，交叉 AN、AC、同相、AO 及两轮删减和机制对照。固定同折同阳性同标签阴性、按起始分差匹配共同对错，计半同分，勿当作独立样本。分开原分和严格 0.5 切点。J 换 K 的 43 与 11 队列 AP 与 AL 命中完全相同，核对与 AO 的差异和排序代价。
@@ -663,6 +688,9 @@ T 的历史条件留一 / dev 为 **0.93520018 / 0.92706029**，K 历史限定 d
 
 ## 5. 关键发现与已淘汰假设（随代数累加）
 
+- Gen-27 复盘 AP。235 条双支持第 3、4 折 AO 到 AP −276、−353。其中丢失 AO 的 730 对修复，挽回 317 对新错，AO 未翻部分再净 −216。各扣一条最不利正负端仍 −170、−271。固定 AO 或 AP 头只换 R 残差为 D，235 双支持合计 −581、−957，另三组却 +735、+177。只换分母或最终块长均不足以解释。两困难组中 R 的 U 时间行正向分摊最大。P 累加对实测首末差的余弦中位数 Q/R .982/.946，先压缩再累加为 −.709/.452。局部折返奇偶重放 .929/.968，错相 −.075/−.108，不能证明其分类方向。
+- AQ 按同一电压带的上、下行次数分配每步净行程，保持每格能量，用比例角度把 U 分为往返和净移动。对 AC、AL 宏均差 +0.00016001、+0.00005557。未过对 AL 宏增益及对 AQflat 的三项比较，七臂和 AC 都选 (10,10)，三项只反映一处差异。对 AL 伴 MI 的 STTC、无 STTC 的 HYP 净 +375、+216，严格 0.5 净少错 7、1 条。235 条双支持 −180，另三组 +360。删 R 后双支持两部分再变化 −96、+66。放弃每步净比例必需的解释，禁止改选。保留 AL，原 T 与封存不变。
+
 - Gen-26 复盘 AO。删 R 重解在无 STTC 的 HYP 净 +554，固定扣列却 −1407。235 条净 −540，另三组 +1094，双端至少五拍仍为 −518、+1121。235 条损失中，恢复 AL −463，AN 删 R 未翻的部分 −427，两种划分交叠。第 4 折无 STTC 的 HYP 从 AN 到 AO +807。最大的正向分摊来自 R 预测时序行，错拍和排序主要改变残差。R 残差相对时间偏移一阶解释中位数 3.51%，预测中位的时间行有 38.52% 接近饱和。胸导相对幅度变化在奇偶拍间余弦 .942，错开后 −.006。
 - AP 按同段预测 P 的各相位和各胸导能量，构造两者独立时的预期幅度，保留超出或低于该幅度的程度。比 AC、AL 分别高 0.00018981、0.00008538，宏均不及 APabs、APsort 3.324、10.141 个百万分点。七臂和 AC 均选 (10,10)，三种比较只反映一处差异。伴 MI 的 STTC、无 STTC 的 HYP 对 AL 净 +606、+311，严格 0.5 净少错 3、0 条。两端都有至少五拍时，后者 +142，235 条 −56，另三组 +198。删 Q 后宏均反升 1.666 个百万分点。不能宣称条件幅度或其相位位置必要，禁止改选对照，保留 AL。原 T 和封存不变。
 
@@ -776,4 +804,5 @@ T 的历史条件留一 / dev 为 **0.93520018 / 0.92706029**，K 历史限定 d
 | `Gen-24`（Codex `gpt-6.3-astra` `xhigh`） | Done | `e214450` → `ab84ccc` | AM 四项复盘，AN 七臂 35 个外折头，1,014 项回归和 5 项报告测试，交接复验 116 项。保留 AL，无新增 dev 或终测。 | 71.03% 触发 HANDOFF_NOW |
 | `Gen-25`（Codex `gpt-6.3-astra` `xhigh`） | Done | `64290fb` → `80fdae8` | AN 五项复盘，AO 七臂 35 个外折头，1,034 项回归和 4 项报告测试，交接复验 131 项。保留 AL，无新增 dev 或终测。 | 70.33% 触发 HANDOFF_NOW |
 | `Gen-26`（Codex `gpt-6.3-astra` `xhigh`） | Done | `e34aa6e` → `f1b7dec` | AO 五项复盘，AP 七臂 35 个外折头，1,196 项回归和 6 项报告测试，交接复验 148 项。保留 AL，无新增 dev 或终测。 | 70.08% 触发 HANDOFF_NOW |
-| `Gen-27`（Codex `gpt-6.3-astra` `xhigh`） | Active | 起于 Gen-26 独立交接提交 | 仅分组 fit，复盘 AP 的 235 条双支持反转与第 3、4 折同对，区分 U、D、归一化和重解，按证据另注册实测。 | 待检查 |
+| `Gen-27`（Codex `gpt-6.3-astra` `xhigh`） | Done | `5a25415` → `d8797b1` | AP 四项复盘、AQ 七臂 35 个外折头，1,424 项回归通过。保留 AL，无新增 dev 或终测。 | 70.04% 触发 HANDOFF_NOW |
+| `Gen-28`（Codex `gpt-6.3-astra` `xhigh`） | Active | 起于 Gen-27 独立交接提交 | 只用分组 fit，查 AQ、AP 对 AO 的共同失守，核实第 0 折和第 3、4 折的取舍，按证据另注册实测。 | 待检查 |
