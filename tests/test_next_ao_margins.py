@@ -1,5 +1,6 @@
 """Synthetic AO score identities and public grouped-fit reconciliation only."""
 from itertools import product
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -204,3 +205,48 @@ def test_public_four_groups_support_and_control_intersections(audit):
                     if old != new and f"{int(a != old)}{int(b != old)}" == key:
                         expected["repair" if old == "1" else "new"] += n/2
                 assert {k: keyrow[k]["n"] for k in expected} == expected
+
+
+def test_report_numeric_tables(audit):
+    path = Path(__file__).resolve().parents[1] / "arena/next/ao_margins.md"
+    tables = []
+    for paragraph in path.read_text(encoding="utf-8").split("\n\n"):
+        if paragraph.startswith("|"):
+            tables.append([[s.strip() for s in line.strip("|").split("|")] for line in paragraph.splitlines()[2:]])
+    sizes, deletes, overlap, channels, detail, old, controls, swaps, support = tables
+
+    def check(row, expected, skip=1):
+        actual = [float(x.replace(",", "").replace("−", "-")) for cell in row[skip:]
+                  for x in cell.split(" / ") if x != "无配对"]
+        np.testing.assert_allclose(actual, expected, atol=.005001, rtol=0)
+
+    for i, group in enumerate(m.GROUPS):
+        rows = audit["groups"][group]
+        add = [r["comparisons"]["AO-AObase"] for r in rows]
+        drop = [r["comparisons"]["AOq-AO"] for r in rows]
+        den = np.array([r["pairs"] for r in rows])
+        check(sizes[i], [sum(r[k] for r in rows) for k in ("positive", "negative")]+[*den, den.sum()])
+        check(deletes[i], [sum(x["net"] for x in add),
+                           *(sum(r["fixed_drop"][k] for r in rows) for k in ("Q", "R", "both")),
+                           *(sum(r["deletion"][k]["refit"] for r in rows) for k in ("AOr", "AOq")),
+                           *(x["net"] for x in drop)])
+        check(overlap[i], [v for key in ("both", "fixed_only", "refit_only")
+                           for v in np.sum([r["deletion"]["AOq"][key] for r in rows], axis=0)])
+        for table, field, comparisons in ((channels, "channel", add), (detail, "detail", add),
+                                          (old, "contributions", drop)):
+            values = np.mean(np.array([x[field] for x in comparisons])/den[:, None], axis=0)*1e6
+            check(table[i], [*values, values.sum()] if field != "detail" else values)
+
+        def net(items, field, key):
+            cells = [v["flips"][field][key] for v in items]
+            return sum(c["repair"]["n"]-c["new"]["n"] for c in cells)
+
+        check(controls[i], [net(add, "controls", k) for k in ("00", "10", "01", "11")])
+        check(support[i], [net(items, "support", k) for k in m.SUPPORT
+                           if sum(x["flips"]["support"][k]["pairs"] for x in add) for items in (add, drop)])
+    for i, (group, arm) in enumerate(product((m.GROUPS[0], m.GROUPS[1], m.GROUPS[3]), m.CONTROLS)):
+        rows = [r["comparisons"][arm+"-AO"] for r in audit["groups"][group]]
+        vals = [v for field, k in (("fixed_input", "P"), ("fixed_input", "E"),
+                                   ("fixed_input", "both"), ("fixed_uniform", "both"))
+                for v in np.sum([r[field][k] for r in rows], axis=0)]
+        check(swaps[i], [*vals, sum(r["net"] for r in rows)], skip=2)
