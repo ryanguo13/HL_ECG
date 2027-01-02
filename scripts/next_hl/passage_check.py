@@ -10,32 +10,30 @@ WIDTHS = dict(AQ=672, AQflat=672, AQshift=672, AQbase=336, AQq=528, AQr=480, AQo
 
 
 def observations(blocks):
-    """Check each Q/R block on every strip, including the two zero fallbacks.
-
-    D's last row is the RMS of its time rows even after normalization.
-    U's RMS precedes tanh, so the same identity does not apply to U.
-    """
+    """Check energy, terminal ratio, uniform flat angles and the shifted angles."""
     for window in (slice(336, 528), slice(528, 672)):
-        main, absolute, ordered = (blocks[k][:, window].reshape(len(blocks[k]), -1, 12)
-                                   for k in ("AQ", "AQflat", "AQshift"))
-        if (not np.array_equal(ordered[:, :, :6], main[:, :, :6])
-                or not np.array_equal(ordered[:, -1, 6:], main[:, -1, 6:])
-                or not np.array_equal(ordered[:, :-1, 6:], np.sort(main[:, :-1, 6:], axis=1))):
-            raise ValueError("AQshift changed U, D order or RMS")
-        if not np.array_equal(absolute[:, :, :6], main[:, :, :6]) or np.any(absolute[:, :, 6:] < 0):
-            raise ValueError("AQflat changed U or has negative amplitudes")
-        d = main[:, :, 6:]
-        energy = np.sum(d**2, axis=(1, 2))
-        if np.any(d.any(axis=(1, 2)) & ~main[:, :, :6].any(axis=(1, 2))):
-            raise ValueError("AQ nonzero D without U")
-        for name, code in (("AQ", main), ("AQflat", absolute), ("AQshift", ordered)):
-            values = code[:, :, 6:]
-            rms = np.sqrt(np.mean(values[:, :-1]**2, axis=1))
-            if (not np.all(np.sum(code**2, axis=(1, 2)) < .5) or np.any(code[:, -1] < 0)
-                    or not np.all(np.abs(values[:, -1]-rms) < 2e-10)
-                    or not np.all(np.abs(np.sum(values**2, axis=(1, 2))-energy) < 2e-10)
-                    or not np.array_equal(values.any(axis=(1, 2)), d.any(axis=(1, 2)))):
-                raise ValueError(name + " block length, RMS or fallback drift")
+        main, flat, shift = (blocks[k][:, window].reshape(len(blocks[k]), -1, 12)
+                             for k in ("AQ", "AQflat", "AQshift"))
+        x, y = np.split(main, 2, axis=2)
+        energy = x*x + y*y
+        if not np.all(energy.sum(axis=(1, 2)) < .5) or np.any(main[:, -1] < 0):
+            raise ValueError("AQ invalid energy or terminal sign")
+        for name, code in (("AQ", main), ("AQflat", flat), ("AQshift", shift)):
+            a, b = np.split(code, 2, axis=2)
+            if (not np.array_equal(code[:, -1], main[:, -1])
+                    or not np.all(np.abs(a*a+b*b-energy) < 2e-10)
+                    or np.any(a*b < 0) or np.any(a*x < 0) or np.any(b*y < 0)):
+                raise ValueError(name + " energy, direction or terminal drift")
+            if name == "AQ":
+                continue
+            # A zero step does not reveal its angle. Its exact assignment is checked from P.
+            if name == "AQflat":
+                left, right = x[:, -1:], y[:, -1:]
+            else:
+                n = (x.shape[1]-1)//2
+                left, right = (np.roll(c[:, :-1], n, axis=1) for c in (x, y))
+            if not np.all(np.abs(a[:, :-1]*right-b[:, :-1]*left) < 2e-10):
+                raise ValueError(name + " angle mismatch")
 
 
 def _physical(arms):

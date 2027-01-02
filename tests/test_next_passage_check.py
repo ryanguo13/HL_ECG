@@ -79,48 +79,21 @@ def test_all_masks_bias_and_penalized_equations():
 
 
 @pytest.mark.parametrize("start, end", [(336, 528), (528, 672)])
-def test_phase_sort_and_absolute_preserve_u_and_separate_d_energy(start, end):
-    blocks = {k: np.zeros((3, width)) for k, width in check.WIDTHS.items()}
-    main, absolute, ordered = (blocks[k][:, start:end].reshape(3, -1, 12)
-                               for k in ("AQ", "AQflat", "AQshift"))
-    # Regular, zero prediction, and nonzero prediction with zero D.
-    main[[0, 2], 0, 5] = .12
-    main[[0, 2], -1, 5] = .04
-    main[0, 0, 6], main[0, 1, 6], main[0, 1, 11] = .05, -.06, .03
-    main[0, -1, 6:] = np.sqrt(np.mean(main[0, :-1, 6:]**2, axis=0))
-    ordered[:] = main
-    ordered[:, :-1, 6:] = np.sort(main[:, :-1, 6:], axis=1)
-    absolute[:] = np.abs(main)
-    check.observations(blocks)
-    for index in ((0, 0, 5), (0, -1, 11), (0, -2, 6)):
-        ordered[index] *= -1
-        with pytest.raises(ValueError, match="AQshift"):
-            check.observations(blocks)
-        ordered[index] *= -1
-    # U and the amplitude sign are checked even if total length does not change.
-    for index in ((0, 0, 5), (0, 1, 6)):
-        absolute[index] *= -1
-        with pytest.raises(ValueError, match="AQflat"):
-            check.observations(blocks)
-        absolute[index] *= -1
-    absolute[0, :, 6:] *= 2
-    with pytest.raises(ValueError, match="AQflat"):
-        check.observations(blocks)
-    absolute[0, :, 6:] /= 2
-    # An RMS swap retains total energy. Check each lead independently.
-    absolute[0, -1, [6, 11]] = absolute[0, -1, [11, 6]]
-    with pytest.raises(ValueError, match="RMS"):
-        check.observations(blocks)
-    absolute[:] = np.abs(main)
-    for row in (1, 2):
-        absolute[row, 0, 6] = 1e-13
-        with pytest.raises(ValueError, match="fallback"):
-            check.observations(blocks)
-        absolute[row, 0, 6] = 0.
-    for code in (main, absolute, ordered):
-        code[0, :, :6] = 0.
-    with pytest.raises(ValueError, match="without U"):
-        check.observations(blocks)
+def test_energy_and_phase_assignment(start, end):
+    from scripts.next_hl import passage_check
+    from policies.candidates.next_aq.features import _aq_channels
+    blocks = {k: np.zeros((1, 672)) for k in ("AQ", "AQflat", "AQshift")}
+    p = np.random.default_rng(9).normal(size=((end-start)//12-1, 6))
+    h, n, _, _ = _aq_channels(p, .05)
+    for k, v in zip(blocks, h, strict=True):
+        blocks[k][0, start:end] = v.ravel()/np.sqrt(2*(n*n+1))
+    passage_check.observations(blocks)
+    for k in ("AQflat", "AQshift"):
+        before = blocks[k].copy()
+        blocks[k][0, [start, start+6]] = before[0, [start+6, start]]
+        with pytest.raises(ValueError, match=k):
+            passage_check.observations(blocks)
+        blocks[k] = before
 
 
 def test_duplicate_checks_all_four_ends_of_passage_coordinates():
